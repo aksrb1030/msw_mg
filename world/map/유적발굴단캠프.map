@@ -20369,7 +20369,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-3246",
+              "Name": "발굴단장 하워드",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
@@ -20513,7 +20513,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-5662",
+              "Name": "고고학자 레이나",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
@@ -20655,7 +20655,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-1490",
+              "Name": "발굴대원 토비",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
@@ -20797,7 +20797,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-5900",
+              "Name": "측량사 오스카",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
@@ -20939,7 +20939,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-2467",
+              "Name": "캠프 요리사 반",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
@@ -21084,7 +21084,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-4132",
+              "Name": "유물 감정사 베라",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
@@ -21229,7 +21229,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-3935",
+              "Name": "캠프 경비병 칼",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },

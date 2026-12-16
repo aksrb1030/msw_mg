@@ -33634,7 +33634,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-3870",
+              "Name": "페리온 경비병",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
@@ -33775,7 +33775,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-5185",
+              "Name": "광부 쿠로",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
@@ -34629,7 +34629,7 @@
                 "a": 1.0
               },
               "FontSize": 1.0,
-              "Name": "npc-2301",
+              "Name": "방랑 시인 로이",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },

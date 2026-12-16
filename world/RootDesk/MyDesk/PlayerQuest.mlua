@@ -1,0 +1,650 @@
+@Component
+script PlayerQuest extends Component
+
+    -- Quests, NPC dialog, job advancement, shops. All state lives in PlayerAttack._T
+    -- (quests, panel, meso, bag...); self._T only holds loaded data and the open dialog.
+
+    @ExecSpace("ServerOnly")
+    method void Init()
+        local s = self._T
+        s.list = {}
+        s.byId = {}
+        s.npcs = {}
+        s.shops = {}
+        s.mobs = {}
+        s.targets = {}
+        s.mode = nil
+        s.page = 0
+        s.classes = {"전사","마법사","궁수","도적"}
+        s.options = {{1,2,3},{4,5,6},{7,8},{9,10}}
+        s.titles = {
+            {"파이터","크루세이더","히어로"},
+            {"페이지","나이트","팔라딘"},
+            {"스피어맨","용기사","다크나이트"},
+            {"위자드(불,독)","메이지(불,독)","아크메이지(불,독)"},
+            {"위자드(썬,콜)","메이지(썬,콜)","아크메이지(썬,콜)"},
+            {"클레릭","프리스트","비숍"},
+            {"헌터","레인저","보우마스터"},
+            {"사수","저격수","신궁"},
+            {"어쌔신","허밋","나이트로드"},
+            {"시프","시프마스터","섀도어"}}
+        s.towns = {map01="헤네시스",lith="리스항구",ellinia="엘리니아",perion="페리온",kerning="커닝시티",sleepywood="슬리피우드"}
+        local ds = _DataService:GetTable("QuestData")
+        if ds ~= nil then
+            local cell = function(r,c) return ds:GetCell(r,c) or "" end
+            local num = function(r,c) return tonumber(ds:GetCell(r,c) or "") or 0 end
+            for r = 1,ds:GetRowCount() do
+                local q = {id=num(r,"Id"),name=cell(r,"Name"),npc=cell(r,"Npc"),map=cell(r,"Map"),x=num(r,"X"),y=num(r,"Y"),
+                    endNpc=cell(r,"EndNpc"),endMap=cell(r,"EndMap"),endX=num(r,"EndX"),endY=num(r,"EndY"),
+                    minLevel=num(r,"MinLevel"),class=num(r,"Class"),tier=num(r,"Tier"),kind=cell(r,"Type"),
+                    target=cell(r,"Target"),count=num(r,"Count"),exp=num(r,"RewardExp"),meso=num(r,"RewardMeso"),
+                    item=num(r,"RewardItem"),itemCount=num(r,"RewardCount"),rep=num(r,"Repeat") == 1,
+                    start=cell(r,"StartText"),progress=cell(r,"ProgressText"),finish=cell(r,"EndText"),prereq={}}
+                for p in string.gmatch(cell(r,"Prereq"),"%d+") do q.prereq[#q.prereq+1] = tonumber(p) end
+                if q.kind == "collect" then
+                    local item = tonumber(q.target) or 0
+                    s.targets[item] = s.targets[item] or {}
+                    table.insert(s.targets[item],q.id)
+                end
+                s.list[#s.list+1] = q
+                s.byId[q.id] = q
+            end
+            table.sort(s.list,function(a,b) return a.id < b.id end)
+        end
+        local npcs = _DataService:GetTable("NpcData")
+        if npcs ~= nil then
+            for r = 1,npcs:GetRowCount() do
+                s.npcs[#s.npcs+1] = {map=npcs:GetCell(r,"Map"),name=npcs:GetCell(r,"Name"),x=tonumber(npcs:GetCell(r,"X")) or 0,y=tonumber(npcs:GetCell(r,"Y")) or 0}
+            end
+        end
+        local shops = _DataService:GetTable("ShopData")
+        if shops ~= nil then
+            for r = 1,shops:GetRowCount() do
+                local shop = {npc=shops:GetCell(r,"Npc"),map=shops:GetCell(r,"Map"),x=tonumber(shops:GetCell(r,"X")) or 0,y=tonumber(shops:GetCell(r,"Y")) or 0,items={}}
+                for id,price in string.gmatch(shops:GetCell(r,"Items") or "","(%d+):(%d+)") do
+                    shop.items[#shop.items+1] = {id=tonumber(id),price=tonumber(price)}
+                end
+                s.shops[#s.shops+1] = shop
+            end
+        end
+        local mobs = _DataService:GetTable("MonsterData")
+        if mobs ~= nil then
+            for r = 1,mobs:GetRowCount() do s.mobs[mobs:GetCell(r,"Species")] = mobs:GetCell(r,"Name") end
+        end
+    end
+
+    -- ===== helpers =====
+
+    @ExecSpace("ServerOnly")
+    method integer QuestState(integer id)
+        local quests = self.Entity.PlayerAttack._T.quests
+        local st = quests and quests[id]
+        if st then return st.s or 0 end
+        return 0
+    end
+
+    @ExecSpace("ServerOnly")
+    method string Place(string map)
+        return self._T.towns[map] or map
+    end
+
+    @ExecSpace("ServerOnly")
+    method string Comma(integer n)
+        local text = tostring(math.floor(n))
+        local k = 1
+        while k > 0 do text,k = string.gsub(text,"^(-?%d+)(%d%d%d)","%1,%2") end
+        return text
+    end
+
+    @ExecSpace("ServerOnly")
+    method string Title(integer job, integer tier, integer path)
+        if tier <= 0 or job <= 0 then return "초보자" end
+        if tier == 1 or path <= 0 then return self._T.classes[job] or "초보자" end
+        local row = self._T.titles[path]
+        if not row then return self._T.classes[job] or "" end
+        return row[tier-1] or ""
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean Near(table npc)
+        if not npc or npc.map ~= self.Entity.CurrentMapName then return false end
+        local p = self.Entity.TransformComponent.WorldPosition
+        return math.abs(p.x-npc.x) <= 1.65 and math.abs(p.y-npc.y) <= 1.2
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean At(table npc, string map, number x, number y)
+        return npc ~= nil and npc.map == map and math.abs(npc.x-x) < 0.05 and math.abs(npc.y-y) < 0.05
+    end
+
+    @ExecSpace("ServerOnly")
+    method table NearestNpc()
+        local map = self.Entity.CurrentMapName
+        local p = self.Entity.TransformComponent.WorldPosition
+        local best = nil
+        local bestDist = 0
+        for _,npc in ipairs(self._T.npcs) do
+            if npc.map == map and self:Near(npc) then
+                local d = (p.x-npc.x)^2+(p.y-npc.y)^2
+                if best == nil or d < bestDist then
+                    best = npc
+                    bestDist = d
+                end
+            end
+        end
+        return best
+    end
+
+    @ExecSpace("ServerOnly")
+    method table ShopAt(table npc)
+        for _,shop in ipairs(self._T.shops) do
+            if self:At(npc,shop.map,shop.x,shop.y) then return shop end
+        end
+        return nil
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean CanAccept(table q)
+        local t = self.Entity.PlayerAttack._T
+        local state = self:QuestState(q.id)
+        if state == 1 or (state == 2 and not q.rep) then return false end
+        if (t.level or 1) < q.minLevel then return false end
+        if q.class ~= 0 then
+            local need = q.class
+            if q.tier == 1 then need = 0 end
+            if (t.job or 0) ~= need then return false end
+        end
+        if q.tier > 0 and (t.tier or 0) ~= q.tier-1 then return false end
+        for _,id in ipairs(q.prereq) do
+            local p = self._T.byId[id]
+            -- an earlier advance-chain step counts as done once the player already holds that tier
+            -- (covers migrated saves and GM class jumps, which never ran the chain)
+            local proven = p ~= nil and p.class ~= 0 and p.class == t.job and p.tier > 0 and p.tier <= (t.tier or 0)
+            if self:QuestState(id) ~= 2 and not proven then return false end
+        end
+        return true
+    end
+
+    @ExecSpace("ServerOnly")
+    method integer Progress(table q)
+        if q.kind == "collect" then return math.min(q.count,self.Entity.PlayerAttack:CountItem(tonumber(q.target) or 0)) end
+        if q.kind == "kill" then
+            local st = (self.Entity.PlayerAttack._T.quests or {})[q.id]
+            return math.min(q.count,st and st.n or 0)
+        end
+        return 0
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean Ready(table q)
+        if q.kind == "collect" or q.kind == "kill" then return self:Progress(q) >= q.count end
+        return true
+    end
+
+    @ExecSpace("ServerOnly")
+    method string Goal(table q)
+        local pa = self.Entity.PlayerAttack
+        if q.kind == "kill" then return (self._T.mobs[q.target] or q.target) .. "  " .. self:Progress(q) .. " / " .. q.count .. " 처치" end
+        if q.kind == "collect" then return pa:ItemCell(tonumber(q.target) or 0,"Name") .. "  " .. self:Progress(q) .. " / " .. q.count end
+        if q.kind == "advance" then return "전직" end
+        return q.endNpc .. "에게 말 걸기   (" .. self:Place(q.endMap) .. ")"
+    end
+
+    @ExecSpace("ServerOnly")
+    method string Rewards(table q)
+        local parts = {}
+        if q.exp > 0 then parts[#parts+1] = "경험치 " .. self:Comma(q.exp) end
+        if q.meso > 0 then parts[#parts+1] = self:Comma(q.meso) .. " 메소" end
+        if q.item > 0 and q.itemCount > 0 then parts[#parts+1] = self.Entity.PlayerAttack:ItemCell(q.item,"Name") .. " ×" .. q.itemCount end
+        if #parts == 0 then return "없음" end
+        return table.concat(parts," · ")
+    end
+
+    @ExecSpace("ServerOnly")
+    method table Entries(table npc)
+        local entries = {}
+        for _,q in ipairs(self._T.list) do
+            local state = self:QuestState(q.id)
+            local isStart = self:At(npc,q.map,q.x,q.y)
+            local isEnd = self:At(npc,q.endMap,q.endX,q.endY)
+            local label = nil
+            if state == 1 and isEnd and self:Ready(q) then label = "완료 가능"
+            elseif state == 1 and (isEnd or isStart) then label = "진행 중"
+            elseif isStart and self:CanAccept(q) then
+                label = "새 퀘스트"
+                if q.kind == "advance" then label = "전직" end
+            end
+            -- ponytail: 8 digit keys, so at most 8 lines per NPC (shop takes one); extra quests wait their turn
+            if label and #entries < 8 then entries[#entries+1] = {id=q.id,label=label} end
+        end
+        return entries
+    end
+
+    -- ===== contract entry points =====
+
+    @ExecSpace("ServerOnly")
+    method boolean Talk()
+        local s = self._T
+        if s.list == nil then self:Init() end
+        local t = self.Entity.PlayerAttack._T
+        local npc = self:NearestNpc()
+        if not npc then return false end
+        local entries = self:Entries(npc)
+        local shop = self:ShopAt(npc)
+        if shop and #entries >= 8 then table.remove(entries) end
+        if #entries == 0 and not shop then return false end
+        s.npc = npc
+        s.shop = shop
+        s.page = 0
+        s.choice = nil
+        s.advance = nil
+        if #entries == 0 then
+            t.panel = 12
+            return true
+        end
+        if shop then entries[#entries+1] = {shop=true} end
+        s.entries = entries
+        s.mode = "list"
+        if #entries == 1 then
+            s.mode = "quest"
+            s.qid = entries[1].id
+        end
+        t.panel = 10
+        return true
+    end
+
+    @ExecSpace("ServerOnly")
+    method void PanelKey(integer key)
+        local s = self._T
+        if s.list == nil then self:Init() end
+        local pa = self.Entity.PlayerAttack
+        local t = pa._T
+        if t.panel ~= 3 and t.panel ~= 10 and t.panel ~= 12 then return end
+        if t.panel == 10 and (s.mode == nil or s.mode == "guide" or s.mode == "done") then return end
+        if not self:Near(s.npc) then
+            t.panel = 0
+            pa:NotifyHunt("NPC와 너무 멀어졌습니다 · Z로 다시 말을 거세요")
+            return
+        end
+        if t.panel == 12 then
+            self:ShopKey(key)
+            return
+        end
+        if key < 1 or key > 8 then return end
+        if t.panel == 3 then
+            local q = s.byId[s.advance or 0]
+            local path = (s.options[t.job or 0] or {})[key]
+            if not q or not path then return end
+            if s.choice ~= path then
+                s.choice = path
+                return
+            end
+            if self:CanAccept(q) then self:Complete(q,path) else t.panel = 0 end
+            return
+        end
+        if s.mode == "list" then
+            local entry = s.entries[key]
+            if not entry then return end
+            if entry.shop then
+                s.page = 0
+                t.panel = 12
+            else
+                s.mode = "quest"
+                s.qid = entry.id
+            end
+            return
+        end
+        local q = s.byId[s.qid or 0]
+        if not q then return end
+        if key == 2 then
+            t.panel = 0
+            return
+        end
+        if key ~= 1 then return end
+        local state = self:QuestState(q.id)
+        if state == 1 and self:At(s.npc,q.endMap,q.endX,q.endY) and self:Ready(q) then
+            self:Complete(q,t.path or 0)
+        elseif state ~= 1 and self:At(s.npc,q.map,q.x,q.y) and self:CanAccept(q) then
+            self:Accept(q)
+        else
+            t.panel = 0
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Accept(table q)
+        local s = self._T
+        local pa = self.Entity.PlayerAttack
+        local t = pa._T
+        if q.kind == "advance" then
+            if q.tier == 2 then
+                s.advance = q.id
+                s.choice = nil
+                t.panel = 3
+            else
+                self:Complete(q,t.path or 0)
+            end
+            return
+        end
+        t.quests = t.quests or {}
+        t.quests[q.id] = {s=1,n=0}
+        pa:MarkDirty()
+        pa:NotifyHunt("퀘스트 수락 · " .. q.name)
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean Complete(table q, integer path)
+        local s = self._T
+        local pa = self.Entity.PlayerAttack
+        local t = pa._T
+        local item = tonumber(q.target) or 0
+        if q.kind == "collect" and pa:CountItem(item) < q.count then
+            pa:NotifyHunt("수량을 확인하세요")
+            return false
+        end
+        if q.item > 0 and q.itemCount > 0 and not pa:GiveItem(q.item,q.itemCount) then
+            pa:NotifyHunt("가방이 가득 찼습니다")
+            return false
+        end
+        if q.kind == "collect" then pa:TakeItem(item,q.count) end
+        t.quests = t.quests or {}
+        t.quests[q.id] = {s=2,n=0}
+        local headline = q.name .. " 완료"
+        if q.kind == "advance" then
+            local job = t.job or 0
+            if q.tier == 1 then
+                job = q.class
+                path = 0
+            end
+            pa:SetJob(job,q.tier,path)
+            if q.item > 0 and pa:ItemCell(q.item,"Kind") == "Weapon" then
+                local current = t.weapon or 0
+                if current == 0 or pa:ItemCell(current,"Job") ~= tostring(job) or (tonumber(pa:ItemCell(current,"Power")) or 0) < (tonumber(pa:ItemCell(q.item,"Power")) or 0) then
+                    pa:ApplyWeapon(q.item)
+                end
+            end
+            pa:RefreshStats()
+            headline = q.tier .. "차 " .. self:Title(job,q.tier,path) .. " 전직 완료"
+        end
+        if q.exp > 0 then pa:AddExp(q.exp) end
+        if q.meso > 0 then pa:AddMeso(q.meso) end
+        pa:SaveNow()
+        local name = q.endNpc
+        if s.npc then name = s.npc.name end
+        s.mode = "done"
+        s.text = name .. "   ·   " .. headline .. "\n\n" .. q.finish .. "\n\n보상   " .. self:Rewards(q) .. "\n\nK 닫기"
+        s.choice = nil
+        s.advance = nil
+        t.panel = 10
+        pa:NotifyHunt(headline .. " · " .. self:Rewards(q))
+        return true
+    end
+
+    @ExecSpace("ServerOnly")
+    method void OnKill(string species)
+        local s = self._T
+        if s.list == nil then self:Init() end
+        local pa = self.Entity.PlayerAttack
+        local quests = pa._T.quests
+        if not quests then return end
+        local changed = false
+        for id,st in pairs(quests) do
+            local q = s.byId[tonumber(id) or 0]
+            if st.s == 1 and q and q.kind == "kill" and q.target == species and (st.n or 0) < q.count then
+                st.n = (st.n or 0)+1
+                changed = true
+                if st.n >= q.count then
+                    pa:NotifyHunt(q.name .. " · 목표 달성 · " .. self:Place(q.endMap) .. " " .. q.endNpc .. "에게 돌아가세요")
+                elseif st.n % 5 == 0 then
+                    pa:NotifyHunt(q.name .. "  " .. st.n .. " / " .. q.count)
+                end
+            end
+        end
+        if changed then pa:MarkDirty() end
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean CanDrop(integer itemId)
+        local s = self._T
+        if s.list == nil then self:Init() end
+        local quests = s.targets[itemId]
+        -- only quest-only items (Kind Etc, appended by build_data) are gated; regular Material drops stay free
+        if not quests or self.Entity.PlayerAttack:ItemCell(itemId,"Kind") ~= "Etc" then return true end
+        for _,id in ipairs(quests) do
+            if self:QuestState(id) == 1 then return true end
+        end
+        return false
+    end
+
+    @ExecSpace("ServerOnly")
+    method string GuideText()
+        local s = self._T
+        if s.list == nil then self:Init() end
+        local t = self.Entity.PlayerAttack._T
+        local job = t.job or 0
+        local tier = t.tier or 0
+        local text = ""
+        if tier >= 4 then
+            text = self:Title(job,tier,t.path or 0) .. "   ·   4차 전직 완료\n\n더 이상 전직할 수 없습니다."
+        elseif job == 0 then
+            text = "전직 안내   ·   초보자\n\n직업 교관에게 Z로 말을 거세요.\n"
+            for _,q in ipairs(s.list) do
+                if q.kind == "advance" and q.tier == 1 then
+                    text = text .. "\nLv." .. q.minLevel .. "   " .. self:Place(q.map) .. "   " .. q.npc .. "   →   " .. (s.classes[q.class] or "")
+                end
+            end
+        else
+            local nextTier = tier+1
+            local step = nil
+            for _,q in ipairs(s.list) do
+                if q.class == job and q.tier == nextTier and self:QuestState(q.id) ~= 2 then
+                    step = q
+                    break
+                end
+            end
+            text = self:Title(job,tier,t.path or 0) .. "   ·   " .. nextTier .. "차 전직 안내\n\n"
+            if not step then
+                text = text .. "다음 전직 정보를 찾을 수 없습니다."
+            elseif self:QuestState(step.id) == 1 then
+                text = text .. "진행 중   " .. step.name .. "\n" .. step.progress .. "\n\n목표   " .. self:Goal(step) .. "\n완료   " .. self:Place(step.endMap) .. "의 " .. step.endNpc
+            elseif (t.level or 1) < step.minLevel then
+                text = text .. nextTier .. "차 전직은 Lv." .. step.minLevel .. "부터 가능합니다.\n그때 " .. self:Place(step.map) .. "의 " .. step.npc .. "에게 Z로 말을 거세요."
+            else
+                text = text .. self:Place(step.map) .. "의 " .. step.npc .. "에게 Z로 말을 거세요.\n\n다음 단계   " .. step.name
+            end
+        end
+        text = text .. "\n\nK 닫기"
+        s.mode = "guide"
+        s.text = text
+        return text
+    end
+
+    @ExecSpace("ServerOnly")
+    method string PanelText(integer panel)
+        local s = self._T
+        if s.list == nil then self:Init() end
+        local pa = self.Entity.PlayerAttack
+        local t = pa._T
+        if panel == 3 then
+            local text = "2차 전직   ·   숫자로 선택   ·   K 취소"
+            for i,path in ipairs(s.options[t.job or 0] or {}) do
+                text = text .. "\n\n[" .. i .. "]  " .. s.titles[path][1] .. "  →  " .. s.titles[path][2] .. "  →  " .. s.titles[path][3]
+            end
+            if s.choice then text = text .. "\n\n" .. s.titles[s.choice][1] .. " 선택   ·   같은 숫자를 한 번 더 누르면 확정   ·   변경 불가" end
+            return text
+        end
+        if panel == 11 then return self:LogText() end
+        if panel == 12 then return self:ShopText() end
+        if panel ~= 10 then return "" end
+        if s.mode == "guide" or s.mode == "done" then return s.text or "" end
+        if s.mode == "list" and s.npc then
+            local text = s.npc.name .. "\n\n무엇을 도와줄까?\n"
+            for i,entry in ipairs(s.entries) do
+                if entry.shop then text = text .. "\n[" .. i .. "]  상점"
+                else text = text .. "\n[" .. i .. "]  " .. s.byId[entry.id].name .. "   (" .. entry.label .. ")" end
+            end
+            return text .. "\n\nK 닫기"
+        end
+        local q = s.byId[s.qid or 0]
+        if s.mode == "quest" and q and s.npc then
+            local text = s.npc.name .. "   ·   " .. q.name .. "\n\n"
+            local state = self:QuestState(q.id)
+            if state == 1 and self:At(s.npc,q.endMap,q.endX,q.endY) and self:Ready(q) then
+                if q.kind == "talk" then text = text .. q.finish .. "\n" else text = text .. "목표   " .. self:Goal(q) end
+                return text .. "\n보상   " .. self:Rewards(q) .. "\n\n[1] 완료하기      [2] 나중에"
+            end
+            if state == 1 then
+                return text .. q.progress .. "\n\n목표   " .. self:Goal(q) .. "\n보상   " .. self:Rewards(q) .. "\n\nK 닫기"
+            end
+            text = text .. q.start
+            if q.kind == "advance" then
+                if q.tier == 2 then return text .. "\n\n[1] 계열 선택      [2] 나중에" end
+                return text .. "\n\n" .. q.tier .. "차 " .. self:Title(q.class,q.tier,t.path or 0) .. "   ·   보상 " .. self:Rewards(q) .. "\n\n[1] 전직하기 (변경 불가)      [2] 나중에"
+            end
+            return text .. "\n\n목표   " .. self:Goal(q) .. "\n보상   " .. self:Rewards(q) .. "\n\n[1] 수락      [2] 거절"
+        end
+        return t.dialog or ""
+    end
+
+    -- ===== quest log (panel 11) =====
+
+    @ExecSpace("ServerOnly")
+    method string LogText()
+        local s = self._T
+        local lines = {}
+        for _,q in ipairs(s.list) do
+            if self:QuestState(q.id) == 1 then
+                local mark = ""
+                if self:Ready(q) then mark = "  (완료)" end
+                lines[#lines+1] = "· " .. q.name .. "   " .. self:Goal(q) .. mark .. "\n    → " .. self:Place(q.endMap) .. " " .. q.endNpc
+            end
+        end
+        local text = "퀘스트   ·   진행 중 " .. #lines .. "개   ·   L 닫기\n"
+        if #lines == 0 then return text .. "\n진행 중인 퀘스트가 없습니다\n마을 NPC에게 Z로 말을 걸어 보세요" end
+        -- ponytail: no paging in the log; the first 8 fit the panel
+        for i = 1,math.min(8,#lines) do text = text .. "\n" .. lines[i] end
+        if #lines > 8 then text = text .. "\n\n외 " .. (#lines-8) .. "개" end
+        return text
+    end
+
+    -- ===== shop (panel 12) =====
+
+    @ExecSpace("ServerOnly")
+    method boolean KeepItem(integer id)
+        for _,qid in ipairs(self._T.targets[id] or {}) do
+            if self:QuestState(qid) == 1 then return true end
+        end
+        return false
+    end
+
+    @ExecSpace("ServerOnly")
+    method integer SellPrice(integer id)
+        for _,entry in ipairs(self._T.shop and self._T.shop.items or {}) do
+            if entry.id == id then return math.max(1,math.floor(entry.price*0.3)) end
+        end
+        return 1
+    end
+
+    @ExecSpace("ServerOnly")
+    method table SellList()
+        local pa = self.Entity.PlayerAttack
+        local ids = {}
+        for id,n in pairs(pa._T.bag or {}) do
+            local kind = pa:ItemCell(id,"Kind")
+            if n > 0 and (kind == "Etc" or kind == "Material") and not self:KeepItem(id) then ids[#ids+1] = id end
+        end
+        return ids
+    end
+
+    @ExecSpace("ServerOnly")
+    method integer BuyAmount(integer id)
+        -- ponytail: potions come in bundles of 10, everything else one at a time; no quantity picker
+        if self.Entity.PlayerAttack:ItemCell(id,"Kind") == "Potion" then return 10 end
+        return 1
+    end
+
+    @ExecSpace("ServerOnly")
+    method void ShopKey(integer key)
+        local s = self._T
+        local shop = s.shop
+        if not shop then return end
+        local pa = self.Entity.PlayerAttack
+        local t = pa._T
+        local pages = math.max(1,math.ceil(#shop.items/7))
+        if key == 15 then
+            s.page = (s.page+1) % pages
+            return
+        end
+        if key == 8 then
+            local total = 0
+            local count = 0
+            for _,id in ipairs(self:SellList()) do
+                local n = t.bag[id] or 0
+                if n > 0 and pa:TakeItem(id,n) then
+                    total = total+self:SellPrice(id)*n
+                    count = count+n
+                end
+            end
+            if count == 0 then
+                pa:NotifyHunt("팔 수 있는 기타 아이템이 없습니다")
+                return
+            end
+            pa:AddMeso(total)
+            pa:SaveNow()
+            pa:NotifyHunt("기타 아이템 " .. count .. "개 판매 · +" .. self:Comma(total) .. " 메소")
+            return
+        end
+        if key < 1 or key > 7 then return end
+        local entry = shop.items[(s.page % pages)*7+key]
+        if not entry then return end
+        local n = self:BuyAmount(entry.id)
+        local cost = entry.price*n
+        if (t.meso or 0) < cost then
+            pa:NotifyHunt("메소가 부족합니다")
+            return
+        end
+        if not pa:GiveItem(entry.id,n) then
+            pa:NotifyHunt("가방이 가득 찼습니다")
+            return
+        end
+        t.meso = t.meso-cost
+        pa:MarkDirty()
+        pa:SaveNow()
+        pa:NotifyHunt(pa:ItemCell(entry.id,"Name") .. " ×" .. n .. " 구매 · -" .. self:Comma(cost) .. " 메소")
+    end
+
+    @ExecSpace("ServerOnly")
+    method string ShopText()
+        local s = self._T
+        local shop = s.shop
+        if not shop then return "" end
+        local pa = self.Entity.PlayerAttack
+        local t = pa._T
+        local pages = math.max(1,math.ceil(#shop.items/7))
+        s.page = s.page % pages
+        local name = shop.npc
+        if s.npc then name = s.npc.name end
+        local text = name .. "   ·   상점   " .. (s.page+1) .. "/" .. pages .. "     N 다음    K 닫기\n"
+        for i = 1,7 do
+            local entry = shop.items[s.page*7+i]
+            if entry then
+                local n = self:BuyAmount(entry.id)
+                local label = pa:ItemCell(entry.id,"Name")
+                if pa:ItemCell(entry.id,"Kind") == "Weapon" then
+                    label = label .. " (" .. (s.classes[tonumber(pa:ItemCell(entry.id,"Job")) or 0] or "공용") .. ")"
+                end
+                if n > 1 then label = label .. " ×" .. n end
+                text = text .. "\n[" .. i .. "]  " .. label .. "   " .. self:Comma(entry.price*n) .. " 메소"
+            end
+        end
+        local count = 0
+        local value = 0
+        for _,id in ipairs(self:SellList()) do
+            count = count+t.bag[id]
+            value = value+self:SellPrice(id)*t.bag[id]
+        end
+        text = text .. "\n\n[8]  기타 아이템 모두 팔기   " .. count .. "개 · " .. self:Comma(value) .. " 메소"
+        return text .. "\n\n보유 메소   " .. self:Comma(t.meso or 0)
+    end
+
+end

@@ -1,0 +1,22 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "userdataset://e44e4a38-0d96-59f6-b10a-610f22c6b8b9",
+  "ContentType": "x-mod/userdataset",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.23.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "name": "ClassSkills",
+      "id": "e44e4a38-0d96-59f6-b10a-610f22c6b8b9",
+      "serveronly": true,
+      "dynamicloading": 0
+    }
+  }
+}

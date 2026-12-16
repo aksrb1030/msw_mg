@@ -1,0 +1,22 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "userdataset://ac9025fb-eed1-5167-9d89-b6d6d911c294",
+  "ContentType": "x-mod/userdataset",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.23.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "name": "MonsterData",
+      "id": "ac9025fb-eed1-5167-9d89-b6d6d911c294",
+      "serveronly": true,
+      "dynamicloading": 0
+    }
+  }
+}

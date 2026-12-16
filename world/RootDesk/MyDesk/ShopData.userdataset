@@ -1,0 +1,22 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "userdataset://a29acec2-958f-59a9-b724-0a16cc42ec35",
+  "ContentType": "x-mod/userdataset",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.23.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "name": "ShopData",
+      "id": "a29acec2-958f-59a9-b724-0a16cc42ec35",
+      "serveronly": true,
+      "dynamicloading": 0
+    }
+  }
+}

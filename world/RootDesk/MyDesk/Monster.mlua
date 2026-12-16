@@ -12,35 +12,155 @@ script Monster extends Component
     property number DestroyDelay = 0.6
     property number FrozenUntil = 0
     property Vector2 Home = Vector2(0,0)
+    property number Def = 0
+    property integer Exp = 0
+    property integer MesoMin = 0
+    property integer MesoMax = 0
+    property string Drops = ""
+    property string Species = ""
+    property number SlowUntil = 0
+    property number BaseSpeed = 0
+    property integer DotTimer = 0
 
     @ExecSpace("ServerOnly")
     method void OnBeginPlay()
-        self.Hp = self.MaxHp
-        local p = self.Entity.TransformComponent.WorldPosition
+        local e = self.Entity
+        local p = e.TransformComponent.WorldPosition
         self.Home = Vector2(p.x,p.y)
+        if self.Species == "" then
+            self.Species = string.match(e.Name or "", "Model_(%a+)") or ""
+        end
+        local ds = _DataService:GetTable("MonsterData")
+        local row = nil
+        if ds ~= nil and self.Species ~= "" then row = ds:FindRow("Species", self.Species) end
+        if row ~= nil then
+            local function num(col, default) return tonumber(row:GetItem(col)) or default end
+            self.MaxHp = num("MaxHp", self.MaxHp)
+            self.Def = num("Def", 0)
+            self.Exp = math.floor(num("Exp", 0))
+            self.MesoMin = math.floor(num("MesoMin", 0))
+            self.MesoMax = math.floor(num("MesoMax", self.MesoMin))
+            self.Drops = row:GetItem("Drops") or ""
+            if isvalid(e.MonsterAttack) then
+                e.MonsterAttack.ContactDamage = num("Touch", e.MonsterAttack.ContactDamage)
+            end
+            if isvalid(e.MovementComponent) then
+                e.MovementComponent.InputSpeed = num("Speed", e.MovementComponent.InputSpeed)
+            end
+        end
+        if isvalid(e.MovementComponent) then self.BaseSpeed = e.MovementComponent.InputSpeed end
+        self.Hp = self.MaxHp
+    end
+
+    -- Wander mobs have AIWanderComponent; ChaseMonster has only AIChaseComponent.
+    @ExecSpace("ServerOnly")
+    method void SetAI(boolean on)
+        local e = self.Entity
+        if isvalid(e.AIWanderComponent) then e.AIWanderComponent.Enable = on end
+        if isvalid(e.AIChaseComponent) then e.AIChaseComponent.Enable = on end
+        if not on and isvalid(e.MovementComponent) then e.MovementComponent:Stop() end
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean IsDisabled()
+        return self.FrozenUntil > _UtilLogic.ElapsedSeconds
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Disable(number seconds)
+        local finish = _UtilLogic.ElapsedSeconds + seconds
+        if finish <= self.FrozenUntil then return end
+        self.FrozenUntil = finish
+        self:SetAI(false)
+        _TimerService:SetTimerOnce(function()
+            if isvalid(self) and not self.IsDead and _UtilLogic.ElapsedSeconds >= self.FrozenUntil - 0.05 then
+                self:SetAI(true)
+            end
+        end, seconds)
     end
 
     @ExecSpace("ServerOnly")
     method void Freeze()
-        self.FrozenUntil = _UtilLogic.ElapsedSeconds + 3
-        self.Entity.AIWanderComponent.Enable = false
-        _TimerService:SetTimerOnce(function()
-            if isvalid(self) and _UtilLogic.ElapsedSeconds >= self.FrozenUntil then
-                self.Entity.AIWanderComponent.Enable = true
+        self:ApplyStatus("freeze", 3, 0, nil)
+    end
+
+    @ExecSpace("ServerOnly")
+    method void StopDot()
+        if self.DotTimer ~= 0 then _TimerService:ClearTimer(self.DotTimer) end
+        self.DotTimer = 0
+    end
+
+    -- kind: freeze | stun | slow | poison | burn | knockback. tick = damage per second for poison/burn.
+    -- knockback: a negative tick (or seconds) pulls toward the attacker, otherwise pushes away.
+    @ExecSpace("ServerOnly")
+    method void ApplyStatus(string kind, number seconds, number tick, Entity attacker)
+        if self.IsDead then return end
+        local e = self.Entity
+        seconds = seconds or 0
+        tick = tick or 0
+        if kind == "freeze" or kind == "stun" then
+            if seconds > 0 then self:Disable(seconds) end
+        elseif kind == "slow" then
+            if not isvalid(e.MovementComponent) then
+                self:Disable(0.5)
+                return
             end
-        end,3)
+            local finish = _UtilLogic.ElapsedSeconds + math.max(seconds, 0.5)
+            if finish <= self.SlowUntil then return end
+            self.SlowUntil = finish
+            e.MovementComponent.InputSpeed = self.BaseSpeed * 0.5
+            _TimerService:SetTimerOnce(function()
+                if isvalid(self) and _UtilLogic.ElapsedSeconds >= self.SlowUntil - 0.05 then
+                    self.Entity.MovementComponent.InputSpeed = self.BaseSpeed
+                end
+            end, finish - _UtilLogic.ElapsedSeconds)
+        elseif kind == "poison" or kind == "burn" then
+            if not isvalid(attacker) or not isvalid(e.HitComponent) then return end
+            -- ponytail: one DoT slot per mob; a new poison/burn replaces the running one. Callers that pass no tick damage get 2% MaxHp.
+            self:StopDot()
+            local dmg = math.floor(tick)
+            if dmg <= 0 then dmg = math.max(1, math.floor(self.MaxHp * 0.02)) end
+            local left = math.max(1, math.floor(seconds))
+            self.DotTimer = _TimerService:SetTimerRepeat(function()
+                if not isvalid(self) then return end
+                left = left - 1
+                if self.IsDead or not isvalid(attacker) or left < 0 then
+                    self:StopDot()
+                    return
+                end
+                local amount = dmg
+                if kind == "poison" then amount = math.min(dmg, math.floor(self.Hp) - 1) end
+                if amount > 0 then self.Entity.HitComponent:OnHit(attacker, amount, false, "dot", 1) end
+                if left == 0 then self:StopDot() end
+            end, 1, 1)
+        elseif kind == "knockback" then
+            if not isvalid(e.RigidbodyComponent) then return end
+            local dx = 0
+            if isvalid(attacker) then dx = e.TransformComponent.WorldPosition.x - attacker.TransformComponent.WorldPosition.x end
+            local away = 1
+            if dx < 0 then away = -1 end
+            -- ponytail: fixed impulses (push 3, pull up to 6 scaled by distance) instead of per-skill force values.
+            local force = away * 3
+            if tick < 0 or seconds < 0 then force = -away * math.min(6, math.abs(dx) * 1.5) end
+            self:Disable(0.3)
+            e.RigidbodyComponent:AddForce(Vector2(force, 1))
+        end
     end
 
     @ExecSpace("ServerOnly")
     method void Respawn()
-        if not isvalid(self.Entity) then return end
-        self.Entity:SetEnable(true)
-        self.Entity.AIWanderComponent.Enable = true
+        local e = self.Entity
+        if not isvalid(e) then return end
+        e:SetEnable(true)
+        self:StopDot()
         self.FrozenUntil = 0
-        self.Entity.RigidbodyComponent:SetWorldPosition(self.Home)
+        self.SlowUntil = 0
+        if isvalid(e.MovementComponent) then e.MovementComponent.InputSpeed = self.BaseSpeed end
+        self:SetAI(true)
+        e.RigidbodyComponent:SetWorldPosition(self.Home)
         self.Hp = self.MaxHp
-        self.Entity.StateComponent:ChangeState("IDLE")
-        self.Entity:SetVisible(true)
+        e.StateComponent:ChangeState("IDLE")
+        e:SetVisible(true)
         self.IsDead = false
     end
 
@@ -54,6 +174,7 @@ script Monster extends Component
         self.Hp = math.max(0, self.Hp - event.TotalDamage)
         if self.Hp > 0 then return end
         self.IsDead = true
+        self:StopDot()
         self.Entity.StateComponent:ChangeState("DEAD")
         _TimerService:SetTimerOnce(function()
             if not isvalid(self.Entity) then return end
@@ -65,9 +186,6 @@ script Monster extends Component
                 if isvalid(self) then self:Respawn() end
             end, self.RespawnDelay)
         end
-        attacker.PlayerAttack:DropLoot(self.Entity)
-        local species = string.match(self.Entity.Name or "", "Model_([%a]+)") or ""
-        local rewards = {Snail=1,BlueSnail=1,RedSnail=1,Slime=2,Pig=2,OrangeMushroom=3,RibonPig=4,Stump=5,Shroom=5,GreenMushroom=6,DarkStump=6,HornyMushroom=7,BlueMushroom=8,ZombieMushroom=11,DarkAxeStump=12,WildBoar=13,Fierry=18,Mano=50,IronHog=46,DarkStoneGolem=90,MixedStoneGolem=112,StoneGolem=145}
-        attacker.PlayerAttack:RewardHunt(rewards[species] or math.max(1,math.ceil(self.MaxHp/50)))
+        attacker.PlayerAttack:OnKill(self.Entity)
     end
 end

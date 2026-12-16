@@ -1,0 +1,1008 @@
+@Component
+script PlayerSkill extends Component
+
+    -- ClassSkills-driven skills: SP pools per tier, learning, casting, buffs, summons, the K (2) and P (9) panels.
+    -- Shared player state lives in self.Entity.PlayerAttack._T; self._T only holds this component's caches
+    -- (S = Id -> parsed row, lists, procs, gate, marks, ctx, gen, lock).
+
+    @ExecSpace("ServerOnly")
+    method void Init()
+        local my = self._T
+        if my.S then return end
+        my.S = {}
+        my.lists = {}
+        my.procs = {}
+        my.gate = {}
+        my.marks = {}
+        my.gen = my.gen or 0
+        my.lock = 0
+        local ds = _DataService:GetTable("ClassSkills")
+        if ds == nil then return end
+        local nums = {"Class","Path","Tier","MaxLevel","Range","Mobs","Hits","Dmg0","DmgPer","Mp0","MpPer","Cooldown","Dur0","DurPer","Val0","ValPer","Val2_0","Val2Per"}
+        local strs = {"Name","Prereq","Kind","Shape","Stat","Stat2","Element","Effect","Impact","Projectile"}
+        for r = 1,ds:GetRowCount() do
+            local id = tonumber(ds:GetCell(r,"Id"))
+            if id then
+                local s = {Id=id,req={}}
+                for _,c in ipairs(nums) do s[c] = tonumber(ds:GetCell(r,c)) or 0 end
+                for _,c in ipairs(strs) do s[c] = ds:GetCell(r,c) or "" end
+                for pid,plv in string.gmatch(s.Prereq,"(%d+):(%d+)") do s.req[#s.req+1] = {tonumber(pid),tonumber(plv)} end
+                my.S[id] = s
+                local key = s.Class*1000+s.Path*10+s.Tier
+                my.lists[key] = my.lists[key] or {}
+                table.insert(my.lists[key],id)
+                -- final attack / mortal blow / power knockback: passives that carry a Shape fire on hits
+                if s.Kind == "passive" and s.Shape ~= "" then my.procs[#my.procs+1] = id end
+            end
+        end
+        for id,s in pairs(my.S) do
+            local first = s.req[1]
+            -- e.g. Beholder's Healing/Buff: a passive whose prereq is a summon only counts while that summon is out
+            if s.Kind == "passive" and first and my.S[first[1]] and my.S[first[1]].Kind == "summon" then my.gate[id] = first[1] end
+        end
+        for _,list in pairs(my.lists) do table.sort(list) end
+        table.sort(my.procs)
+    end
+
+    @ExecSpace("ServerOnly")
+    method any Sk(integer id)
+        if not self._T.S then self:Init() end
+        return self._T.S[id]
+    end
+
+    @ExecSpace("ServerOnly")
+    method any St()
+        local t = self.Entity.PlayerAttack._T
+        t.sp = t.sp or {}
+        t.buff = t.buff or {}
+        t.cool = t.cool or {}
+        t.summons = t.summons or {}
+        t.slots = t.slots or {0,0,0,0,0,0,0,0}
+        t.combo = t.combo or 0
+        return t
+    end
+
+    @ExecSpace("ServerOnly")
+    method number At(any s, string col, integer n)
+        -- value at level n: X0 + XPer*(n-1) for Dmg, Mp, Dur, Val, Val2
+        local base = s[col .. "0"]
+        if col == "Val2" then base = s.Val2_0 end
+        return (base or 0)+(s[col .. "Per"] or 0)*(n-1)
+    end
+
+    @ExecSpace("ServerOnly")
+    method number StatVal(any s, integer n, string stat)
+        local sum = 0
+        if s.Stat == stat then sum = sum+self:At(s,"Val",n) end
+        if s.Stat2 == stat then sum = sum+self:At(s,"Val2",n) end
+        return sum
+    end
+
+    @ExecSpace("ServerOnly")
+    method integer Level(integer id)
+        return self:St().sp[id] or 0
+    end
+
+    @ExecSpace("ServerOnly")
+    method integer Lv(integer id)
+        -- effective level: GM freeCast can use unlearned skills at max level
+        local t = self:St()
+        local n = t.sp[id] or 0
+        if n < 1 and t.freeCast then
+            local s = self:Sk(id)
+            if s then n = math.max(1,s.MaxLevel) end
+        end
+        return n
+    end
+
+    @ExecSpace("ServerOnly")
+    method number Dir()
+        if self.Entity.PlayerControllerComponent.LookDirectionX < 0 then return -1 end
+        return 1
+    end
+
+    @ExecSpace("ServerOnly")
+    method number Bonus(string stat)
+        local t = self:St()
+        local now = _UtilLogic.ElapsedSeconds
+        local sum = 0
+        for id,n in pairs(t.sp) do
+            local s = self:Sk(id)
+            -- combo rows are read by ComboInfo, shaped passives are procs: neither is a flat bonus
+            if s and n > 0 and s.Kind == "passive" and s.Shape == "" and s.Stat ~= "combo" then
+                local gate = self._T.gate[id]
+                if not gate or (t.buff[gate] or 0) > now then sum = sum+self:StatVal(s,n,stat) end
+            end
+        end
+        for id,finish in pairs(t.buff) do
+            local s = self:Sk(id)
+            local status = stat == "freeze" or stat == "burn" or stat == "stun" or stat == "slow" or stat == "poison"
+            -- a summon's on-hit status applies only through SummonStrike (Beholder's mastery still counts while it is out)
+            if s and finish > now and s.Stat ~= "combo" and s.Kind ~= "attack" and (s.Kind ~= "debuff" or stat == "taunt") and not (s.Kind == "summon" and status) then
+                sum = sum+self:StatVal(s,math.max(1,self:Lv(id)),stat)
+            end
+        end
+        return sum
+    end
+
+    @ExecSpace("ServerOnly")
+    method table SkillsFor(integer job, integer path, integer tier)
+        if not self._T.S then self:Init() end
+        if tier <= 1 then path = 0 end
+        return self._T.lists[job*1000+path*10+tier] or {}
+    end
+
+    @ExecSpace("ServerOnly")
+    method integer SpAvailable(integer tier)
+        local t = self:St()
+        if tier < 1 or tier > (t.tier or 0) then return 0 end
+        local level = t.level or 1
+        local earned = 1+3*(math.max(level,120)-120)
+        if tier == 1 then
+            local start = 10
+            if t.job == 2 then start = 8 end
+            earned = 1+3*(math.min(30,math.max(start,level))-start)
+        elseif tier == 2 then earned = 1+3*(math.min(70,math.max(30,level))-30)
+        elseif tier == 3 then earned = 1+3*(math.min(120,math.max(70,level))-70) end
+        -- ponytail: no mastery books; 4th-job MaxLevel applies directly
+        for id,n in pairs(t.sp) do
+            local s = self:Sk(id)
+            if s and s.Tier == tier then earned = earned-n end
+        end
+        return math.max(0,earned)
+    end
+
+    @ExecSpace("ServerOnly")
+    method string LearnBlock(integer id)
+        -- "" when one more level can be learned, otherwise the reason shown to the player
+        local t = self:St()
+        local s = self:Sk(id)
+        if not s then return "없는 스킬" end
+        if t.job == 0 or s.Class ~= t.job or (s.Path ~= 0 and s.Path ~= t.path) then return "다른 직업의 스킬" end
+        if s.Tier > (t.tier or 0) then return s.Tier .. "차 전직 필요" end
+        if (t.sp[id] or 0) >= s.MaxLevel then return "최대 레벨" end
+        if s.Stat == "mastery" or s.Stat == "booster" or s.Stat == "proc" then
+            -- sword/axe/blunt/spear/polearm variants: weapon types are not modeled, so only one of each may be learned
+            for other,n in pairs(t.sp) do
+                local o = self:Sk(other)
+                if n > 0 and other ~= id and o and o.Class == s.Class and o.Path == s.Path and o.Tier == s.Tier and o.Kind == s.Kind and o.Stat == s.Stat then
+                    return "다른 무기 계열 스킬을 이미 배웠습니다"
+                end
+            end
+        end
+        for _,r in ipairs(s.req) do
+            if (t.sp[r[1]] or 0) < r[2] then
+                local p = self:Sk(r[1])
+                local name = tostring(r[1])
+                if p then name = p.Name end
+                return "선행 " .. name .. " Lv." .. r[2]
+            end
+        end
+        if self:SpAvailable(s.Tier) < 1 then return "SP 부족" end
+        return ""
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean CanLearn(integer id)
+        return self:LearnBlock(id) == ""
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean Learn(integer id)
+        if self:LearnBlock(id) ~= "" then return false end
+        local t = self:St()
+        local s = self:Sk(id)
+        local lv = (t.sp[id] or 0)+1
+        t.sp[id] = lv
+        if lv == 1 and s.Kind ~= "passive" then
+            local placed = false
+            for i = 1,8 do
+                if t.slots[i] == id then placed = true end
+            end
+            for i = 1,8 do
+                if not placed and (t.slots[i] or 0) == 0 then
+                    t.slots[i] = id
+                    placed = true
+                end
+            end
+        end
+        local pa = self.Entity.PlayerAttack
+        pa:MarkDirty()
+        if s.Kind == "passive" then pa:RefreshStats() end
+        return true
+    end
+
+    @ExecSpace("ServerOnly")
+    method void DefaultSlots()
+        local t = self:St()
+        local list = {}
+        for tier = t.tier or 0,1,-1 do
+            for _,id in ipairs(self:SkillsFor(t.job,t.path,tier)) do
+                if self:Sk(id).Kind ~= "passive" and (t.sp[id] or 0) > 0 then list[#list+1] = id end
+            end
+        end
+        local slots = {}
+        for i = 1,8 do slots[i] = list[i] or 0 end
+        t.slots = slots
+    end
+
+    @ExecSpace("ServerOnly")
+    method void ResetForJob()
+        if not self._T.S then self:Init() end
+        local t = self:St()
+        for _,summon in pairs(t.summons) do
+            if isvalid(summon.entity) then summon.entity:Destroy() end
+        end
+        t.summons = {}
+        t.buff = {}
+        t.cool = {}
+        t.combo = 0
+        t.charge = nil
+        self._T.gen = (self._T.gen or 0)+1
+        self._T.marks = {}
+        self._T.lock = 0
+    end
+
+    @ExecSpace("ServerOnly")
+    method string FxId(integer id, string role)
+        -- RUID column when filled, else an archetype from effect_map.md: {cast, projectile, hit}
+        local s = self:Sk(id)
+        if not s then return "" end
+        if (s[role] or "") ~= "" then return s[role] end
+        local A = {
+            fire={"d151372e94b14187a75456547d5618dc","520a54db1a1f4c5a9ea65e93784763d1","bd4b045ba925490d820b2e589e025c59"},
+            ice={"9e8c5830536d48fe93822ed3444c6269","d393500fd23f4537a2dd1f65089fc4a1","9bdeae82f43243ac9d0e271113685f2d"},
+            lightning={"df732e3d54da4d9bb5b97ca0f938b56f","d393500fd23f4537a2dd1f65089fc4a1","40042f32e1614a5ead6953c66aafd8be"},
+            poison={"b152ea3e87b6417780828d1fa6ebe849","5358aeab38b54e02819ce59329fd3469","b9efd2b388aa464ba6fea3a6795934b4"},
+            holy={"ba512e50ddad4231bd6093dd07afc00e","d393500fd23f4537a2dd1f65089fc4a1","6beb8d728a7d4cca92eb7f4d2d9c45f9"},
+            magic={"ba512e50ddad4231bd6093dd07afc00e","d393500fd23f4537a2dd1f65089fc4a1","6beb8d728a7d4cca92eb7f4d2d9c45f9"},
+            slash={"a0ed97b38ce04e0ba8c2b6141a859d31","","41e13add2ba746d9bbe624a31205a848"},
+            smash={"aae5027da69747d3b2cd2bd0f26987e0","","c07906d7adea4ce69a1054bc98d17431"},
+            thrust={"8c872c4fc04d4d12bf246e00bd096c17","1e06841cc18a47c9975303520f3429d6","7de8ece17986497ca8a17bb0557fc6f5"},
+            arrow={"963362c63ba74293b734e35fa623b90f","7a3054759da44af88328e5aa7607ff28","568444a71de948dcae294ff97813796e"},
+            rain={"01f39ee5971246ed8306bc471d44a1fd","6294c62288bd46beb2ff548bd8671ee0","fe220232a6a945339fb26a5009e555f2"},
+            star={"0ae88fa494e743158da6ddb81c0c55f2","551dec3dbf5e4a9f8eae6c9933f41bf2","458e72f0720a4584a9a7fc3642b6e601"},
+            dagger={"895ac1e384ea42ca8dd084f54ff3346b","","f342e1d9953f46e9ab003ba0e363ee2a"},
+            spin={"c28f866bc99841a3baf48d997c3a77e7","","5420f6979d1a4f0aa259a7268f67362b"},
+            aura={"46dc14ff1e4f4786be99a8f84b2db52a","","0017802d10d94bf8919a3bc1a309a752"},
+            guard={"e82d6af13a7c4d7388e88e4dfe5853f2","","0017802d10d94bf8919a3bc1a309a752"},
+            smoke={"14850c1b9eb941e9879cc9085b4e3bdc","","87f2af3580b849569a1ffad6af49c413"},
+            summon={"e8281161d25f4c90b9fbcbdc28c4f9f7","6916133630794912bcebe34dbab11631","c614fdcd64c54f6baf39d3f7708484c3"},
+        }
+        local key = s.Element
+        if s.Kind == "summon" and (role ~= "Impact" or not A[key]) then key = "summon"
+        elseif not A[key] then
+            if s.Kind == "move" or s.Stat == "stealth" then key = "smoke"
+            elseif s.Kind == "buff" or s.Kind == "heal" then key = "guard"
+            elseif s.Kind == "party" or s.Kind == "debuff" then key = "aura"
+            elseif s.Class == 2 then key = "magic"
+            elseif s.Class == 3 then
+                key = "arrow"
+                if s.Shape == "area" then key = "rain" end
+            elseif s.Class == 4 then
+                key = "dagger"
+                if s.Shape == "projectile" then key = "star" elseif s.Shape == "area" then key = "spin" end
+            elseif s.Path == 3 then key = "thrust"
+            elseif s.Mobs <= 1 then key = "smash"
+            else key = "slash" end
+        end
+        local index = 1
+        if role == "Projectile" then index = 2 elseif role == "Impact" then index = 3 end
+        local ruid = A[key][index]
+        if ruid == "" and role == "Projectile" then ruid = A.magic[2] end
+        return ruid
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Fx(integer id, string role, Entity target, number dir)
+        local ruid = self:FxId(id,role)
+        if ruid == "" or not isvalid(target) then return end
+        local y = 0
+        if role == "Impact" then y = 0.3 end
+        _EffectService:PlayEffectAttached(ruid,target,Vector3(0,y,0),0,Vector3(-dir,1,1),false)
+    end
+
+    @ExecSpace("ServerOnly")
+    method Entity SpawnSprite(string name, Vector3 pos, Entity map, string ruid, number life)
+        local e = _SpawnService:SpawnByModelId("model://0e3d95da-7e1b-563d-b414-8a08d33c3720",name,pos,map)
+        if not isvalid(e) then return nil end
+        e.SpriteRendererComponent.SpriteRUID = ruid
+        e:Destroy(life)
+        return e
+    end
+
+    @ExecSpace("ServerOnly")
+    method table Targets(string shape, number ox, number oy, number width, integer limit, number dir)
+        -- living mobs in a melee/line box in front of (ox,oy) or an area box centered on it, nearest first
+        local found = {}
+        local map = self.Entity.CurrentMap
+        if not isvalid(map) then return found end
+        local group = map:GetChildByName("Monster")
+        if not isvalid(group) then group = map:GetChildByName("Monsters") end
+        if not isvalid(group) then return found end
+        local children = group.Children
+        for i = 1,#children do
+            local mob = children[i]
+            if isvalid(mob) and isvalid(mob.Monster) and not mob.Monster.IsDead then
+                local q = mob.TransformComponent.WorldPosition
+                local dx = (q.x-ox)*dir
+                local dy = q.y-oy
+                local inside = dx >= -0.5 and dx <= width and math.abs(dy) <= 0.9
+                if shape == "area" then inside = math.abs(q.x-ox) <= width/2+0.3 and dy >= -1.2 and dy <= 2.2 end
+                if inside then found[#found+1] = {mob=mob,d=math.abs(q.x-ox)+math.abs(dy)} end
+            end
+        end
+        table.sort(found,function(a,b) return a.d < b.d end)
+        local list = {}
+        for i = 1,math.min(limit,#found) do list[i] = found[i].mob end
+        return list
+    end
+
+    @ExecSpace("ServerOnly")
+    method boolean HitOne(integer id, Entity mob, any ctx, number dir)
+        -- ponytail: Mobs cap = one small box per chosen mob; mobs stacked on the exact same spot share the hit
+        if not isvalid(mob) or not isvalid(mob.Monster) or mob.Monster.IsDead then return false end
+        local q = mob.TransformComponent.WorldPosition
+        local h = 0.3
+        if isvalid(mob.HitComponent) then h = math.max(0.15,mob.HitComponent.BoxSize.y/2) end
+        self._T.ctx = ctx
+        local hits = self.Entity.PlayerAttack:Attack(BoxShape(Vector2(q.x,q.y+h),Vector2(0.3,0.3),0),tostring(id),CollisionGroups.Monster)
+        self._T.ctx = nil
+        local landed = false
+        for _,c in pairs(hits or {}) do landed = true end
+        if landed then self:Fx(id,"Impact",mob,dir) end
+        return landed
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Status(Entity mob, string kind, number seconds, number tick)
+        if not isvalid(mob) or not isvalid(mob.Monster) or mob.Monster.IsDead then return end
+        local defaults = {stun=2,freeze=3,slow=4,poison=4,burn=4,knockback=0.4}
+        if seconds <= 0 then seconds = defaults[kind] or 2 end
+        if (kind == "poison" or kind == "burn") and tick <= 0 then
+            tick = math.max(1,math.floor(self.Entity.PlayerAttack:BaseAttack()*0.2))
+        end
+        mob.Monster:ApplyStatus(kind,seconds,tick,self.Entity)
+    end
+
+    @ExecSpace("ServerOnly")
+    method void ApplyStat(any s, string stat, number val, integer n, Entity mob, number dir)
+        if stat == "" or not isvalid(mob) then return end
+        local roll = _UtilLogic:RandomDouble()*100
+        local timed = {stun=true,freeze=true,slow=true,poison=true,burn=true}
+        if timed[stat] then
+            if roll >= val then return end
+            local tick = 0
+            if stat == "poison" or stat == "burn" then
+                -- debuff/passive Dmg is the tick % itself; an attack's DoT ticks at a quarter of its hit %
+                local pct = self:At(s,"Dmg",n)
+                if s.Kind == "attack" then pct = pct*0.25 end
+                if pct > 0 then tick = math.max(1,math.floor(self.Entity.PlayerAttack:BaseAttack()*pct/100)) end
+            end
+            self:Status(mob,stat,self:At(s,"Dur",n),tick)
+        elseif stat == "knockback" then
+            if val > 0 and roll < val then
+                self:Status(mob,"knockback",0,0)
+            elseif val < 0 and roll < -val then
+                -- negative knockback pulls toward the caster (Monster Magnet); Monster reads a negative tick as a pull
+                self:Status(mob,"knockback",0,-1)
+            end
+        elseif stat == "steal" then
+            if roll < val then self:Steal(mob) end
+        elseif s.Kind == "debuff" and (val < 0 or stat == "dmgup_pct") then
+            -- ponytail: only wdef cuts and dmgup_pct marks change damage (skill hits only); watk/acc cuts are cosmetic
+            local mark = self._T.marks[mob] or {}
+            mark[stat] = val
+            mark.finish = _UtilLogic.ElapsedSeconds+math.max(1,self:At(s,"Dur",n))
+            self._T.marks[mob] = mark
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Steal(Entity mob)
+        -- ponytail: may steal on every hit, not once per monster
+        local pa = self.Entity.PlayerAttack
+        local ids = {}
+        for item in string.gmatch(mob.Monster.Drops or "","(%d+):") do
+            local id = tonumber(item)
+            if pa:CanDrop(id) then ids[#ids+1] = id end
+        end
+        if #ids == 0 then return end
+        local item = ids[1+math.floor(_UtilLogic:RandomDouble()*#ids)]
+        if pa:GiveItem(item,1) then pa:NotifyHunt("스틸 · " .. pa:ItemCell(item,"Name")) end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Procs(Entity mob)
+        -- on-hit statuses granted by buffs/passives (ice charge freeze, hamstring slow, venom poison)
+        for _,kind in ipairs({"freeze","slow","poison","burn"}) do
+            local chance = self:Bonus(kind)
+            if chance > 0 and _UtilLogic:RandomDouble()*100 < chance then self:Status(mob,kind,0,0) end
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void TryProc(Entity mob, number dir)
+        -- final attack / mortal blow (Val = chance %, Dmg = extra hit %) and power knockback; one per attack
+        local t = self:St()
+        for _,pid in ipairs(self._T.procs) do
+            local s = self:Sk(pid)
+            local n = t.sp[pid] or 0
+            if n > 0 and s.Class == t.job and _UtilLogic:RandomDouble()*100 < self:At(s,"Val",n) then
+                if s.Dmg0 > 0 then
+                    local body = self.Entity
+                    local map = body.CurrentMap
+                    local gen = self._T.gen
+                    _TimerService:SetTimerOnce(function()
+                        if not isvalid(self) or not isvalid(body) or body.CurrentMap ~= map or self._T.gen ~= gen then return end
+                        self:HitOne(pid,mob,{scale=1},dir)
+                    end,0.15)
+                elseif s.Stat == "knockback" then
+                    self:Status(mob,"knockback",0,0)
+                end
+                return
+            end
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method any ComboInfo()
+        -- {max orbs, dmg % per orb} while a combo buff is on; the advanced passive replaces the base values
+        local t = self:St()
+        local now = _UtilLogic.ElapsedSeconds
+        local best = nil
+        local level = 1
+        for id,finish in pairs(t.buff) do
+            local s = self:Sk(id)
+            if s and s.Stat == "combo" and finish > now then
+                best = s
+                level = math.max(1,self:Lv(id))
+            end
+        end
+        if not best then return nil end
+        for id,n in pairs(t.sp) do
+            local s = self:Sk(id)
+            if s and s.Kind == "passive" and s.Stat == "combo" and n > 0 then
+                best = s
+                level = n
+            end
+        end
+        return {math.floor(self:At(best,"Val",level)),self:At(best,"Val2",level)}
+    end
+
+    @ExecSpace("ServerOnly")
+    method void AddOrb()
+        local info = self:ComboInfo()
+        if not info then return end
+        local t = self:St()
+        t.combo = math.min(info[1],(t.combo or 0)+1)
+    end
+
+    @ExecSpace("ServerOnly")
+    method void BreakStealth()
+        local t = self:St()
+        for id,_ in pairs(t.buff) do
+            local s = self:Sk(id)
+            if s and s.Stat == "stealth" then t.buff[id] = nil end
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void SpendCharge()
+        -- Charge Blow consumes the charge; Advanced Charge keeps it with 10 + 3*level %
+        local t = self:St()
+        local keep = 0
+        for id,n in pairs(t.sp) do
+            local s = self:Sk(id)
+            if s and s.Kind == "passive" and s.Stat == "charge" and n > 0 then keep = 10+3*n end
+        end
+        if _UtilLogic:RandomDouble()*100 < keep or not t.charge then return end
+        if t.charge.id then t.buff[t.charge.id] = nil end
+        t.charge = nil
+    end
+
+    @ExecSpace("ServerOnly")
+    method integer SkillDamage(integer id, Entity defender)
+        local pa = self.Entity.PlayerAttack
+        local base = pa:BaseAttack()
+        local s = self:Sk(id)
+        if not s then return math.max(1,base) end
+        local n = math.max(1,self:Lv(id))
+        local ctx = self._T.ctx or {}
+        local now = _UtilLogic.ElapsedSeconds
+        local pct = self:At(s,"Dmg",n)
+        if pct <= 0 then pct = 100 end
+        -- ponytail: Berserk's HP threshold is not encoded, so its dmgup passive is always on
+        local up = self:Bonus("dmgup_pct")+(ctx.combo or 0)*(ctx.perOrb or 0)+(ctx.charge or 0)
+        -- Piercing Arrow style: dmgup_pct on an attack grows per extra monster pierced
+        if s.Kind == "attack" then up = up+self:StatVal(s,n,"dmgup_pct")*((ctx.k or 1)-1) end
+        local def = 0
+        local mark = nil
+        if isvalid(defender) then
+            mark = self._T.marks[defender]
+            if isvalid(defender.Monster) then def = defender.Monster.Def or 0 end
+        end
+        if mark and mark.finish > now then
+            up = up+(mark.dmgup_pct or 0)
+            def = def*math.max(0,1+(mark.wdef or 0)/100)
+        end
+        def = def*math.max(0,1-self:StatVal(s,n,"ignoredef")/100)
+        local amp = 1
+        if s.Class == 2 then
+            local bonus = self:Bonus("element_amp")
+            if bonus > 0 then amp = bonus/100 end
+        end
+        local low = math.min(0.9,0.5+self:Bonus("mastery")/200)
+        local roll = low+(1-low)*_UtilLogic:RandomDouble()
+        local damage = math.max(1,math.floor(base*pct/100*(1+up/100)*amp*roll*(ctx.scale or 1)-def/2))
+        local steal = self:StatVal(s,n,"lifesteal")
+        if self._T.ctx and steal > 0 then
+            local player = self.Entity.PlayerComponent
+            player.Hp = math.min(player.MaxHp,player.Hp+math.floor(damage*steal/100))
+        end
+        -- ponytail: Sacrifice / Dragon Roar HP costs are not encoded and not charged
+        return damage
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Strike(integer id, integer n, number dir, any ctx)
+        local s = self:Sk(id)
+        local my = self._T
+        local body = self.Entity
+        local map = body.CurrentMap
+        local gen = my.gen
+        local width = math.max(0.5,s.Range)+self:Bonus("range")
+        local limit = math.max(1,s.Mobs)
+        local lines = math.max(1,s.Hits)
+        local shadow = self:Bonus("shadow_partner")
+        local alive = function()
+            return isvalid(self) and isvalid(body) and body.CurrentMap == map and my.gen == gen
+        end
+        local line = function(targets, first)
+            -- one hit line on every target; statuses and procs only on the first line
+            if not alive() then return end
+            for k,mob in ipairs(targets) do
+                ctx.k = k
+                if self:HitOne(id,mob,ctx,dir) and first then
+                    self:ApplyStat(s,s.Stat,self:At(s,"Val",n),n,mob,dir)
+                    self:ApplyStat(s,s.Stat2,self:At(s,"Val2",n),n,mob,dir)
+                    self:Procs(mob)
+                    if k == 1 then self:TryProc(mob,dir) end
+                end
+            end
+            if shadow > 0 and #targets > 0 then
+                -- shadow partner repeats the line at Val % damage
+                local copy = {scale=(ctx.scale or 1)*shadow/100,combo=ctx.combo,perOrb=ctx.perOrb,charge=ctx.charge}
+                _TimerService:SetTimerOnce(function()
+                    if not alive() then return end
+                    for k,mob in ipairs(targets) do
+                        copy.k = k
+                        self:HitOne(id,mob,copy,dir)
+                    end
+                end,0.08)
+            end
+        end
+        if s.Shape ~= "projectile" then
+            local p = body.TransformComponent.WorldPosition
+            local shape = "melee"
+            if s.Shape == "area" then shape = "area" end
+            local targets = self:Targets(shape,p.x,p.y,width,limit,dir)
+            line(targets,true)
+            for h = 2,lines do
+                _TimerService:SetTimerOnce(function() line(targets,false) end,0.1*(h-1))
+            end
+            return
+        end
+        -- projectile: HuntShot sprite flies to the farthest chosen target (or full range), then the line lands
+        local shot = self:FxId(id,"Projectile")
+        local fire = function(first)
+            if not alive() then return end
+            local p = body.TransformComponent.WorldPosition
+            local targets = self:Targets("melee",p.x,p.y,width,limit,dir)
+            local distance = width
+            if #targets > 0 then distance = math.max(0.1,math.abs(targets[#targets].TransformComponent.WorldPosition.x-p.x)) end
+            local flight = math.max(0.04,distance/9)
+            local sprite = self:SpawnSprite("HuntShot",Vector3(p.x,p.y+0.55,0),map,shot,flight)
+            if isvalid(sprite) then
+                sprite.SpriteRendererComponent.FlipX = dir > 0
+                _TweenLogic:MoveOffset(sprite,Vector2(dir*distance,0),flight,EaseType.Linear)
+            end
+            _TimerService:SetTimerOnce(function() line(targets,first) end,flight)
+        end
+        fire(true)
+        for h = 2,lines do
+            _TimerService:SetTimerOnce(function() fire(false) end,0.1*(h-1))
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Debuff(integer id, integer n, number dir)
+        -- applies Stat/Stat2 to mobs in range; Dmg on a debuff is only a DoT tick (Ninja Ambush), never a direct hit
+        local s = self:Sk(id)
+        local t = self:St()
+        local p = self.Entity.TransformComponent.WorldPosition
+        local shape = "area"
+        if s.Shape == "melee" then shape = "melee" end
+        local targets = self:Targets(shape,p.x,p.y,math.max(0.5,s.Range),math.max(1,s.Mobs),dir)
+        for _,mob in ipairs(targets) do
+            self:Fx(id,"Impact",mob,dir)
+            self:ApplyStat(s,s.Stat,self:At(s,"Val",n),n,mob,dir)
+            self:ApplyStat(s,s.Stat2,self:At(s,"Val2",n),n,mob,dir)
+        end
+        if s.Stat == "taunt" or s.Stat2 == "taunt" then
+            -- the exp/drop bonus is read by PlayerAttack through Bonus("taunt") while this lasts
+            t.buff[id] = _UtilLogic.ElapsedSeconds+math.max(1,self:At(s,"Dur",n))
+        end
+        if #targets == 0 then self.Entity.PlayerAttack:NotifyHunt(s.Name .. " · 범위 안에 몬스터가 없습니다") end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Buff(integer id, integer n)
+        local s = self:Sk(id)
+        local t = self:St()
+        local now = _UtilLogic.ElapsedSeconds
+        local duration = self:At(s,"Dur",n)
+        -- Dur 0 = instant (Hero's Will, Resurrection, Dispel): no player debuffs exist to cleanse
+        if duration <= 0 then return end
+        if s.Stat == "charge" then
+            for other,_ in pairs(t.buff) do
+                local c = self:Sk(other)
+                if c and c.Stat == "charge" then t.buff[other] = nil end
+            end
+            t.charge = {element=s.Element,finish=now+duration,id=id}
+        end
+        if s.Stat == "combo" and (t.buff[id] or 0) <= now then t.combo = 0 end
+        t.buff[id] = now+duration
+        self.Entity.PlayerAttack:RefreshStats()
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Summon(integer id, integer n)
+        local s = self:Sk(id)
+        local t = self:St()
+        local body = self.Entity
+        local now = _UtilLogic.ElapsedSeconds
+        local old = t.summons[id]
+        if old and isvalid(old.entity) then old.entity:Destroy() end
+        local duration = self:At(s,"Dur",n)
+        if duration <= 0 then duration = 30 end
+        local p = body.TransformComponent.WorldPosition
+        local sprite = self:SpawnSprite("HuntSummon",Vector3(p.x-self:Dir()*0.7,p.y+1,0),body.CurrentMap,self:FxId(id,"Projectile"),duration)
+        -- ponytail: Puppet does not draw aggro (monsters have no targeting); summons with Dmg 0 are stat carriers only
+        t.summons[id] = {entity=sprite,finish=now+duration,next=now+1,map=body.CurrentMap,gen=self._T.gen}
+        t.buff[id] = now+duration
+        self.Entity.PlayerAttack:RefreshStats()
+    end
+
+    @ExecSpace("ServerOnly")
+    method void SummonStrike(integer id)
+        local s = self:Sk(id)
+        if not s or s.Dmg0 <= 0 then return end
+        local n = math.max(1,self:Lv(id))
+        local dir = self:Dir()
+        local p = self.Entity.TransformComponent.WorldPosition
+        local range = s.Range
+        if range <= 0 then range = 4 end
+        for _,mob in ipairs(self:Targets("area",p.x,p.y,range*2,math.max(1,s.Mobs),dir)) do
+            if self:HitOne(id,mob,{scale=1},dir) then
+                self:ApplyStat(s,s.Stat,self:At(s,"Val",n),n,mob,dir)
+                self:ApplyStat(s,s.Stat2,self:At(s,"Val2",n),n,mob,dir)
+            end
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Move(integer id, integer n, number dir)
+        local s = self:Sk(id)
+        local t = self:St()
+        local body = self.Entity
+        if s.Stat ~= "teleport" then
+            -- Flash Jump style: Range = extra horizontal push
+            self:MoveLocal(false,dir*math.max(1,s.Range)*0.6,0.5,body.PlayerComponent.UserId)
+            return
+        end
+        local distance = self:At(s,"Val",n)
+        if distance <= 0 then
+            -- ponytail: Mystic Door always returns to Henesys (no map -> nearest town table)
+            _TeleportService:TeleportToMapPosition(body,Vector3(6.877745,-3.36,0),"map01")
+            return
+        end
+        distance = distance+self:Bonus("teleport")
+        local p = body.TransformComponent.WorldPosition
+        local x = p.x+dir*distance
+        -- ponytail: no foothold test; a blink past a platform edge drops the player, as classic teleport does
+        self:MoveLocal(true,x,p.y,body.PlayerComponent.UserId)
+        self:Fx(id,"Impact",body,dir)
+        for pid,pn in pairs(t.sp) do
+            local m = self:Sk(pid)
+            if m and pn > 0 and m.Kind == "passive" and m.Stat == "teleport" and m.Stat2 == "stun" then
+                -- Teleport Mastery: stun chance around the arrival point
+                for _,mob in ipairs(self:Targets("area",x,p.y,3,6,dir)) do self:ApplyStat(m,"stun",self:At(m,"Val2",pn),pn,mob,dir) end
+            end
+        end
+    end
+
+    @ExecSpace("Client")
+    method void MoveLocal(boolean blink, number x, number y)
+        -- player physics is client-driven, so the owner's client applies the blink (x,y = position) or push (x,y = force)
+        if self.Entity ~= _UserService.LocalPlayer then return end
+        local body = self.Entity
+        if blink then
+            body.RigidbodyComponent:SetWorldPosition(Vector2(x,y))
+        else
+            body.MovementComponent:Jump()
+            body.RigidbodyComponent:AddForce(Vector2(x,y))
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void CastSlot(integer i)
+        local t = self:St()
+        local pa = self.Entity.PlayerAttack
+        local id = t.slots[i] or 0
+        if t.job == 0 then
+            pa:NotifyHunt("전직 후 스킬을 사용할 수 있습니다 · J 전직 안내")
+        elseif id == 0 or not self:Sk(id) then
+            pa:NotifyHunt(i .. "번 슬롯이 비어 있습니다 · K 창에서 숫자로 등록")
+        else
+            self:Cast(id)
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Cast(integer id)
+        local pa = self.Entity.PlayerAttack
+        local t = self:St()
+        local s = self:Sk(id)
+        if not s then return end
+        if t.job == 0 then pa:NotifyHunt("전직 후 스킬을 사용할 수 있습니다 · J 전직 안내") return end
+        if s.Kind == "passive" then pa:NotifyHunt(s.Name .. " · 패시브 스킬은 항상 적용됩니다") return end
+        if s.Class ~= t.job or s.Tier > (t.tier or 0) or (s.Path ~= 0 and s.Path ~= t.path) then
+            pa:NotifyHunt(s.Name .. " · 현재 직업의 스킬이 아닙니다")
+            return
+        end
+        local n = self:Lv(id)
+        if n < 1 then pa:NotifyHunt(s.Name .. " · 미습득 · P에서 SP 투자") return end
+        local now = _UtilLogic.ElapsedSeconds
+        local my = self._T
+        if now < (my.lock or 0) then return end
+        if not t.freeCast and (t.cool[id] or 0) > now then
+            pa:NotifyHunt(s.Name .. " · " .. math.ceil(t.cool[id]-now) .. "초 남음")
+            return
+        end
+        local cost = math.max(0,math.floor(self:At(s,"Mp",n)))
+        if s.Class == 2 then
+            local amp = self:Bonus("element_amp")
+            if amp > 0 then cost = math.floor(cost*amp/100) end
+        end
+        -- ponytail: Infinity's zero-MP part has no key; only its dmgup/heal apply
+        if not t.freeCast and (t.mp or 0) < cost then pa:NotifyHunt("MP 부족 · W로 포션 사용") return end
+        local orbs = 0
+        if s.Stat2 == "combo" and s.Val2_0 < 0 then
+            -- finishers / Enrage: negative combo = orbs consumed
+            orbs = math.max(1,math.floor(-self:At(s,"Val2",n)))
+            if t.combo < orbs then pa:NotifyHunt(s.Name .. " · 콤보 구슬 " .. orbs .. "개 필요") return end
+        end
+        local charged = t.charge ~= nil and (t.charge.finish or 0) > now
+        local spends = s.Stat2 == "charge" and s.Val2_0 < 0
+        if spends and not charged then pa:NotifyHunt(s.Name .. " · 차지 스킬을 먼저 사용하세요") return end
+        if not t.freeCast then
+            t.mp = (t.mp or 0)-cost
+            if s.Cooldown > 0 then t.cool[id] = now+s.Cooldown end
+        end
+        my.lock = now+0.45-0.04*math.min(4,math.max(0,self:Bonus("booster")))
+        local dir = self:Dir()
+        self:Fx(id,"Effect",self.Entity,dir)
+        pa:NotifyHunt(s.Name .. " Lv." .. n)
+        local combo = t.combo
+        if orbs > 0 then t.combo = math.max(0,t.combo-orbs) end
+        if s.Kind == "attack" or s.Kind == "debuff" then self:BreakStealth() end
+        if s.Kind == "attack" then
+            local ctx = {scale=1,combo=0,perOrb=0}
+            local info = self:ComboInfo()
+            if info then
+                ctx.combo = combo
+                ctx.perOrb = info[2]
+            end
+            if charged then ctx.charge = self:Bonus("charge") end
+            if spends then self:SpendCharge() end
+            self:Strike(id,n,dir,ctx)
+            if orbs == 0 then self:AddOrb() end
+        elseif s.Kind == "debuff" then
+            self:Debuff(id,n,dir)
+        elseif s.Kind == "heal" then
+            local player = self.Entity.PlayerComponent
+            local pct = self:StatVal(s,n,"hpheal_pct")
+            player.Hp = math.min(player.MaxHp,player.Hp+math.floor(player.MaxHp*pct/100))
+        elseif s.Kind == "summon" then
+            self:Summon(id,n)
+        elseif s.Kind == "move" then
+            self:Move(id,n,dir)
+        else
+            self:Buff(id,n)
+        end
+    end
+
+    @ExecSpace("ServerOnly")
+    method void OnBasicHit(Entity mob)
+        if not isvalid(mob) then return end
+        local my = self._T
+        local body = self.Entity
+        local now = _UtilLogic.ElapsedSeconds
+        self:BreakStealth()
+        self:Procs(mob)
+        local shadow = self:Bonus("shadow_partner")
+        if shadow > 0 then
+            -- ponytail: the shadow copy of a basic hit uses BaseAttack, not the rolled basic damage
+            local damage = math.max(1,math.floor(body.PlayerAttack:BaseAttack()*shadow/100))
+            _TimerService:SetTimerOnce(function()
+                if not isvalid(mob) or not isvalid(body) or not isvalid(mob.Monster) or mob.Monster.IsDead or mob.CurrentMap ~= body.CurrentMap then return end
+                mob.HitComponent:OnHit(body,damage,false,"shadow",1)
+            end,0.08)
+        end
+        -- one orb and one final-attack roll per swing, however many mobs it hit
+        if now < (my.basicAt or 0) then return end
+        my.basicAt = now+0.25
+        -- ponytail: combo orbs only add damage to skills; the hub computes basic damage itself
+        self:AddOrb()
+        self:TryProc(mob,self:Dir())
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Tick(number now)
+        if not self._T.S then self:Init() end
+        local t = self:St()
+        local my = self._T
+        local body = self.Entity
+        local changed = false
+        for id,finish in pairs(t.buff) do
+            if finish <= now then
+                t.buff[id] = nil
+                changed = true
+            end
+        end
+        if t.charge and ((t.charge.finish or 0) <= now or not t.buff[t.charge.id or 0]) then t.charge = nil end
+        if t.combo > 0 and not self:ComboInfo() then t.combo = 0 end
+        if now >= (my.healAt or 0) then
+            my.healAt = now+4
+            -- Infinity-style buffs: hpheal_pct of max HP every 4 s
+            local pct = 0
+            for id,_ in pairs(t.buff) do
+                local s = self:Sk(id)
+                if s and s.Kind ~= "debuff" and s.Kind ~= "heal" then pct = pct+self:StatVal(s,math.max(1,self:Lv(id)),"hpheal_pct") end
+            end
+            local player = body.PlayerComponent
+            if pct > 0 and player.Hp > 0 then player.Hp = math.min(player.MaxHp,player.Hp+math.floor(player.MaxHp*pct/100)) end
+            for mob,mark in pairs(my.marks) do
+                if mark.finish <= now or not isvalid(mob) then my.marks[mob] = nil end
+            end
+        end
+        local dir = self:Dir()
+        local p = body.TransformComponent.WorldPosition
+        for id,summon in pairs(t.summons) do
+            if now >= summon.finish or summon.map ~= body.CurrentMap or summon.gen ~= my.gen then
+                if isvalid(summon.entity) then summon.entity:Destroy() end
+                t.summons[id] = nil
+                if t.buff[id] then
+                    t.buff[id] = nil
+                    changed = true
+                end
+            else
+                if isvalid(summon.entity) then summon.entity.TransformComponent.WorldPosition = Vector3(p.x-dir*0.7,p.y+1,0) end
+                if now >= summon.next then
+                    summon.next = now+1.5
+                    self:SummonStrike(id)
+                end
+            end
+        end
+        if changed then body.PlayerAttack:RefreshStats() end
+    end
+
+    @ExecSpace("ServerOnly")
+    method table PageRows()
+        local t = self:St()
+        local top = math.max(1,t.tier or 1)
+        local tab = t.skillTab or top
+        if tab < 1 or tab > top then
+            tab = top
+            t.skillTab = tab
+        end
+        local list = self:SkillsFor(t.job,t.path,tab)
+        local pages = math.max(1,math.ceil(#list/8))
+        t.page = (t.page or 0)%pages
+        local rows = {}
+        for i = 1,8 do rows[i] = list[t.page*8+i] end
+        return {rows=rows,tab=tab,pages=pages}
+    end
+
+    @ExecSpace("ServerOnly")
+    method string PanelText(integer panel)
+        local t = self:St()
+        if t.job == 0 or (t.tier or 0) < 1 then
+            return "스킬   ·   K 닫기\n\n전직 후 스킬을 배울 수 있습니다\nJ 전직 안내를 확인하세요"
+        end
+        local page = self:PageRows()
+        local now = _UtilLogic.ElapsedSeconds
+        local target = math.max(1,math.min(8,t.target or 1))
+        local kinds = {attack="공격",buff="버프",passive="패시브",party="파티",debuff="디버프",summon="소환",move="이동",heal="회복"}
+        local text = page.tab .. "차 스킬   ·   " .. (t.page+1) .. "/" .. page.pages .. "   ·   대상 슬롯 [" .. target .. "]\nT 차수   N 다음   M 슬롯 변경   K 닫기\n"
+        if panel == 9 then
+            text = page.tab .. "차 SP 분배   ·   남은 SP " .. self:SpAvailable(page.tab) .. "   ·   " .. (t.page+1) .. "/" .. page.pages .. "\nT 차수   N 다음   M 단위 +" .. (t.batch or 1) .. "   P 닫기\n"
+        end
+        local count = 0
+        for i,id in ipairs(page.rows) do
+            local s = self:Sk(id)
+            local lv = t.sp[id] or 0
+            local line = "\n[" .. i .. "] " .. s.Name .. "   " .. lv .. "/" .. s.MaxLevel .. "   " .. (kinds[s.Kind] or s.Kind)
+            if panel == 9 then
+                local why = self:LearnBlock(id)
+                if lv >= s.MaxLevel then line = line .. "   MAX"
+                elseif why ~= "" and why ~= "SP 부족" then line = line .. "   · " .. why end
+            elseif s.Kind ~= "passive" then
+                line = line .. "   MP " .. math.max(0,math.floor(self:At(s,"Mp",math.max(1,lv))))
+                if (t.buff[id] or 0) > now then line = line .. "   ON " .. math.ceil(t.buff[id]-now) .. "초"
+                elseif (t.cool[id] or 0) > now then line = line .. "   쿨 " .. math.ceil(t.cool[id]-now) .. "초" end
+                if lv < 1 then line = line .. "   미습득" end
+            end
+            text = text .. line
+            count = count+1
+        end
+        if count == 0 then text = text .. "\n이 차수에 표시할 스킬이 없습니다" end
+        if panel == 9 then return text .. "\n\n숫자로 SP 투자 · 선행 스킬과 최대 레벨을 확인하세요" end
+        local names = {}
+        for i = 1,8 do
+            local s = self:Sk(t.slots[i] or 0)
+            local label = "-"
+            if s then label = s.Name end
+            if i == target then label = ">" .. label end
+            names[i] = i .. " " .. label
+        end
+        return text .. "\n\n슬롯   " .. table.concat(names,"   ",1,4) .. "\n         " .. table.concat(names,"   ",5,8) .. "\n숫자로 대상 슬롯에 등록 · 창을 닫고 숫자로 사용"
+    end
+
+    @ExecSpace("ServerOnly")
+    method void PanelKey(integer key)
+        -- panel 2 (K): T tier tab, N page, M target slot, digit = put that row's skill in the target slot
+        -- panel 9 (P): T tier tab, N page, M SP step 1/5, digit = invest SP in that row
+        local t = self:St()
+        local pa = self.Entity.PlayerAttack
+        if t.job == 0 then return end
+        if key == 20 then
+            local top = math.max(1,t.tier or 1)
+            local tab = t.skillTab or top
+            if tab >= top or tab < 1 then tab = 1 else tab = tab+1 end
+            t.skillTab = tab
+            t.page = 0
+        elseif key == 15 then
+            t.page = (t.page or 0)+1
+        elseif key == 21 then
+            if t.panel == 9 then
+                if (t.batch or 1) == 1 then t.batch = 5 else t.batch = 1 end
+            else
+                t.target = math.max(1,math.min(8,t.target or 1))%8+1
+            end
+        elseif key >= 1 and key <= 8 then
+            local id = self:PageRows().rows[key]
+            local s = self:Sk(id or 0)
+            if not s then return end
+            if t.panel == 9 then
+                local done = 0
+                for i = 1,math.max(1,t.batch or 1) do
+                    if self:Learn(id) then done = done+1 end
+                end
+                if done > 0 then pa:NotifyHunt(s.Name .. " Lv." .. t.sp[id]) else pa:NotifyHunt(s.Name .. " · " .. self:LearnBlock(id)) end
+                return
+            end
+            if s.Kind == "passive" then pa:NotifyHunt(s.Name .. " · 패시브는 슬롯에 등록할 수 없습니다") return end
+            if (t.sp[id] or 0) < 1 and not t.freeCast then pa:NotifyHunt(s.Name .. " · 미습득 · P에서 SP 투자") return end
+            local target = math.max(1,math.min(8,t.target or 1))
+            for i = 1,8 do
+                if t.slots[i] == id then t.slots[i] = t.slots[target] or 0 end
+            end
+            t.slots[target] = id
+            t.target = target%8+1
+            pa:MarkDirty()
+            pa:NotifyHunt("[" .. target .. "] " .. s.Name .. " 등록")
+        end
+    end
+end

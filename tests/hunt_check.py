@@ -1,600 +1,829 @@
-"""Offline end-to-end graph validation and mocked execution of actual mLua methods."""
+"""RPG overhaul checks: dataset integrity, then the real mLua components run under lupa with mocked MSW services.
+
+Every .mlua in MyDesk is transpiled line-for-line to Lua (annotations dropped, `method`/`handler` -> functions,
+`property` -> defaults), so a syntax error or a runtime Lua error points at the original line number.
+"""
 from pathlib import Path
-from collections import Counter,defaultdict
-import json,re
+from collections import Counter
+import csv, json, re
+import lupa
 from lupa import LuaRuntime
-w=Path(__file__).resolve().parents[1]/'world'
-import csv
-with (w/'RootDesk/MyDesk/HuntSkills.csv').open(encoding='utf-8-sig') as f:
-    titles=Counter((int(r['Path']),int(r['Tier']),r['Title']) for r in csv.DictReader(f) if int(r['Tier'])>1)
-assert titles==Counter({(path,tier,title):3 for path,line in enumerate('''파이터 크루세이더 히어로
-페이지 나이트 팔라딘
-스피어맨 용기사 다크나이트
-위자드(불독) 메이지(불독) 아크메이지(불독)
-위자드(썬콜) 메이지(썬콜) 아크메이지(썬콜)
-클레릭 프리스트 비숍
-헌터 레인저 보우마스터
-사수 저격수 신궁
-어쌔신 허밋 나이트로드
-시프 시프마스터 섀도어
-인파이터 버커니어 바이퍼
-건슬링거 발키리 캡틴'''.splitlines(),1) for tier,title in enumerate(line.split(),2)})
-src=Path.home()/'msw/workspaces/빅토리아_RPG/map'
-def cs(e):return {c['@type'].split('.')[-1]:c for c in e['jsonString']['@components']}
-def load(p):return json.loads(p.read_text())['ContentProto']['Entities']
-def mobs(es):return {e['id']:cs(e)['TransformComponent']['Position'] for e in es if 'Monster' in cs(e)}
-original={p.stem:mobs(load(p)) for p in src.glob('*.map') if p.stem!='디버그룸'}
-fields={k for k,v in original.items() if v}
-maps={p.stem:load(p) for p in (w/'map').glob('*.map')}
-assert len(maps)==41 and len(fields)==32
-ids={}
-portals={}
-links=defaultdict(set)
-refs=set()
-for k,es in maps.items():
-    paths={e['path'] for e in es}
-    assert any('SpawnLocationComponent' in cs(e) for e in es)
-    if k in fields:
-        assert mobs(es)==original[k]
-        assert len([e for e in es if e['path'] in ('/maps/'+k+'/Monster','/maps/'+k+'/Monsters')])==1
-    for e in es:
-        j=e['jsonString']
-        assert e['id'] not in ids and e['path']==j['path'] and e['path'].split('/')[2]==k
-        ids[e['id']]=k
-        if e['path'].count('/')>3:assert e['path'].rsplit('/',1)[0] in paths
-        c=cs(e)
-        if 'Monster' in c:
-            assert c['Monster']['MaxHp']>0 and c['MonsterAttack']['ContactDamage']>0
-            assert c['SpriteRendererComponent']['SpriteRUID'] and c['StateAnimationComponent']['ActionSheet']
-            assert c['HitComponent']['CollisionGroup']['Id']=='8992acd1e8cd45838db6f10a7b41df09'
-            assert j['enable'] and j['visible'] and c['Monster']['RespawnOn']
-        if 'PortalComponent' in c:
-            assert j['enable'] and c['PortalComponent']['Enable']
-            portals[e['id']]=c['PortalComponent']['PortalEntityRef']['EntityId']
-    refs.update(re.findall(r'[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}',str(es)))
-assert not refs-ids.keys(),refs-ids.keys()
-for a,b in portals.items():
-    assert b in portals
-    if ids[a]!=ids[b]:
-        assert portals[b]==a
-        links[ids[a]].add(ids[b])
-seen={'map01'}
-while True:
-    more=set.union(seen,*(links[n] for n in seen))
-    if seen==more:break
-    seen=more
-assert seen==set(maps),set(maps)-seen
-print(len(seen),'reachable maps,',len(fields),'fields,',sum(map(len,original.values())),'original monster positions,',len(portals),'portal endpoints')
-lua=LuaRuntime()
-lua.execute("""
-function isvalid(x) return x~=nil end
-function Vector2(x,y) return {x=x,y=y} end
-function Vector3(x,y,z) return {x=x,y=y,z=z} end
-function BoxShape(p,s,r) return {Position=p,Size=s} end
-CollisionGroups={Player=1,Monster=2}
-_UtilLogic={ElapsedSeconds=20}
-_TimerService={SetTimerOnce=function(self,f,t) self[t]=f end}
-_TeleportService={TeleportToMapPosition=function(self,e,pos,k) self.dest=k end}
-store={GetAndWait=function(self,k) return 0,self[k] end,SetAndWait=function(self,k,v) self[k]=v return 0 end}
-_DataStorageService={GetUserDataStorage=function() return store end}
-p={Admitted=true,Ready=false,Points=0,Level=1,_T={},SafeUntil=0,NextScan=0,NextAttack=0,Entity={PlayerComponent={UserId='owner'},CurrentMap={},TransformComponent={WorldPosition=Vector3(1,2,0)}}}
-p.Entity.PlayerAttack=p
-function p:NotifyHunt(text) self.last=text end
-m={MaxHp=45,RespawnOn=true,RespawnDelay=20,DestroyDelay=0.6,IsDead=false,Entity={CurrentMap=p.Entity.CurrentMap,TransformComponent={WorldPosition=Vector3(1,2,0)},StateComponent={ChangeState=function(self,s) self.state=s end},RigidbodyComponent={SetWorldPosition=function(self,pos) self.pos=pos end},HitComponent={BoxSize=Vector2(1,1)}}}
-m.Entity.Monster=m
-function m.Entity:SetVisible(v) self.visible=v end
-function m.Entity:SetEnable(v) self.enable=v end
-a={Entity=m.Entity,ContactDamage=35,NextContact=0}
-m.Entity.MonsterAttack=a
-function a:AttackFast(shape,info,group) assert(group==1) p:HandleHuntDamage({AttackerEntity=m.Entity,TotalDamage=self:CalcDamage()}) end
-function p.Entity.CurrentMap:GetChildByName(name) return {Children={m.Entity}} end
-p._T.lastMap=p.Entity.CurrentMap
-""")
-for obj,name in [('p','PlayerAttack'),('m','Monster'),('a','MonsterAttack')]:
-    s=(w/'RootDesk/MyDesk'/(name+'.mlua')).read_text().expandtabs(4)
-    for f,args,body in re.findall(r'(?m)^    (?:method \w+ |handler )(\w+)\(([^\n]*)\)\n([\s\S]*?)^    end\s*$',s):
-        if f=='NotifyHunt':continue
-        args=','.join(x.split()[-1] for x in args.split(',') if x)
-        lua.execute('function '+obj+':'+f+'('+args+')\n'+body+'\nend')
-import csv
-for name in ('HuntItems','HuntSkills'):
-    with (w/'RootDesk/MyDesk'/(name+'.csv')).open(encoding='utf-8-sig') as f:
-        rows=list(csv.DictReader(f))
-    assert len(rows)==(469 if name=='HuntItems' else 134)
-    lua.globals()[name]=lua.table_from([lua.table_from(r) for r in rows])
-lua.execute("""
-_DataService={GetTable=function(self,name) local tbl=_G[name] tbl.GetCell=function(s,i,k) return s[i][k] end return tbl end}
-function _UtilLogic:RandomDouble() return self.roll or 0.9 end
-_SpawnService={SpawnByModelId=function(self,id,n,p,map)
-  return {CurrentMap=map,TransformComponent={WorldPosition=p},SpriteRendererComponent={},Destroy=function(self,d) if not d then self.gone=true end end}
-end}
-_EffectService={PlayEffectAttached=function(self,id,target) assert(#id==32) if target==p.Entity then self.id=id else self.impact=id end end}
-EaseType={Linear=0}
-_TweenLogic={MoveOffset=function(self,sprite,offset,time,ease)
- assert(#sprite.SpriteRendererComponent.SpriteRUID==32 and time>0 and ease==0)
- self.flight=time
-end}
-function landShot(id)
- if HuntSkills[id].Projectile~="" then
-   assert(_TweenLogic.flight)
-   _TimerService[_TweenLogic.flight]()
- end
-end
-m.Entity.Name="Model_RedSnail"
-m.Entity.AIWanderComponent={Enable=true}
-m.Entity.RigidbodyComponent.AddForce=function(self,v) self.force=v end
-m.Entity.HitComponent.OnHit=function(self,e,amount) self.dot=amount end
-p.Entity.PlayerControllerComponent={LookDirectionX=1}
-p.Entity.MovementComponent={Jump=function() return true end}
-p.Entity.RigidbodyComponent={AddForce=function() end}
-p.Entity.CurrentMapName="map01"
-function p:Attack(shape,tag,group)
- assert(group==2 and self:CalcDamage(self.Entity,m.Entity,tag)>0)
- self.attacks=(self.attacks or 0)+1
- return {{Entity=m.Entity}}
-end
-_UserService={LocalPlayer=p.Entity}
-bar={TextComponent={}}
-menu={TextComponent={}}
-_EntityService={GetEntityByPath=function(self,path)
- if path=="/ui/DefaultGroup/HuntStatus" then return bar end
- if path=="/ui/DefaultGroup/HuntPanel" then return menu end
- if path:find("/ui/DefaultGroup/Hunt") then
-    cards=cards or {}
-    cards[path]=cards[path] or {SpriteGUIRendererComponent={},TextComponent={}}
-    return cards[path]
- end
- error(path)
-end}
-local render=p.RenderHunt
-function p:RenderHunt(text,panel,recipient)
- assert(recipient==self.Entity.PlayerComponent.UserId)
- render(self,text,panel)
- self.hud=bar.TextComponent.Text
- self.panel=menu.TextComponent.Text
- assert(menu.Enable==(panel~=""))
-end
-senderUserId="owner"
-""")
-lua.execute("""
-p:LoadHunt()
-m:OnBeginPlay()
-assert(p.Ready and p.Level==1 and p.Points==0)
-p:OnUpdate(0.2)
-assert(p.Entity.PlayerComponent.Hp==965)
-local hit={AttackerEntity=p.Entity,TotalDamage=p:CalcDamage()}
-for i=1,3 do
- m:HandleHitEvent(hit)
- assert(not m.IsDead)
- m:HandleHitEvent(hit)
- m:HandleHitEvent(hit)
- assert(m.IsDead and p.Points==i)
- _TimerService[0.6]()
- assert(not m.Entity.visible)
- _TimerService[20]()
- assert(not m.IsDead and m.Hp==45 and m.Entity.visible and m.Entity.RigidbodyComponent.pos.x==1)
-end
-assert(p.Level==2 and p.Experience==0 and p:CalcDamage()==37)
-p.Points=0
-p:LoadHunt()
-assert(p.Points==3 and p.Level==2)
-p:HandleHuntDamage({AttackerEntity=m.Entity,TotalDamage=2000})
-assert(_TeleportService.dest=='map01' and p.Entity.PlayerComponent.Hp==1075)
-""")
-print('Mock combat, contact, KO, respawn, score, level and reload passed')
-lua.execute("""
-local function advance(n) _UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+n end
-local function key(k) advance(0.3) p:HuntCommand(k) end
-store.victoria_rpg_v4=nil
-store.victoria_rpg_v2=nil
-store.victoria_hunt_v1="135"
-p:LoadHunt()
-assert(p.Level==10 and p.Points==135)
-for _,roll in ipairs({0.9,0.01,0.08,0.2}) do
-  _UtilLogic.roll=roll
-  p:DropLoot(m.Entity)
-end
-assert(#p._T.drops==4)
-senderUserId="other"
-key(9)
-assert(#p._T.drops==4)
-senderUserId="owner"
-p.Entity.TransformComponent.WorldPosition.x=100
-key(9)
-assert(#p._T.drops==4)
-p.Entity.TransformComponent.WorldPosition.x=1
-key(9)
-assert(#p._T.drops==0 and p._T.bag[18]==1 and p._T.bag[311]==1 and p._T.bag[1]==1)
-key(9)
-assert(p._T.bag[18]==1)
-p._T.mp=0
-p._T.bag[2]=1
-key(14)
-assert(p._T.mp==200 and p._T.bag[2]==0)
-p:LoadHunt()
-assert(p._T.bag[18]==1 and p._T.bag[2]==nil)
-key(11)
-assert(string.find(p._T.cards,"달팽이"))
-key(12)
-assert(string.find(p.panel,"마법사"))
-local function mentor(j)
- p.Entity.TransformComponent.WorldPosition=Vector3(({7.605,-8.8,14.674,-17.68,8.948})[j],({-16.575,-0.22,-3.265,-0.62,-2.795})[j],0)
-end
-local tested=0
-for j,map in ipairs({"perion","ellinia","map01","kerning"}) do
-  store.victoria_rpg_v4=nil
-  store.victoria_rpg_v2="0|0|"
-  p:LoadHunt()
-  p.Entity.CurrentMapName=map
-  mentor(j)
-  key(10) key(10)
-  assert(p._T.job==0)
-  p.Level=(j==2 and 8 or 10)
-  key(10)
-  assert(p._T.job==0)
-  key(10)
-  assert(p._T.job==j and p._T.power>0)
-  key(2)
-  assert(not p._T.cool[p._T.slots[j][2]])
-  p.Entity.CurrentMapName="lith"
-  key(10) key(10)
-  assert(p._T.job==j)
-  p:LoadHunt()
-  assert(p._T.job==j and p._T.power>0)
-  p.Level=30
-  for slot,id in ipairs(p._T.slots[j]) do
-    advance(5)
-    p._T.mp=0
-    key(slot)
-    assert(not p._T.cool[id])
-    p._T.mp=400
-    key(slot)
-    landShot(id)
-    assert(p._T.cool[id] and p._T.mp<400 and _EffectService.id==HuntSkills[id].Effect)
-    local after=p._T.mp
-    advance(1)
-    key(slot)
-    assert(p._T.mp==after)
-    if id==8 then _TimerService[1]() assert(m.Entity.HitComponent.dot>0) end
-    if id==10 then assert(not m.Entity.AIWanderComponent.Enable) advance(4) _TimerService[3]() assert(m.Entity.AIWanderComponent.Enable) end
-    tested=tested+1
-  end
-end
-assert(tested==23)
-assert(not p:ReadProfile("900|4|999=9,"))
-assert(not p:ReadProfile("1|1|1=4,1=8,"))
-""")
-print('Mock inventory, profile migration, pickup checks, 4 jobs and all 23 skill casts passed')
-lua.execute("""
-p.Entity.CurrentMapName="map01"
-p._T.job=1
-p._T.bag={[1]=1,[3]=1,[311]=5}
-p.Entity.PlayerComponent.Hp=500
-p:Drink(false)
-assert(p.Entity.PlayerComponent.Hp==600)
-assert(p:CalcDamage(nil,nil,"1")==math.floor(p:CalcDamage()*2*1.5))
-p._T.buff={}
-p._T.buff[5]=_UtilLogic.ElapsedSeconds+5
-p:HandleHuntDamage({AttackerEntity=m.Entity,TotalDamage=100})
-assert(p.Entity.PlayerComponent.Hp==555,tostring(p.Entity.PlayerComponent.Hp))
-p._T.buff[14]=_UtilLogic.ElapsedSeconds+5
-p:HandleHuntDamage({AttackerEntity=m.Entity,TotalDamage=100})
-assert(p.Entity.PlayerComponent.Hp==555,tostring(p.Entity.PlayerComponent.Hp))
-p:DropLoot(m.Entity)
-_UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+61
-p:Pickup()
-assert(#p._T.drops==0 and p._T.bag[2]==nil)
-local previous=store.victoria_rpg_v4
-store.victoria_rpg_v4="corrupt"
-p:LoadHunt()
-p:SaveProfile()
-assert(not p._T.storage and store.victoria_rpg_v4=="corrupt")
-store.victoria_rpg_v4=previous
-""")
-ui=load(w/'ui/DefaultGroup.ui')
-assert {e['path'] for e in ui if 'Hunt' in e['path']}>={'/ui/DefaultGroup/HuntPanel','/ui/DefaultGroup/HuntStatus'}
-desk=w/'RootDesk/MyDesk'
-attack=(desk/'PlayerAttack.mlua').read_text()
-assert json.loads((desk/'HuntDrop.model').read_text())['EntryKey'] in attack
-assert all('member '+key+' =' in (w/'Environment/NativeScripts/Enum/KeyboardKey.d.mlua').read_text() for key in re.findall(r'KeyboardKey\.(\w+)',attack))
-print('HUD, controls, drop expiry, potion, buffs and corrupt-save protection passed')
-lua.execute("""
-local function key(k)
-  _UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+0.5
-  p:HuntCommand(k)
-end
-local function level(l)
-  p.Points=math.floor(1.5*l*(l-1))
-  p:RefreshStats()
-  assert(p.Level==l)
-end
-local seen={}
-local visited={}
-local function checkSkills()
-  for slot,id in ipairs(p:PageSkills()) do
-    _UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+50
-    p._T.mp=2000
-    local before=p.attacks or 0
-    key(slot)
-    landShot(id)
-    assert(p._T.cool[id] and p._T.cool[id]>_UtilLogic.ElapsedSeconds, id)
-    assert(p._T.mp<2000 and _EffectService.id==HuntSkills[id].Effect)
-    if HuntSkills[id].Impact~="" then assert(p.attacks>before and _EffectService.impact==HuntSkills[id].Impact,id) end
-    seen[id]=true
-  end
-end
-for j,home in ipairs({"perion","ellinia","map01","kerning","lith"}) do
-  for choice=1,({3,3,2,2,2})[j] do
-    store.victoria_rpg_v4=nil
-    store.victoria_rpg_v2="135|0|18=3,"
-    p.Entity.CurrentMapName=home
-    p.Entity.TransformComponent.WorldPosition=Vector3(({7.605,-8.8,14.674,-17.68,8.948})[j],({-16.575,-0.22,-3.265,-0.62,-2.795})[j],0)
-    p:LoadHunt()
-    assert(p.Level==10 and p._T.bag[18]==3)
-    key(10) key(10)
-    assert(p._T.job==j and p._T.tier==1 and p._T.power>0)
-    level(30)
-    checkSkills()
-    local path=p._T.options[j][choice]
-    for stage,need in ipairs({30,70,120}) do
-      level(need-1)
-      key(10) key(10)
-      assert(p._T.tier==stage)
-      level(need)
-      p.Entity.CurrentMapName="sleepywood"
-      key(10) key(10)
-      assert(p._T.tier==stage)
-      p.Entity.CurrentMapName=home
-      key(10)
-      assert(p._T.panel==10 and p._T.offer==j)
-      key(1)
-      assert(p._T.trial==stage+1)
-      key(10)
-      assert(p._T.tier==stage)
-      m.Entity.Monster.MaxHp=8500
-      for n=1,stage*10 do p:DropLoot(m.Entity) end
-      assert(p._T.kills==stage*10)
-      key(10)
-      if stage==1 then
-        assert(p._T.panel==3)
-        key(8) key(10)
-        assert(p._T.tier==1)
-        key(choice)
-        _UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+7
-        key(10)
-        assert(p._T.tier==1)
-        key(choice)
-      end
-      key(10)
-      assert(p._T.tier==stage+1 and p._T.path==path and p._T.active==stage+1)
-      p:LoadHunt()
-      assert(p._T.tier==stage+1 and p._T.path==path and p._T.job==j and p._T.bag[18]==3)
-      assert(p._T.storage and p.Level==need and p._T.power>0)
-      checkSkills()
-      key(16)
-      assert(p._T.active==1 and p:PageSkills()[1]==p._T.slots[j][1])
-      key(16)
-      assert(p._T.active==stage+1)
+
+w = Path(__file__).resolve().parents[1] / 'world'
+desk = w / 'RootDesk/MyDesk'
+def rows(name): return list(csv.DictReader((desk / (name + '.csv')).open(encoding='utf-8-sig')))
+def num(v): return float(v or 0)
+
+# ---------------- data integrity ----------------
+items, skills, quests = rows('HuntItems'), rows('ClassSkills'), rows('QuestData')
+npcs, shops, mobs = rows('NpcData'), rows('ShopData'), rows('MonsterData')
+assert [int(r['Id']) for r in items] == list(range(1, len(items) + 1)), 'HuntItems Id must equal row number'
+item = {int(r['Id']): r for r in items}
+assert [item[i]['Name'] for i in (470, 471, 472, 473)] == ['검은 구슬', '검은 부적', '영웅의 오각형', '영웅의 별']
+
+PATHS = {1: (1, 2, 3), 2: (4, 5, 6), 3: (7, 8), 4: (9, 10)}
+KINDS = {'attack', 'passive', 'buff', 'party', 'debuff', 'summon', 'move', 'heal'}
+skill = {int(r['Id']): r for r in skills}
+assert len(skill) == len(skills), 'duplicate skill Id'
+for i, s in skill.items():
+    c, path, tier = int(s['Class']), int(s['Path']), int(s['Tier'])
+    assert c in PATHS and 1 <= tier <= 4 and (path == 0) == (tier == 1) and (path == 0 or path in PATHS[c]), i
+    assert i // 1000 == c and int(s['MaxLevel']) >= 1 and s['Kind'] in KINDS, i
+    assert s['Shape'] in ('', 'melee', 'area', 'projectile', 'self'), i
+    if s['Kind'] == 'attack': assert num(s['Dmg0']) > 0 and int(s['Hits']) >= 0, i
+    for p in filter(None, s['Prereq'].split(';')):
+        pid, plv = map(int, p.split(':'))
+        r = skill[pid]
+        assert int(r['Class']) == c and int(r['Tier']) <= tier and int(r['Path']) in (0, path) and plv <= int(r['MaxLevel']), (i, p)
+for c, paths in PATHS.items():
+    assert any(int(s['Class']) == c and int(s['Tier']) == 1 for s in skills), c
+    for path in paths:
+        for tier in (2, 3, 4):
+            assert sum(int(s['Path']) == path and int(s['Tier']) == tier for s in skills) >= 6, (path, tier)
+
+species = {m['Species'] for m in mobs}
+assert len(species) == len(mobs)
+dropped = set()
+for m in mobs:
+    assert int(m['MaxHp']) > 0 and int(m['MesoMax']) >= int(m['MesoMin']) >= 0 and float(m['Speed']) > 0, m['Species']
+    ids = [int(d.split(':')[0]) for d in m['Drops'].split(';')]
+    assert len(ids) == len(set(ids)) and set(ids) <= item.keys(), m['Species']
+    dropped |= set(ids)
+placed = Counter()
+for f in (w / 'map').glob('*.map'):
+    for e in json.loads(f.read_text())['ContentProto']['Entities']:
+        if any(c['@type'].endswith('.Monster') for c in e['jsonString']['@components']):
+            placed[re.match(r'Model_([A-Za-z]+)', e['jsonString']['name'])[1]] += 1
+assert set(placed) <= species, set(placed) - species
+assert sum(placed.values()) == 1175
+
+npc_at = {(n['Map'], n['Name'], float(n['X']), float(n['Y'])) for n in npcs}
+assert [int(n['Id']) for n in npcs] == list(range(1, len(npcs) + 1)) and not any(n['Name'].startswith('npc-') for n in npcs)
+quest = {int(q['Id']): q for q in quests}
+assert len(quest) == len(quests)
+for i, q in quest.items():
+    assert (q['Map'], q['Npc'], float(q['X']), float(q['Y'])) in npc_at, i
+    assert (q['EndMap'], q['EndNpc'], float(q['EndX']), float(q['EndY'])) in npc_at, i
+    assert all(int(p) in quest for p in filter(None, q['Prereq'].split(';'))), i
+    assert int(q['Class']) in range(5) and q['Type'] in ('collect', 'kill', 'talk', 'advance'), i
+    if q['Type'] == 'collect': assert int(q['Target']) in item and int(q['Target']) in dropped, i
+    if q['Type'] == 'kill': assert q['Target'] in species, i
+    if q['RewardItem']: assert int(q['RewardItem']) in item and int(q['RewardCount']) > 0, i
+    for col in ('StartText', 'ProgressText', 'EndText'): assert ',' not in q[col] and '"' not in q[col], i
+for c in PATHS:
+    for tier in (1, 2, 3, 4):
+        adv = [q for q in quests if int(q['Class']) == c and int(q['Tier']) == tier and q['Type'] == 'advance']
+        assert len(adv) == 1, (c, tier)
+        reward = item[int(adv[0]['RewardItem'])]
+        assert reward['Kind'] == 'Weapon' and int(reward['Job']) == c, (c, tier)
+assert not any(int(q['Class']) == 5 for q in quests), 'pirates are dropped'
+for s in shops:
+    assert (s['Map'], s['Npc'], float(s['X']), float(s['Y'])) in npc_at, s['Npc']
+    assert all(int(e.split(':')[0]) in item and int(e.split(':')[1]) > 0 for e in s['Items'].split(';')), s['Npc']
+
+for name in ('ClassSkills', 'QuestData', 'NpcData', 'ShopData', 'MonsterData', 'HuntItems'):
+    meta = json.loads((desk / (name + '.userdataset')).read_text())
+    j = meta['ContentProto']['Json']
+    assert meta['EntryKey'] == 'userdataset://' + j['id'] and j['name'] == name and j['serveronly'] is True, name
+monster_cb = json.loads((desk / 'Monster.codeblock').read_text())
+for name in ('PlayerSkill', 'PlayerQuest'):
+    cb = json.loads((desk / (name + '.codeblock')).read_text())
+    assert cb.keys() == monster_cb.keys() and cb['EntryKey'] == 'codeblock://' + name.lower(), name
+    assert cb['ContentProto']['Json']['Id'] == cb['ContentProto']['Json']['Name'] == name
+components = json.loads((w / 'Global/DefaultPlayer.model').read_text())['ContentProto']['Json']['Components']
+assert components[-3:] == ['script.PlayerAttack', 'script.PlayerSkill', 'script.PlayerQuest'], components
+attack_src = (desk / 'PlayerAttack.mlua').read_text()
+keyboard = (w / 'Environment/NativeScripts/Enum/KeyboardKey.d.mlua').read_text()
+assert all('member ' + k + ' =' in keyboard for k in re.findall(r'KeyboardKey\.(\w+)', attack_src))
+drop_model = json.loads((desk / 'HuntDrop.model').read_text())['EntryKey']
+assert drop_model in attack_src and drop_model in (desk / 'PlayerSkill.mlua').read_text()
+assert 'HuntSkills' not in attack_src + (desk / 'PlayerSkill.mlua').read_text(), 'code must read ClassSkills'
+for name in ('ClassSkills', 'QuestData', 'NpcData', 'ShopData', 'MonsterData'):  # code reads their first column by name
+    assert not (desk / (name + '.csv')).read_bytes().startswith(b'\xef\xbb\xbf'), name + '.csv has a BOM'
+tags = {(m.stem, c['Name']) for m in (w / 'map').glob('*.map')
+        for e in json.loads(m.read_text())['ContentProto']['Entities']
+        for c in e['jsonString'].get('@components', []) if c['@type'] == 'MOD.Core.NameTagComponent'}
+for q in quests:  # quest NPCs are findable by the nametag the dialogs name
+    assert (q['Map'], q['Npc']) in tags and (q['EndMap'], q['EndNpc']) in tags, q['Id']
+print(f'Data OK: {len(skills)} skills, {len(quests)} quests, {len(npcs)} NPCs, {len(shops)} shops, '
+      f'{len(mobs)} species covering {sum(placed.values())} placed monsters, {len(items)} items')
+
+# ---------------- mLua -> Lua ----------------
+def transpile(path):
+    out, cls = [], None
+    for line in path.read_text(encoding='utf-8').expandtabs(4).splitlines():
+        s = line.strip()
+        top = line.startswith('    ') and not line.startswith('     ')
+        m = re.match(r'script (\w+) extends \w+$', s)
+        if s.startswith('@'): out.append('')
+        elif m:
+            cls = m[1]
+            out.append(f'local {cls} = {{__props = {{}}}}')
+        elif top and (m := re.match(r'property\s+\S+\s+(\w+)(?:\s*=\s*(.*))?$', s)):
+            out.append(f'{cls}.__props.{m[1]} = function() return {m[2] or "nil"} end')
+        elif top and (m := re.match(r'(?:method\s+\S+|handler)\s+(\w+)\((.*)\)$', s)):
+            args = ','.join(a.split()[-1] for a in m[2].split(',') if a.strip())
+            out.append(f'function {cls}:{m[1]}({args})')
+        elif line.rstrip() == 'end': out.append(f'return {cls}')
+        else: out.append(line)
+    return '\n'.join(out)
+
+lua = LuaRuntime()
+load = lua.eval('load')
+classes = {}
+for f in sorted(desk.glob('*.mlua')):
+    chunk = load(transpile(f), '@' + f.name)
+    assert chunk, f'{f.name} does not compile'
+    classes[f.stem] = chunk()
+print('Syntax OK:', ', '.join(sorted(classes)))
+
+# JSON bridge with the same shape MSW's HttpService gives: objects keep string keys, arrays are 1-based.
+def to_py(v):
+    if lupa.lua_type(v) != 'table': return v
+    keys = list(v.keys())
+    if keys and all(isinstance(k, int) for k in keys) and sorted(keys) == list(range(1, len(keys) + 1)):
+        return [to_py(v[k]) for k in sorted(keys)]
+    for k in keys: assert isinstance(k, str), f'JSON object key {k!r} must be a string'
+    return {k: to_py(v[k]) for k in keys}
+def to_lua(v):
+    if isinstance(v, dict): return lua.table_from({k: to_lua(x) for k, x in v.items()})
+    if isinstance(v, list): return lua.table_from([to_lua(x) for x in v])
+    return v
+g = lua.globals()
+g.json_encode = lambda t: json.dumps(to_py(t), ensure_ascii=False, separators=(",", ":"))
+g.json_decode = lambda s: to_lua(json.loads(s))
+for name, cls in classes.items(): g[name] = cls
+for name, data in (('HuntItems', items), ('ClassSkills', skills), ('QuestData', quests), ('NpcData', npcs),
+                   ('ShopData', shops), ('MonsterData', mobs)):
+    g['rows_' + name] = lua.table_from([lua.table_from(r) for r in data])
+
+lua.execute(r'''
+function isvalid(x) return x ~= nil and x ~= false and not (type(x) == "table" and x.gone) end
+Vector2 = setmetatable({}, {__call = function(_, x, y) return {x = x, y = y} end})
+Vector2.zero = Vector2(0, 0)
+function Vector3(x, y, z) return {x = x, y = y, z = z or 0} end
+function BoxShape(p, s, r) return {Position = p, Size = s} end
+CollisionGroups = {Player = 1, Monster = 2}
+KickReason = {WorldContent = 1}
+EaseType = {Linear = 0}
+__base = {IsAttackTarget = function() return true end}
+senderUserId = "owner"
+_UtilLogic = {ElapsedSeconds = 100, roll = 0.99}
+function _UtilLogic:RandomDouble() return self.roll end
+_HttpService = {JSONEncode = function(_, t) return json_encode(t) end, JSONDecode = function(_, s) return json_decode(s) end}
+
+-- timers run in time order when advance() moves the clock
+timers, timerId = {}, 0
+_TimerService = {}
+function _TimerService:SetTimerOnce(f, d) timerId = timerId + 1 timers[timerId] = {at = _UtilLogic.ElapsedSeconds + d, f = f} return timerId end
+function _TimerService:SetTimerRepeat(f, every, d) assert(every > 0) timerId = timerId + 1 timers[timerId] = {at = _UtilLogic.ElapsedSeconds + (d or 0), f = f, every = every} return timerId end
+function _TimerService:ClearTimer(id) timers[id] = nil end
+function advance(dt)
+  local stop = _UtilLogic.ElapsedSeconds + dt
+  while true do
+    local id, best = nil, nil
+    for k, t in pairs(timers) do
+      if t.at <= stop and (best == nil or t.at < best.at or (t.at == best.at and k < id)) then id, best = k, t end
     end
-    key(10) key(10)
-    assert(p._T.tier==4 and p._T.path==path)
-    visited[path]=true
+    if not best then break end
+    _UtilLogic.ElapsedSeconds = math.max(_UtilLogic.ElapsedSeconds, best.at)
+    if best.every then best.at = best.at + best.every else timers[id] = nil end
+    best.f()
   end
+  _UtilLogic.ElapsedSeconds = stop
 end
-for id=1,23 do assert(seen[id],id) end
-for id=24,134 do assert(not seen[id] and HuntSkills[id].Effect=="") end
-for path=1,12 do assert(visited[path]) end
-assert(not p:ReadProfile("21420|1|4|12|"))
-assert(not p:ReadProfile("21419|1|4|1|"))
-assert(not p:ReadProfile("21420|5|4|13|"))
-store.victoria_rpg_v4=nil
-store.victoria_rpg_v2="21420|2|180=1,318=2,"
-p:LoadHunt()
-assert(p._T.tier==1 and p._T.job==2 and p._T.bag[318]==2)
-p:SaveProfile()
-assert(store.victoria_rpg_v2=="21420|2|180=1,318=2," and store.victoria_rpg_v4=="21420|2|1|0|180=1,318=2,|0,0,0,0,180,0,0,0,0|")
-""")
-print('All 12 paths, 23 source skills, 36 promotion trials, level gates, page cycling, class lock and v2 migration passed')
-lua.execute("""
-local function key(k)
-  _UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+0.4
-  p:HuntCommand(k)
-end
-local t=p._T
-local player=p.Entity.PlayerComponent
-local original=p:ProfileText()
-local writes=0
-function store:SetAndWait(k,v) writes=writes+1 self[k]=v return 0 end
-player.ProfileCode="guest"
-key(17)
-assert(t.panel==0 and not p:BeginTest())
-player.ProfileCode="KpIdM"
-senderUserId="guest"
-key(17)
-assert(t.panel==0)
-senderUserId="owner"
-key(17)
-assert(t.panel==4 and not t.original)
-p.Saving=true
-key(3)
-assert(not t.original)
-p.Saving=false
-player.Hp=357
-t.mp=83
-local oldDrops=t.drops
-local oldBag=t.bag
-local oldBuff=t.buff
-local paths=0
-for family,opts in ipairs(t.options) do
-  for choice,path in ipairs(opts) do
-    if t.panel~=4 then key(17) end
-    key(1) key(family) key(choice)
-    assert(p.Level==120 and t.path==path and t.job==family and t.tier==4 and t.active==4)
-    assert(t.original and t.bag~=oldBag and t.drops~=oldDrops)
-    assert(string.find(p.hud,"GM"))
-    paths=paths+1
+
+local function dataset(list)
+  local ds = {}
+  function ds:GetRowCount() return #list end
+  function ds:GetCell(r, c)
+    assert(math.type(r) == "integer" and r >= 1 and r <= #list, "GetCell row " .. tostring(r))
+    return list[r][c]
   end
+  function ds:FindRow(c, v)
+    for _, row in ipairs(list) do
+      if row[c] == v then return {GetItem = function(_, col) return row[col] end} end
+    end
+    return nil
+  end
+  return ds
 end
-assert(paths==12)
-key(17) key(3) key(4) key(5) key(6)
-assert(t.invincible and t.freeCast and t.bonus==1000000 and t.bag[1]==100)
-assert(t.bag[311]==5 and t.bag[333]==5 and not t.bag[465])
-key(17)
-local hp=player.Hp
-p:HandleHuntDamage({AttackerEntity=m.Entity,TotalDamage=950})
-assert(player.Hp==hp)
-local mp=t.mp
+_DataService = {GetTable = function(_, name) return dataset(assert(_G["rows_" .. name], name)) end}
+
+store = {data = {}}
+function store:GetAndWait(k) return 0, self.data[k] end
+function store:SetAndWait(k, v) self.data[k] = v self.writes = (self.writes or 0) + 1 return 0 end
+_DataStorageService = {GetUserDataStorage = function() return store end}
+_TeleportService = {TeleportToMapPosition = function(self, e, pos, map) self.dest = map end}
+spawned = {}
+_SpawnService = {SpawnByModelId = function(_, id, name, pos, parent)
+  local e = {Name = name, CurrentMap = parent, TransformComponent = {WorldPosition = pos}, SpriteRendererComponent = {}}
+  function e:Destroy(d) if not d then self.gone = true end end
+  spawned[#spawned + 1] = e
+  return e
+end}
+_EffectService = {PlayEffectAttached = function(self, ruid, target) assert(#ruid == 32, ruid) self.count = (self.count or 0) + 1 end}
+_TweenLogic = {MoveOffset = function(_, e, off, time, ease) assert(time > 0 and ease == 0 and #e.SpriteRendererComponent.SpriteRUID == 32) end}
+ui = {}
+_EntityService = {GetEntityByPath = function(_, path)
+  assert(path:find("^/ui/DefaultGroup/Hunt"), path)
+  ui[path] = ui[path] or {TextComponent = {}, SpriteGUIRendererComponent = {}}
+  return ui[path]
+end}
+
+function new(cls, entity)
+  local o = {_T = {}, Entity = entity}
+  for k, f in pairs(cls.__props) do o[k] = f() end
+  return setmetatable(o, {__index = cls})
+end
+
+map = {}
+group = {Children = {}}
+function map:GetChildByName(n) if n == "Monster" then return group end return nil end
+
+pe = {Name = "player", CurrentMap = map, CurrentMapName = "map01",
+  PlayerComponent = {UserId = "owner", ProfileCode = "KpIdM", Hp = 1000, MaxHp = 1000},
+  PlayerControllerComponent = {LookDirectionX = 1},
+  TransformComponent = {WorldPosition = Vector3(0, 0, 0)},
+  MovementComponent = {Jump = function() return true end},
+  RigidbodyComponent = {}}
+function pe.RigidbodyComponent:SetWorldPosition(v) pe.TransformComponent.WorldPosition = Vector3(v.x, v.y, 0) end
+function pe.RigidbodyComponent:AddForce(v) self.force = v end
+_UserService = {LocalPlayer = pe, KickUser = function(_, id) kicked = id end}
+p, sk, pq = new(PlayerAttack, pe), new(PlayerSkill, pe), new(PlayerQuest, pe)
+pe.PlayerAttack, pe.PlayerSkill, pe.PlayerQuest = p, sk, pq
+msgs = {}
+function p:NotifyHunt(text) self.last = text msgs[#msgs + 1] = text end
+
+function p:Attack(shape, info, cg)
+  assert(cg == CollisionGroups.Monster)
+  local hits = {}
+  for _, e in ipairs(group.Children) do
+    local q, c, size, box = e.TransformComponent.WorldPosition, shape.Position, shape.Size, e.HitComponent.BoxSize
+    if e.enable ~= false and not e.Monster.IsDead and math.abs(q.x - c.x) <= (size.x + box.x) / 2
+       and math.abs(q.y + box.y / 2 - c.y) <= (size.y + box.y) / 2 and self:IsAttackTarget(e, info) then
+      local dmg = self:CalcDamage(self.Entity, e, info)
+      assert(math.type(dmg) == "integer" and dmg >= 1, "damage " .. tostring(dmg) .. " for " .. info)
+      if self:CalcCritical(self.Entity, e, info) then dmg = math.floor(dmg * self:GetCriticalDamageRate()) end
+      e.HitComponent:OnHit(self.Entity, dmg, false, info, 1)
+      hits[#hits + 1] = e.HitComponent
+    end
+  end
+  self.attacks = (self.attacks or 0) + #hits
+  return hits
+end
+
+function spawnMob(kind, x, y)
+  local e = {Name = "Model_" .. kind, CurrentMap = map,
+    TransformComponent = {WorldPosition = Vector3(x, y or 0, 0)},
+    StateComponent = {ChangeState = function(self, s) self.state = s return true end},
+    RigidbodyComponent = {}, MovementComponent = {InputSpeed = 1, Stop = function() end},
+    AIWanderComponent = {Enable = true}, HitComponent = {BoxSize = Vector2(0.588, 0.671)}}
+  e.HitComponent.Entity = e
+  function e.RigidbodyComponent:SetWorldPosition(v) e.TransformComponent.WorldPosition = Vector3(v.x, v.y, 0) end
+  function e.RigidbodyComponent:AddForce(v) self.force = v end
+  function e:SetVisible(v) self.visible = v end
+  function e:SetEnable(v) self.enable = v end
+  function e.HitComponent:OnHit(attacker, dmg, crit, info, n)
+    e.hits = (e.hits or 0) + 1
+    e.Monster:HandleHitEvent({AttackerEntity = attacker, TotalDamage = dmg})
+  end
+  e.Monster, e.MonsterAttack = new(Monster, e), new(MonsterAttack, e)
+  function e.MonsterAttack:AttackFast(shape, info, cg)
+    assert(cg == CollisionGroups.Player)
+    local q, c = pe.TransformComponent.WorldPosition, shape.Position
+    if math.abs(q.x - c.x) <= shape.Size.x / 2 + 0.3 and math.abs(q.y + 0.5 - c.y) <= shape.Size.y / 2 + 0.5 then
+      p:HandleHuntDamage({AttackerEntity = e, TotalDamage = self:CalcDamage(e, pe, info)})
+    end
+  end
+  e.Monster:OnBeginPlay()
+  group.Children[#group.Children + 1] = e
+  return e
+end
+function clearMobs() group.Children = {} end
+function kill(e) e.HitComponent:OnHit(pe, 999999999, false, "0", 1) end
+function key(k) _UtilLogic.ElapsedSeconds = _UtilLogic.ElapsedSeconds + 0.15 p:HuntCommand(k) end
+function moveTo(mapName, x, y) pe.CurrentMapName = mapName pe.TransformComponent.WorldPosition = Vector3(x, y, 0) end
+function tick(seconds)
+  for i = 1, math.ceil(seconds / 0.2) do advance(0.2) p:OnUpdate(0.2) end
+end
+function fresh(data)
+  store.data = data or {}
+  timers = {}
+  clearMobs()
+  moveTo("map01", 0, 0)
+  p:LoadHunt()
+  p._T.lastMap = map
+end
+''')
+
+# ---------------- boot, EXP curve, SP pools ----------------
+lua.execute(r'''
+p:OnBeginPlay()
+local t = p._T
+assert(p.Admitted and p.Ready and t.level == 1 and t.job == 0 and t.meso == 0)
+assert(p:MaxHp() == 1032 and pe.PlayerComponent.MaxHp == 1032 and pe.PlayerComponent.Hp == 1032)
+assert(p:ExpToNext(1) == 15 and p:ExpToNext(10) == 597 and p:ExpToNext(200) == 0)
+for l = 1, 198 do assert(p:ExpToNext(l + 1) > p:ExpToNext(l)) end
+p:AddExp(15 + 45)
+assert(t.level == 3 and t.exp == 0 and msgs[#msgs]:find("Lv.3"))
+t.level = 199 t.exp = 0
+p:AddExp(10^7)
+assert(t.level == 200 and t.exp == 0 and not p:GainExp(5))
+
+t.job, t.tier, t.path, t.level, t.sp = 1, 1, 0, 30, {}
+assert(sk:SpAvailable(1) == 61 and sk:SpAvailable(2) == 0)
+t.job = 2
+assert(sk:SpAvailable(1) == 67)
+t.job, t.tier, t.path, t.level = 1, 4, 1, 150
+assert(sk:SpAvailable(1) == 61 and sk:SpAvailable(2) == 121 and sk:SpAvailable(3) == 151 and sk:SpAvailable(4) == 91)
+t.level = 75
+assert(sk:SpAvailable(3) == 16 and sk:SpAvailable(4) == 1)
+''')
+pre = next(s for s in skills if s['Prereq'] and int(s['Class']) == 1 and int(s['Tier']) == 1)
+pid, plv = map(int, pre['Prereq'].split(';')[0].split(':'))
+lua.execute(r'''
+local id, pid, plv, pmax = ...
+local t = p._T
+assert(sk:LearnBlock(id):find("^선행"), sk:LearnBlock(id))
+for i = 1, plv do assert(sk:Learn(pid)) end
+assert(sk:CanLearn(id) and sk:Learn(id) and sk:Level(id) == 1)
+assert(sk:SpAvailable(1) == 61 - plv - 1)
+t.sp[pid] = pmax
+assert(sk:LearnBlock(pid) == "최대 레벨" and not sk:Learn(pid))
+assert(sk:LearnBlock(2000) == "다른 직업의 스킬" and sk:LearnBlock(1050):find("차 전직 필요") == nil)
+''', int(pre['Id']), pid, plv, int(skill[pid]['MaxLevel']))
+print('Boot, EXP curve, level cap, SP pools, prereq and MaxLevel checks passed')
+
+# ---------------- save v5 round trip and migration ----------------
+bow = next(int(r['Id']) for r in items if r['Kind'] == 'Weapon' and r['Job'] == '3' and int(r['Power']) - 24 <= 42 and int(r['Id']) not in (211,))
+xp, mig_level = 13500 * 10, 1
+while xp >= mig_level * 30 and mig_level < 200:
+    xp -= mig_level * 30
+    mig_level += 1
+lua.execute(r'''
+local bow, migLevel = ...
+fresh()
+local t = p._T
+t.level, t.exp, t.meso, t.ap = 42, 123, 4567, {1, 20, 3, 4}
+t.bag = {[1] = 7, [470] = 2, [bow] = 1}
+p:SetJob(3, 2, 8)
+p:ApplyWeapon(bow)
+t.sp = {[3000] = 5, [3005] = 3}
+t.quests = {[1] = {s = 2, n = 0}, [3] = {s = 1, n = 4}}
+t.slots = {3005, 0, 0, 0, 0, 0, 0, 0}
+p:MarkDirty()
+p:SaveNow()
+assert(not t.dirty and store.data.victoria_rpg_v5:find('"v":5'))
+local saved = store.data.victoria_rpg_v5
+fresh({victoria_rpg_v5 = saved})
+t = p._T
+assert(t.level == 42 and t.exp == 123 and t.meso == 4567 and t.job == 3 and t.tier == 2 and t.path == 8)
+assert(t.ap[2] == 20 and t.bag[1] == 7 and t.bag[470] == 2 and t.sp[3000] == 5 and t.sp[3005] == 3)
+assert(t.quests[1].s == 2 and t.quests[3].s == 1 and t.quests[3].n == 4 and t.slots[1] == 3005)
+assert(t.weapon == bow and t.power > 0 and p:BaseAttack() > 25)
+
+-- v4 warrior (2nd job, 13500 points, sabre equipped, snail quest done, old skill ranks)
+local v4 = "13500|1|2|1|18=3,44=1,|5,0,0,0,44,0,0,2,100|1=5,2=3,"
+fresh({victoria_rpg_v4 = v4})
+t = p._T
+assert(t.level == migLevel and t.exp == 0 and t.meso == 13500 * 5 + 100, t.level)
+assert(t.job == 1 and t.tier == 2 and t.path == 1 and next(t.sp) == nil)
+assert(t.bag[18] == 3 and t.weapon == 44 and t.power == 32 and t.ap[1] == 5)
+assert(t.quests[1].s == 2 and t.legacy == "victoria_rpg_v4")
+assert(store.data.victoria_rpg_v4 == v4 and store.data.victoria_rpg_v5:find('"legacy":"victoria_rpg_v4"'))
+assert(msgs[#msgs]:find("SP"))
+fresh({victoria_rpg_v4 = v4, victoria_rpg_v5 = store.data.victoria_rpg_v5})
+assert(p._T.level == migLevel and p._T.legacy == "victoria_rpg_v4" and p._T.weapon == 44)
+
+-- pirate save -> beginner with full refund; v1 points-only save
+fresh({victoria_rpg_v4 = "13500|5|2|11|18=3,|0,0,0,0,0,0,0,0,0|"})
+assert(p._T.job == 0 and p._T.tier == 0 and p._T.path == 0 and p._T.weapon == 0 and p._T.bag[18] == 3)
+fresh({victoria_hunt_v1 = "135"})
+assert(p._T.level == 10 and p._T.meso == 675 and p._T.legacy == "victoria_hunt_v1")
+assert(not p:ReadProfile("900|4|999=9,") and not p:ReadProfile("1|1|1=4,1=8,"))
+
+-- GM sessions are never saved
+fresh()
+local writes = store.writes
+key(17) key(1) key(1) key(1)
+assert(p._T.original and p._T.job == 1 and p._T.tier == 4 and p._T.path == 1 and p._T.panel == 2)
+p:SaveNow()
+assert(store.writes == writes)
+key(17) key(8)
+assert(not p._T.original and p._T.job == 0 and p._T.level == 1)
+
+-- unsaved progress is written before GM mode blocks saving
+fresh()
+p._T.meso, p._T.dirty = 777, true
+key(17) key(1) key(1) key(1)
+assert(p._T.original and store.data.victoria_rpg_v5:find('"meso":777'), "BeginTest saves dirty progress first")
+-- GM class change restarts advance chains on the GM copy only
+p._T.original.quests[1101] = {s = 2, n = 0}
+p._T.quests[1101], p._T.quests[1] = {s = 2, n = 0}, {s = 2, n = 0}
+p:SetTestClass(0, 120)
+assert(p._T.quests[1101] == nil and p._T.quests[1].s == 2 and p._T.original.quests[1101].s == 2)
+key(17) key(8)
+
+-- a save requested while a write is in flight (leave paths) is written by that write, even if the entity is gone by then
+fresh()
+local real, nested = store.SetAndWait, false
+function store:SetAndWait(k, v)
+  if not nested then
+    nested = true
+    p._T.meso = 4321
+    p:SaveNow()     -- HandleHuntLeave while the periodic write is in flight
+    p.gone = true   -- player entity removed before the write returns
+  end
+  return real(self, k, v)
+end
+p._T.dirty = true
+p:SaveNow()
+store.SetAndWait, p.gone, p.Saving = real, nil, false
+assert(store.data.victoria_rpg_v5:find('"meso":4321'), "save requested mid-write was lost")
+''', bow, mig_level)
+print('Save v5 round trip, v4/v1/pirate migration, legacy keys kept and GM no-save passed')
+
+# ---------------- kill rewards, drops, pickup, touch damage ----------------
+red = next(m for m in mobs if m['Species'] == 'RedSnail')
+lua.execute(r'''
+local exp, mesoMin, mesoMax = ...
+fresh()
+local t = p._T
+t.level = 50
+local e = spawnMob("RedSnail", 0.3, 0)
+assert(e.Monster.MaxHp == e.Monster.Hp and e.Monster.Exp == exp and e.MonsterAttack.ContactDamage > 0)
+_UtilLogic.roll = 0.99
+kill(e)
+assert(e.Monster.IsDead and t.exp == exp * 10, t.exp)
+assert(t.meso == mesoMin + math.floor((mesoMax - mesoMin + 1) * 0.99), t.meso)
+assert(#t.drops == 0)
+advance(20)
+assert(not e.Monster.IsDead and e.Monster.Hp == e.Monster.MaxHp and e.visible)
+_UtilLogic.roll = 0
+kill(e)
+local ids = {}
+for _, d in ipairs(t.drops) do ids[d.id] = true end
+assert(ids[18] and not ids[470], "regular etc drops stay free; quest-only items drop only while their quest is active")
+moveTo("map01", 0.3, 0)
+key(9)
+for id in pairs(ids) do assert(p:CountItem(id) >= 1, id) end
+assert(#t.drops == 0)
+_UtilLogic.roll = 0.99
+
+-- touch damage, frozen mobs harmless, KO returns to town
+clearMobs()
+advance(30)
+local m = spawnMob("RedSnail", 0, 0)
+tick(3)
+local hp = pe.PlayerComponent.Hp
+m.Monster:ApplyStatus("freeze", 3, 0, pe)
+tick(1)
+assert(pe.PlayerComponent.Hp == hp and m.Monster:IsDisabled() and not m.AIWanderComponent.Enable)
+tick(3)
+assert(not m.Monster:IsDisabled() and m.AIWanderComponent.Enable and pe.PlayerComponent.Hp < hp)
+p:HandleHuntDamage({AttackerEntity = m, TotalDamage = 10^8})
+assert(_TeleportService.dest == "map01" and pe.PlayerComponent.Hp == pe.PlayerComponent.MaxHp)
+''', int(red['Exp']), int(red['MesoMin']), int(red['MesoMax']))
+print('Kill EXP/meso, quest-gated drops, pickup, respawn, touch damage and KO passed')
+
+# ---------------- monster ApplyStatus ----------------
+lua.execute(r'''
+fresh()
+local t = p._T
+t.level = 50
+local m = spawnMob("Snail", 1, 0)
+m.Monster:ApplyStatus("slow", 2, 0, pe)
+assert(m.MovementComponent.InputSpeed == m.Monster.BaseSpeed * 0.5)
+advance(2.1)
+assert(m.MovementComponent.InputSpeed == m.Monster.BaseSpeed)
+m.Monster:ApplyStatus("stun", 1, 0, pe)
+assert(m.Monster:IsDisabled())
+advance(1.1)
+assert(not m.Monster:IsDisabled())
+m.Monster.Hp = 10
+m.Monster:ApplyStatus("poison", 5, 100, pe)
+advance(6)
+assert(m.Monster.Hp == 1 and not m.Monster.IsDead and m.Monster.DotTimer == 0)
+local before = t.exp
+m.Monster:ApplyStatus("burn", 3, 100, pe)
+advance(1.1)
+assert(m.Monster.IsDead and t.exp > before)
+advance(25)
+m.Monster:ApplyStatus("knockback", 0.4, 0, pe)
+assert(m.RigidbodyComponent.force.x > 0)
+m.Monster:ApplyStatus("knockback", 0.4, -1, pe)
+assert(m.RigidbodyComponent.force.x < 0)
+advance(0.5)
+m.Monster.IsDead = true
+m.Monster:ApplyStatus("freeze", 3, 0, pe)
+assert(not m.Monster:IsDisabled())
+''')
+print('Monster freeze/stun/slow/poison floor/burn kill/knockback push-pull passed')
+
+# ---------------- quests: accept -> collect/kill -> complete, log, shop ----------------
+lua.execute(r'''
+function talkTo(qid)
+  key(9)
+  assert(p._T.panel == 10, "no dialog for quest " .. qid .. " panel " .. tostring(p._T.panel))
+  if pq._T.mode == "list" then
+    local idx = nil
+    for i, e in ipairs(pq._T.entries) do if e.id == qid then idx = i end end
+    assert(idx, "quest " .. qid .. " not offered")
+    key(idx)
+  end
+  assert(pq._T.mode == "quest" and pq._T.qid == qid, "quest " .. qid .. " not selected")
+end
+function startQuest(qid)
+  local q = pq._T.byId[qid]
+  moveTo(q.map, q.x, q.y)
+  talkTo(qid)
+  key(1)
+end
+function finishQuest(qid)
+  local q = pq._T.byId[qid]
+  moveTo(q.endMap, q.endX, q.endY)
+  talkTo(qid)
+  key(1)
+  assert(pq:QuestState(qid) == 2, "quest " .. qid .. " not completed: " .. tostring(p.last))
+end
+
+fresh()
+local t = p._T
+assert(pq:CanDrop(18) and not pq:CanDrop(470) and pq:CanDrop(1))
+t.quests[1202] = {s = 1, n = 0}
+assert(pq:CanDrop(470), "quest-only item drops while its quest is active")
+t.quests[1202] = nil
+startQuest(1)
+assert(pq:QuestState(1) == 1 and pq:CanDrop(18))
+key(22)
+assert(t.panel == 11 and pq:PanelText(11):find("달팽이 껍질 모으기"))
+key(22)
+_UtilLogic.roll = 0
+for i = 1, 10 do
+  local e = spawnMob("Snail", 100, 0)
+  kill(e)
+  moveTo("lith", 100, 0)
+  key(9)
+end
+_UtilLogic.roll = 0.99
+assert(p:CountItem(18) >= 10)
+local shells, meso, potions = p:CountItem(18), t.meso, p:CountItem(1)
+finishQuest(1)
+assert(p:CountItem(18) == shells - 10 and t.meso == meso + 1000 and p:CountItem(1) == potions + 20)
+assert(t.panel == 10 and pq._T.mode == "done" and pq:PanelText(10):find("완료"))
+assert(pq:CanDrop(18), "a Material collect target keeps dropping after its quest is done")
+key(16)
+
+-- kill quest with real kills through Monster -> PlayerAttack:OnKill -> PlayerQuest:OnKill
+t.level = math.max(t.level, 2)
+startQuest(3)
+assert(pq:QuestState(3) == 1)
+for i = 1, 15 do kill(spawnMob("BlueSnail", 100, 0)) end
+assert(t.quests[3].n == 15)
+local level, exp = t.level, t.exp
+finishQuest(3)
+assert(t.level > level or t.exp > exp)
+
+-- talk quest: accept at one NPC, complete at another
+startQuest(2)
+finishQuest(2)
+
+-- shop: buy a potion bundle, sell all etc items
+local shop = pq._T.shops[1]
+t.meso = 10000
+t.bag[19] = 5
+moveTo(shop.map, shop.x, shop.y)
+key(9)
+if t.panel == 10 then
+  for i, e in ipairs(pq._T.entries) do if e.shop then key(i) end end
+end
+assert(t.panel == 12 and pq:PanelText(12):find("상점"))
+local red = p:CountItem(1)
 key(1)
-local first=p:PageSkills()[1] or 0
-assert(not t.cool[first] and t.mp==mp)
-key(17) key(1) key(4) key(1) key(1)
-local delayed=_TimerService[0.13]
-p:RewardHunt(200)
-p:DropLoot(m.Entity)
-p:Pickup()
-p:DropLoot(m.Entity)
-local drop=t.drops[1].entity
-p:SaveProfile()
-assert(writes==0)
-key(17) key(2) key(2)
-assert(p.Level==8 and t.job==0)
-key(7)
-assert(p.Level==120 and t.tier==0)
+assert(p:CountItem(1) == red + 10 and t.meso == 10000 - 500)
 key(8)
-assert(not t.original and t.panel==0 and t.bonus==0 and not t.freeCast and not t.invincible)
-assert(p:ProfileText()==original and t.bag==oldBag and t.drops==oldDrops and t.buff==oldBuff)
-assert(player.Hp==357 and t.mp==83 and writes==0 and drop.gone)
-local attacks=p.attacks
-delayed()
-assert(p.attacks==attacks)
-p:SaveProfile()
-assert(writes==1 and store.victoria_rpg_v4==original)
-""")
-print('GM owner/sender guards, 12 fourth jobs, invulnerability, free cast, drop isolation, no writes, restoration and delayed hits passed')
+assert(p:CountItem(19) == 0 and t.meso > 9500)
+key(15)
+key(16)
+''')
+print('Quest accept/collect/kill/talk/complete, quest log and shop buy/sell passed')
 
-keys=dict(re.findall(r"member (\w+) = (\d+)",(w/'Environment/NativeScripts/Enum/KeyboardKey.d.mlua').read_text()))
-lua.globals().KeyboardKey=lua.table_from({k:int(v) for k,v in keys.items()})
-lua.execute("""
-local function press(k)
- _UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+0.5
- p:HandleTownKey({key=k})
+# ---------------- advancement chain to 4th job, one branch per class ----------------
+lua.execute(r'''
+local choices = {1, 3, 2, 2}
+for class = 1, 4 do
+  fresh()
+  local t = p._T
+  local chain = {}
+  for _, q in ipairs(pq._T.list) do if q.class == class and q.tier > 0 then chain[#chain + 1] = q.id end end
+  key(10)
+  assert(t.panel == 10 and pq:PanelText(10):find("전직 안내"))
+  key(16)
+  for _, qid in ipairs(chain) do
+    local q = pq._T.byId[qid]
+    if t.level < q.minLevel then t.level = q.minLevel p:RefreshStats() end
+    startQuest(qid)
+    if q.kind == "advance" then
+      if q.tier == 2 then
+        assert(t.panel == 3, "branch choice expected")
+        key(choices[class])
+        assert(t.tier == 1)
+        key(choices[class])
+      end
+      assert(pq:QuestState(qid) == 2 and t.job == class and t.tier == q.tier, "advance " .. qid .. ": " .. tostring(p.last))
+      assert(t.weapon > 0 and t.power > 0 and tonumber(p:ItemCell(t.weapon, "Job")) == class)
+      key(10)
+      key(16)
+    else
+      assert(pq:QuestState(qid) == 1, "accept " .. qid .. ": " .. tostring(p.last))
+      if q.kind == "kill" then for i = 1, q.count do pq:OnKill(q.target) end end
+      if q.kind == "collect" then assert(p:GiveItem(tonumber(q.target), q.count)) end
+      finishQuest(qid)
+    end
+  end
+  local path = ({{1, 2, 3}, {4, 5, 6}, {7, 8}, {9, 10}})[class][choices[class]]
+  assert(t.tier == 4 and t.path == path and #chain >= 10)
+  assert(sk:SpAvailable(4) > 0 and sk:SpAvailable(1) > 0)
+  fresh({victoria_rpg_v5 = store.data.victoria_rpg_v5})
+  assert(p._T.tier == 4 and p._T.path == path and p._T.power > 0)
 end
-press(KeyboardKey.G)
-assert(menu.Enable and string.find(menu.TextComponent.Text,"4차 직업 선택"))
-press(KeyboardKey.Alpha1)
-press(KeyboardKey.Alpha1)
-press(KeyboardKey.Alpha1)
-assert(p._T.tier==4 and string.find(bar.TextComponent.Text,"히어로"))
-press(KeyboardKey.G)
-press(KeyboardKey.Alpha8)
-assert(not menu.Enable and p._T.original==nil)
-""")
-print('G through native key enum to HUD/menu text, fourth-job selection and exit passed in mock')
-lua.execute("""
-local function key(k)
- _UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+1.5
- p:HuntCommand(k)
+''')
+print('Advancement chains beginner -> 4th job passed for paths 1, 6, 8, 10 (with 2nd-job branch choice)')
+
+# ---------------- every skill cast at max level ----------------
+lua.execute(r'''
+fresh()
+local t = p._T
+local cast, struck, seen = 0, 0, {}
+for path = 1, 10 do
+  local class = ({1, 1, 1, 2, 2, 2, 3, 3, 4, 4})[path]
+  fresh()
+  t = p._T
+  t.level = 200
+  p:SetJob(class, 4, path)
+  p:MasterSkills()
+  local ids = {}
+  for id, s in pairs(sk._T.S) do
+    if s.Class == class and (s.Path == 0 or s.Path == path) then ids[#ids + 1] = id end
+  end
+  table.sort(ids)
+  for _, id in ipairs(ids) do
+    local s = sk._T.S[id]
+    assert(sk:Level(id) == s.MaxLevel)
+    clearMobs()
+    for i = 1, 3 do
+      local e = spawnMob("StoneGolem", 0.3 * i, 0)
+      e.Monster.MaxHp, e.Monster.Hp = 10^12, 10^12
+    end
+    moveTo("map01", 0, 0)
+    t.mp, t.cool, t.combo = 10^7, {}, 10
+    t.charge = {element = "fire", finish = _UtilLogic.ElapsedSeconds + 100, id = 0}
+    sk._T.lock = 0
+    local before = p.attacks or 0
+    sk:Cast(id)
+    tick(2.2)
+    if s.Kind == "attack" or (s.Kind == "summon" and s.Dmg0 > 0) then
+      assert((p.attacks or 0) > before, "skill " .. id .. " " .. s.Name .. " hit nothing: " .. tostring(p.last))
+      assert(sk:SkillDamage(id, group.Children[1]) >= 1)
+      struck = struck + 1
+    end
+    if s.Kind ~= "passive" then assert(t.mp < 10^7 or s.Mp0 + s.MpPer * (s.MaxLevel - 1) <= 0, "no MP cost " .. id) end
+    if not seen[id] then cast = cast + 1 end
+    seen[id] = true
+  end
+  -- every passive/buff stat flows through the hub without errors
+  for id, s in pairs(sk._T.S) do
+    if s.Class == class and (s.Kind == "buff" or s.Kind == "party") then t.buff[id] = _UtilLogic.ElapsedSeconds + 50 end
+  end
+  p:RefreshStats()
+  assert(p:MaxHp() > 1000 and p:MaxMp() > 100 and p:BaseAttack() > 2000)
+  local e = group.Children[1]
+  assert(p:CalcDamage(pe, e, "0") >= 1 and p:GetCriticalDamageRate() >= 1.5)
+  p.NextAttack = 0
+  p:AttackNormal()
+  p:HandleHuntDamage({AttackerEntity = e, TotalDamage = 500})
+  for panel = 1, 12 do
+    t.panel = panel
+    for tab = 1, 4 do t.tab = tab p:ShowHuntPanel() end
+  end
+  t.panel = 0
 end
-store.victoria_rpg_v4=nil
-store.victoria_rpg_v3="1305|1|1|0|44=1,45=1,180=1,355=1,"
-p:LoadHunt()
-local t=p._T
-assert(p.Level==30 and t.weapon==45)
-key(11)
-assert(cards["/ui/DefaultGroup/HuntIcon1"].Enable and cards["/ui/DefaultGroup/HuntIcon1"].SpriteGUIRendererComponent.ImageRUID==HuntItems[44].Icon)
-key(1) assert(t.weapon==44 and t.power==32)
-key(3) assert(t.weapon==44)
-key(1) assert(t.weapon==0)
-p:LoadHunt()
-assert(t.weapon==0 and t.power==0)
-key(11) key(1) key(11)
-local damage=p:CalcDamage(nil,nil,"1")
-key(18) key(21) key(1)
-assert(t.ap[1]==5 and p:Available(false)==140)
-key(19) key(1)
-assert(t.sp[1]==5 and p:Available(true)==56 and p:CalcDamage(nil,nil,"1")>damage)
-local before=p:ProfileText()
-key(17) key(3) key(17) key(18) key(2) key(19) key(2) key(17) key(8)
-assert(before==p:ProfileText() and t.ap[2]==0 and not t.sp[2])
-p:LoadHunt()
-assert(t.sp[1]==5 and t.weapon==44 and t.ap[1]==5)
-p.Entity.CurrentMapName="lith"
-p.Entity.TransformComponent.WorldPosition=Vector3(11.15,-2.195,0)
-key(9) key(1)
-assert(t.quest==1)
-key(9) key(1)
-assert(t.quest==1)
-t.bag[18]=10
-local previous=p.Points
-key(9) key(1) key(9) key(1)
-assert(t.quest==2 and t.bag[18]==0 and t.bag[44]==2 and p.Points==previous+5 and t.cash==975)
-p:LoadHunt()
-assert(t.quest==2 and t.cash==975 and not t.bag[18] and t.ap[1]==5 and t.sp[1]==5)
-assert(not p:ReadProfile("135|1|1|0||46,0,0,0,0,0,0,0,0|"))
-assert(not p:ReadProfile("135|1|1|0||0,0,0,0,0,0,0,0,0|1=2,"))
-assert(not p:ReadProfile("135|1|1|0||0,0,0,0,0,0,0,0,0|8=1,"))
-assert(store.victoria_rpg_v3=="1305|1|1|0|44=1,45=1,180=1,355=1,")
-""")
-print('AP/SP budgets, legacy data, GM isolation, equipment, icon rendering and one-time NPC quest passed')
+assert(cast == #rows_ClassSkills, cast)
+print(cast, "skills cast", struck, "damaging skills landed hits")
+''')
+print('Every ClassSkills Id cast at max level (all 10 paths), passives/buffs, basic attack and every HUD panel passed')
 
-# Check source asset provenance independently of the table generator.
-src_root=src.parent
-with (src_root/'Mislocated/SkillBookDataSet.csv').open(encoding='utf-8-sig') as f:
-    originals=list(csv.DictReader(f))
-with (desk/'HuntSkills.csv').open(encoding='utf-8-sig') as f:
-    active=[r for r in csv.DictReader(f) if r['Kind']!='reserved']
-assert len(active)==len(originals)==23
-models={}
-for path in src_root.rglob('*.model'):
-    model=json.loads(path.read_text())['ContentProto']['Json']
-    models[model.get('Id')]=model
-book=(src_root/'Mislocated/SkillBook.mlua').read_text()
-for row,original_skill in zip(active,originals):
-    assert row['Name']==original_skill['Name'] and row['Cooldown']==original_skill['CoolTime']
-    block=book.split('self.Name == "'+row['Name']+'"')[1]
-    mid=block.split('model://')[1].split('"')[0]
-    assert row['Effect']==next(v['Value'] for v in models[mid]['Values'] if v['Name']=='SpriteRUID')
-    if row['Impact']:
-        impact=next(m for m in models.values() if m.get('Name','').replace(' ','')=='Model_'+row['Name'].replace(' ','')+'_타격')
-        assert row['Impact']==next(v['Value'] for v in impact['Values'] if v['Name']=='SpriteRUID')
-assert sum(bool(r['Impact']) for r in active)==19
-print('All 23 cast clips and 19 impact clips match the uploaded project')
-shots=[r for r in active if r['Projectile']]
-assert len(shots)==9
-for row in shots:
-    name={'13':'표창','20':'화살'}.get(row['Id'],row['Name'])
-    model=next(m for m in models.values() if m.get('Name','').replace('_','').replace(' ','')=='Model'+name.replace(' ','')+'투사체')
-    values={v['Name']:v['Value'] for v in model['Values']}
-    assert row['Projectile']==values['SpriteRUID'] and float(row['Speed'])==values['Speed']
-lua.execute("""
-p._T.job=2
-p._T.tier=1
-p._T.active=1
-p._T.cool={}
-p._T.mp=300
-p.Entity.TransformComponent.WorldPosition=Vector3(0,2,0)
-m.Entity.TransformComponent.WorldPosition=Vector3(3,2,0)
-_UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+50
-local before=p.attacks
-p:Cast(1)
-assert(p.attacks==before and _TweenLogic.flight==0.75)
-local map=p.Entity.CurrentMap
-p.Entity.CurrentMap={}
-landShot(6)
-assert(p.attacks==before)
-p.Entity.CurrentMap=map
-_UtilLogic.ElapsedSeconds=_UtilLogic.ElapsedSeconds+50
-p:Cast(1)
-landShot(6)
-assert(p.attacks==before+1)
-""")
-print('Nine original projectile sprites and speeds, delayed hit and map-change cancellation passed')
+# ---------------- special mechanics ----------------
+lua.execute(r'''
+local function find(test) for id, s in pairs(sk._T.S) do if test(s) then return id, s end end end
+local function setup(path)
+  local class = ({1, 1, 1, 2, 2, 2, 3, 3, 4, 4})[path]
+  fresh()
+  p._T.level = 200
+  p:SetJob(class, 4, path)
+  p:MasterSkills()
+  local e = spawnMob("StoneGolem", 0.3, 0)
+  e.Monster.MaxHp, e.Monster.Hp = 10^12, 10^12
+  p._T.mp = 10^7
+  return p._T, e
+end
+local function cast(id) sk._T.lock = 0 p._T.cool = {} p._T.mp = 10^7 sk:Cast(id) tick(1) end
 
-# Confirm the combat table actually covers the map's full spawn population.
-species={re.search('Model_([A-Za-z]+)',e['path'])[1] for es in maps.values() for e in es if 'Monster' in cs(e)}
-for script,table in [('PlayerAttack','drops'),('Monster','rewards')]:
-    content=(desk/(script+'.mlua')).read_text()
-    pairs=re.search(r'local '+table+r' = \{([^}]+)\}',content)[1]
-    values={k:int(v) for k,v in re.findall(r'(\w+)=(\d+)',pairs)}
-    assert species==set(values) and min(values.values())>0
-print(len(species),'monster species covered by rewards and material drops')
+-- combo: the buff collects orbs on hits, a finisher spends them
+local t, e = setup(1)
+local comboBuff = find(function(s) return s.Kind == "buff" and s.Stat == "combo" and s.Path == 1 end)
+local finisher, fs = find(function(s) return s.Stat2 == "combo" and s.Val2_0 < 0 and s.Val2_0 > -5 and s.Path == 1 end)
+cast(comboBuff)
+for i = 1, 6 do advance(0.3) sk:OnBasicHit(e) end
+assert(t.combo >= 2, t.combo)
+local orbs = t.combo
+cast(finisher)
+assert(t.combo == orbs - math.floor(-(fs.Val2_0 + fs.Val2Per * (fs.MaxLevel - 1))), t.combo)
+
+-- charge: a charge buff arms the weapon, Charge Blow needs and (usually) consumes it
+t, e = setup(2)
+local chargeBuff = find(function(s) return s.Kind == "buff" and s.Stat == "charge" and s.Path == 2 end)
+local blow = find(function(s) return s.Stat2 == "charge" and s.Val2_0 < 0 end)
+cast(blow)
+assert(p.last:find("차지 스킬을 먼저"), p.last)
+cast(chargeBuff)
+assert(t.charge and t.charge.id == chargeBuff)
+local keeper = find(function(s) return s.Kind == "passive" and s.Stat == "charge" end)
+t.sp[keeper] = 1  -- Advanced Charge keeps the charge 10 + 3*level %, i.e. always at max level
+_UtilLogic.roll = 0.999
+cast(blow)
+assert(t.charge == nil, "charge blow consumes the charge")
+_UtilLogic.roll = 0.99
+
+-- final attack proc adds a second hit after a basic hit
+t, e = setup(1)
+local hits = e.hits or 0
+_UtilLogic.roll = 0
+sk._T.basicAt = 0
+sk:OnBasicHit(e)
+advance(0.2)
+_UtilLogic.roll = 0.99
+assert((e.hits or 0) > hits, "final attack proc")
+
+-- teleport moves the player through the owner client; dark sight blocks touch damage until an attack
+t, e = setup(4)
+local tp, ts = find(function(s) return s.Kind == "move" and s.Stat == "teleport" and s.Path == 4 and s.Val0 > 0 end)
+moveTo("map01", 0, 0)
+cast(tp)
+assert(pe.TransformComponent.WorldPosition.x > 1, "teleport")
+t, e = setup(9)
+local dark = find(function(s) return s.Stat == "stealth" and s.Class == 4 end)
+cast(dark)
+local hp = pe.PlayerComponent.Hp
+p:HandleHuntDamage({AttackerEntity = e, TotalDamage = 500})
+assert(pe.PlayerComponent.Hp == hp, "stealth")
+p.NextAttack = 0
+moveTo("map01", 0, 0)
+p:AttackNormal()
+p:HandleHuntDamage({AttackerEntity = e, TotalDamage = 500})
+assert(pe.PlayerComponent.Hp < hp, "attacking ends stealth")
+
+-- summons strike on their own and vanish on map change
+t, e = setup(6)
+local summon = find(function(s) return s.Kind == "summon" and s.Dmg0 > 0 and s.Path == 6 end)
+cast(summon)
+hits = e.hits or 0
+tick(3)
+assert((e.hits or 0) > hits and t.summons[summon])
+pe.CurrentMap = {GetChildByName = map.GetChildByName}
+tick(0.4)
+assert(t.summons[summon] == nil)
+pe.CurrentMap = map
+
+-- a summon's status (Ifrit burn) is not a player-wide proc
+t, e = setup(4)
+local ifrit = find(function(s) return s.Kind == "summon" and s.Stat == "burn" end)
+t.sp[ifrit] = 1
+t.buff[ifrit] = _UtilLogic.ElapsedSeconds + 30
+assert(sk:Bonus("burn") == 0, "summon burn leaked into Bonus")
+
+-- weapon variants (sword/axe mastery, booster, final attack) are mutually exclusive
+fresh()
+t = p._T
+t.level = 70
+p:SetJob(1, 2, 1)
+t.sp[1010] = 1
+assert(sk:LearnBlock(1011):find("다른 무기"), sk:LearnBlock(1011))
+assert(not sk:LearnBlock(1010):find("다른 무기"))
+
+-- steal never yields a quest-only item outside its quest
+t, e = setup(10)
+local bag = {}
+for id, n in pairs(t.bag) do bag[id] = n end
+_UtilLogic.roll = 0.9
+for i = 1, 20 do sk:Steal(e) end
+_UtilLogic.roll = 0.99
+for _, id in ipairs({470, 471, 473}) do assert((t.bag[id] or 0) == (bag[id] or 0), "stole quest item " .. id) end
+
+-- skill tier tab and bag filter are separate
+t.panel, t.tab, t.page = 2, 1, 0
+sk:PanelKey(20)
+assert(t.tab == 1 and t.skillTab)
+''')
+print('Combo orbs/finisher, charge arm/consume, final attack proc, teleport, dark sight and summons passed')

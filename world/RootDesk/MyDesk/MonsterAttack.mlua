@@ -1,13 +1,16 @@
 @Component
 script MonsterAttack extends AttackComponent
 
+    -- Overwritten from MonsterData.Touch by Monster:OnBeginPlay; the map value stays for species missing from the dataset.
     property number ContactDamage = 30
     property number NextContact = 0
 
+    -- ponytail: touch damage is polled per player by PlayerAttack; move to a monster-side scan when multiplayer.
     @ExecSpace("ServerOnly")
     method void AttackNear()
         local now = _UtilLogic.ElapsedSeconds
-        if now < self.NextContact or self.Entity.Monster.IsDead then return end
+        local mob = self.Entity.Monster
+        if now < self.NextContact or mob.IsDead or mob:IsDisabled() then return end
         self.NextContact = now + 0.2
         local p = self.Entity.TransformComponent.WorldPosition
         local size = self.Entity.HitComponent.BoxSize
