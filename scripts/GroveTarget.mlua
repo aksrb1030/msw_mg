@@ -1,0 +1,46 @@
+@Component
+script GroveTarget extends Component
+    property integer Tier = 1
+    property integer Health = 0
+
+    @ExecSpace("ServerOnly")
+    method void OnBeginPlay()
+        self.Tier = math.max(1, math.min(3, self.Tier))
+        self._T.maxHealth = ({3, 12, 60})[self.Tier]
+        self._T.reward = ({1, 3, 12})[self.Tier]
+        self._T.delay = ({5, 10, 60})[self.Tier]
+        self._T.members = {}
+        self.Health = self._T.maxHealth
+    end
+
+    @EventSender("Self")
+    @ExecSpace("ServerOnly")
+    handler HandleHitEvent(HitEvent event)
+        if self.Health <= 0 or event.TotalDamage <= 0 then return end
+        local attacker = event.AttackerEntity
+        if not isvalid(attacker) or not isvalid(attacker.GroveProgress) then return end
+        local progress = attacker.GroveProgress
+        if not progress.Ready or attacker.CurrentMapName ~= self.Entity.CurrentMapName then return end
+        self._T.members[attacker.PlayerComponent.UserId] = attacker
+        self.Health = math.max(0, self.Health - math.min(progress.Level, 10))
+        if self.Health > 0 then return end
+
+        local members = self._T.members
+        self._T.members = {}
+        local reward = self._T.reward
+        local mapName = self.Entity.CurrentMapName
+        self.Entity.HitComponent.Enable = false
+        self.Entity.Visible = false
+        _TimerService:SetTimerOnce(function()
+            if not isvalid(self) or not isvalid(self.Entity) then return end
+            self.Health = self._T.maxHealth
+            self.Entity.Visible = true
+            self.Entity.HitComponent.Enable = true
+        end, self._T.delay)
+        for _, member in pairs(members) do
+            if isvalid(member) and member.CurrentMapName == mapName and isvalid(member.GroveProgress) then
+                member.GroveProgress:RewardHunt(reward)
+            end
+        end
+    end
+end

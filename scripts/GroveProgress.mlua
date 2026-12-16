@@ -1,0 +1,95 @@
+@Component
+script GroveProgress extends Component
+    @Sync
+    property integer Level = 1
+    @Sync
+    property integer Experience = 0
+    @Sync
+    property integer Coins = 0
+    property boolean Ready = false
+    property integer Points = 0
+    property boolean Saving = false
+
+    @ExecSpace("ServerOnly")
+    method boolean IsInvited(string code)
+        local ownerCode = "KpIdM"
+        if ownerCode == "" or code == nil or code == "" then return false end
+        if code == ownerCode then return true end
+        local friends = {
+            -- 초대할 때만 여기에 프로필 코드를 등록합니다.
+        }
+        return friends[code] == true
+    end
+
+    @ExecSpace("ServerOnly")
+    method void OnBeginPlay()
+        local player = self.Entity.PlayerComponent
+        if not self:IsInvited(player.ProfileCode) then
+            _UserService:KickUser(player.UserId, KickReason.WorldContent)
+            return
+        end
+        local storage = _DataStorageService:GetUserDataStorage(player.UserId)
+        if storage == nil then
+            log("저장소 연결 실패")
+            return
+        end
+        local err, value = storage:GetAndWait("grove_points_v1")
+        if not isvalid(self) then return end
+        if err ~= 0 then
+            log("성장 기록 읽기 실패 " .. tostring(err))
+            return
+        end
+        if value ~= nil and value ~= "" then
+            local points = math.tointeger(tonumber(value))
+            if points == nil or points < 0 or points > 100000000 then
+                log("성장 기록 형식 오류")
+                return
+            end
+            self.Points = points
+        end
+        self._T.storage = storage
+        if isvalid(self.Entity.NameTagComponent) then
+            self._T.nickname = self.Entity.NameTagComponent.Name
+        end
+        self:RefreshStats()
+        self.Ready = true
+    end
+
+    @ExecSpace("ServerOnly")
+    method void RefreshStats()
+        local level = 1
+        local xp = self.Points * 10
+        while xp >= level * 30 do
+            xp = xp - level * 30
+            level = level + 1
+        end
+        self.Level = level
+        self.Experience = xp
+        self.Coins = self.Points * 5
+        if self._T.nickname ~= nil and isvalid(self.Entity.NameTagComponent) then
+            self.Entity.NameTagComponent.Name = "Lv." .. tostring(level) .. " " .. self._T.nickname
+        end
+        log("Lv." .. tostring(level) .. " EXP " .. tostring(xp) .. "/" .. tostring(level * 30)
+            .. " Coins " .. tostring(self.Coins))
+    end
+
+    @ExecSpace("ServerOnly")
+    method void RewardHunt(integer points)
+        if not self.Ready or points <= 0 then return end
+        self.Points = math.min(100000000, self.Points + points)
+        self:RefreshStats()
+        if self.Saving then return end
+        self.Saving = true
+        local storage = self._T.storage
+        repeat
+            local snapshot = self.Points
+            local err = storage:SetAndWait("grove_points_v1", tostring(snapshot))
+            if not isvalid(self) then return end
+            if err ~= 0 then
+                log("성장 기록 저장 실패. 다음 보상에서 다시 저장합니다. " .. tostring(err))
+                break
+            end
+        until snapshot == self.Points
+        self.Saving = false
+    end
+end

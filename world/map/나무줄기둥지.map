@@ -1,0 +1,4881 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "map://나무줄기둥지",
+  "ContentType": "x-mod/map",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.23.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Binary",
+    "Entities": [
+      {
+        "id": "411974b2-f125-4082-8d48-eb72e6a3a73f",
+        "path": "/maps/나무줄기둥지",
+        "componentNames": "MOD.Core.MapComponent,MOD.Core.FootholdComponent,MOD.Core.SoundComponent",
+        "jsonString": {
+          "name": "나무줄기둥지",
+          "path": "/maps/나무줄기둥지",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 0,
+          "pathConstraints": "//",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.MapComponent",
+              "AirAccelerationXFactor": 1.0,
+              "AirDecelerationXFactor": 1.0,
+              "FallSpeedMaxXFactor": 1.0,
+              "FallSpeedMaxYFactor": 1.0,
+              "Gravity": 1.0,
+              "IsInstanceMap": false,
+              "TileMapMode": 0,
+              "WalkAccelerationFactor": 1.0,
+              "WalkDrag": 1.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.FootholdComponent",
+              "FootholdsByLayer": {
+                "1": [
+                  {
+                    "Length": 0.8624634,
+                    "NextFootholdId": 2,
+                    "PreviousFootholdId": 0,
+                    "groupID": 1,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "bc79fdb0-168c-421c-8cba-bcbe37a222d7",
+                    "Id": 1,
+                    "StartPoint": {
+                      "x": -2.6959,
+                      "y": 3.3338
+                    },
+                    "EndPoint": {
+                      "x": -1.84,
+                      "y": 3.44
+                    },
+                    "Variance": {
+                      "x": 0.992389858,
+                      "y": 0.123135634
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.14529479,
+                    "NextFootholdId": 3,
+                    "PreviousFootholdId": 1,
+                    "groupID": 1,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "bc79fdb0-168c-421c-8cba-bcbe37a222d7",
+                    "Id": 2,
+                    "StartPoint": {
+                      "x": -1.84,
+                      "y": 3.44
+                    },
+                    "EndPoint": {
+                      "x": -0.7,
+                      "y": 3.33
+                    },
+                    "Variance": {
+                      "x": 0.995377,
+                      "y": -0.0960452557
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.01636612,
+                    "NextFootholdId": 4,
+                    "PreviousFootholdId": 2,
+                    "groupID": 1,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "bc79fdb0-168c-421c-8cba-bcbe37a222d7",
+                    "Id": 3,
+                    "StartPoint": {
+                      "x": -0.7,
+                      "y": 3.33
+                    },
+                    "EndPoint": {
+                      "x": 0.29,
+                      "y": 3.1
+                    },
+                    "Variance": {
+                      "x": 0.974058449,
+                      "y": -0.226296425
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.736817539,
+                    "NextFootholdId": 5,
+                    "PreviousFootholdId": 3,
+                    "groupID": 1,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "bc79fdb0-168c-421c-8cba-bcbe37a222d7",
+                    "Id": 4,
+                    "StartPoint": {
+                      "x": 0.29,
+                      "y": 3.1
+                    },
+                    "EndPoint": {
+                      "x": 0.99,
+                      "y": 2.87
+                    },
+                    "Variance": {
+                      "x": 0.950031757,
+                      "y": -0.31215328
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.835703254,
+                    "NextFootholdId": 6,
+                    "PreviousFootholdId": 4,
+                    "groupID": 1,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "bc79fdb0-168c-421c-8cba-bcbe37a222d7",
+                    "Id": 5,
+                    "StartPoint": {
+                      "x": 0.99,
+                      "y": 2.87
+                    },
+                    "EndPoint": {
+                      "x": 1.77,
+                      "y": 2.57
+                    },
+                    "Variance": {
+                      "x": 0.9333456,
+                      "y": -0.358979046
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.74368465,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 5,
+                    "groupID": 1,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "bc79fdb0-168c-421c-8cba-bcbe37a222d7",
+                    "Id": 6,
+                    "StartPoint": {
+                      "x": 1.77,
+                      "y": 2.57
+                    },
+                    "EndPoint": {
+                      "x": 3.372,
+                      "y": 1.8815
+                    },
+                    "Variance": {
+                      "x": 0.9187441,
+                      "y": -0.394853473
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.9827924,
+                    "NextFootholdId": 8,
+                    "PreviousFootholdId": 0,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "99295d41-40d4-468b-b8b9-c42d1c4aed12",
+                    "Id": 7,
+                    "StartPoint": {
+                      "x": -2.6845,
+                      "y": 6.2826
+                    },
+                    "EndPoint": {
+                      "x": -1.71,
+                      "y": 6.41
+                    },
+                    "Variance": {
+                      "x": 0.991562366,
+                      "y": 0.129630551
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.14529479,
+                    "NextFootholdId": 9,
+                    "PreviousFootholdId": 7,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "99295d41-40d4-468b-b8b9-c42d1c4aed12",
+                    "Id": 8,
+                    "StartPoint": {
+                      "x": -1.71,
+                      "y": 6.41
+                    },
+                    "EndPoint": {
+                      "x": -0.57,
+                      "y": 6.3
+                    },
+                    "Variance": {
+                      "x": 0.995377,
+                      "y": -0.09604484
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.01636612,
+                    "NextFootholdId": 10,
+                    "PreviousFootholdId": 8,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "99295d41-40d4-468b-b8b9-c42d1c4aed12",
+                    "Id": 9,
+                    "StartPoint": {
+                      "x": -0.57,
+                      "y": 6.3
+                    },
+                    "EndPoint": {
+                      "x": 0.42,
+                      "y": 6.07
+                    },
+                    "Variance": {
+                      "x": 0.974058449,
+                      "y": -0.226296425
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.736817539,
+                    "NextFootholdId": 11,
+                    "PreviousFootholdId": 9,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "99295d41-40d4-468b-b8b9-c42d1c4aed12",
+                    "Id": 10,
+                    "StartPoint": {
+                      "x": 0.42,
+                      "y": 6.07
+                    },
+                    "EndPoint": {
+                      "x": 1.12,
+                      "y": 5.84
+                    },
+                    "Variance": {
+                      "x": 0.950031757,
+                      "y": -0.31215328
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.8357033,
+                    "NextFootholdId": 12,
+                    "PreviousFootholdId": 10,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "99295d41-40d4-468b-b8b9-c42d1c4aed12",
+                    "Id": 11,
+                    "StartPoint": {
+                      "x": 1.12,
+                      "y": 5.84
+                    },
+                    "EndPoint": {
+                      "x": 1.9,
+                      "y": 5.54
+                    },
+                    "Variance": {
+                      "x": 0.933345556,
+                      "y": -0.3589793
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.02156734,
+                    "NextFootholdId": 13,
+                    "PreviousFootholdId": 11,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "99295d41-40d4-468b-b8b9-c42d1c4aed12",
+                    "Id": 12,
+                    "StartPoint": {
+                      "x": 1.9,
+                      "y": 5.54
+                    },
+                    "EndPoint": {
+                      "x": 2.84,
+                      "y": 5.14
+                    },
+                    "Variance": {
+                      "x": 0.920154631,
+                      "y": -0.391555279
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.5847083,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 12,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "99295d41-40d4-468b-b8b9-c42d1c4aed12",
+                    "Id": 13,
+                    "StartPoint": {
+                      "x": 2.84,
+                      "y": 5.14
+                    },
+                    "EndPoint": {
+                      "x": 3.3747,
+                      "y": 4.9034
+                    },
+                    "Variance": {
+                      "x": 0.9144734,
+                      "y": -0.4046461
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.4510041,
+                    "NextFootholdId": 15,
+                    "PreviousFootholdId": 0,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "5936a920-d723-4098-8714-c5a7f928459b",
+                    "Id": 14,
+                    "StartPoint": {
+                      "x": -2.6851,
+                      "y": 8.9678
+                    },
+                    "EndPoint": {
+                      "x": -2.2571,
+                      "y": 9.11
+                    },
+                    "Variance": {
+                      "x": 0.948993564,
+                      "y": 0.3152954
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.6637019,
+                    "NextFootholdId": 16,
+                    "PreviousFootholdId": 14,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "5936a920-d723-4098-8714-c5a7f928459b",
+                    "Id": 15,
+                    "StartPoint": {
+                      "x": -2.2571,
+                      "y": 9.11
+                    },
+                    "EndPoint": {
+                      "x": -1.5971,
+                      "y": 9.18
+                    },
+                    "Variance": {
+                      "x": 0.9944225,
+                      "y": 0.105470017
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.14529479,
+                    "NextFootholdId": 17,
+                    "PreviousFootholdId": 15,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "5936a920-d723-4098-8714-c5a7f928459b",
+                    "Id": 16,
+                    "StartPoint": {
+                      "x": -1.5971,
+                      "y": 9.18
+                    },
+                    "EndPoint": {
+                      "x": -0.4571,
+                      "y": 9.07
+                    },
+                    "Variance": {
+                      "x": 0.9953769,
+                      "y": -0.09604567
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.016366,
+                    "NextFootholdId": 18,
+                    "PreviousFootholdId": 16,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "5936a920-d723-4098-8714-c5a7f928459b",
+                    "Id": 17,
+                    "StartPoint": {
+                      "x": -0.4571,
+                      "y": 9.07
+                    },
+                    "EndPoint": {
+                      "x": 0.5329,
+                      "y": 8.84
+                    },
+                    "Variance": {
+                      "x": 0.974058568,
+                      "y": -0.226295978
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.736817658,
+                    "NextFootholdId": 19,
+                    "PreviousFootholdId": 17,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "5936a920-d723-4098-8714-c5a7f928459b",
+                    "Id": 18,
+                    "StartPoint": {
+                      "x": 0.5329,
+                      "y": 8.84
+                    },
+                    "EndPoint": {
+                      "x": 1.2329,
+                      "y": 8.61
+                    },
+                    "Variance": {
+                      "x": 0.9500316,
+                      "y": -0.312153876
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.835703135,
+                    "NextFootholdId": 20,
+                    "PreviousFootholdId": 18,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "5936a920-d723-4098-8714-c5a7f928459b",
+                    "Id": 19,
+                    "StartPoint": {
+                      "x": 1.2329,
+                      "y": 8.61
+                    },
+                    "EndPoint": {
+                      "x": 2.0129,
+                      "y": 8.31
+                    },
+                    "Variance": {
+                      "x": 0.9333459,
+                      "y": -0.358978242
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.02156746,
+                    "NextFootholdId": 21,
+                    "PreviousFootholdId": 19,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "5936a920-d723-4098-8714-c5a7f928459b",
+                    "Id": 20,
+                    "StartPoint": {
+                      "x": 2.0129,
+                      "y": 8.31
+                    },
+                    "EndPoint": {
+                      "x": 2.9529,
+                      "y": 7.91
+                    },
+                    "Variance": {
+                      "x": 0.9201544,
+                      "y": -0.3915557
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.4357781,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 20,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "5936a920-d723-4098-8714-c5a7f928459b",
+                    "Id": 21,
+                    "StartPoint": {
+                      "x": 2.9529,
+                      "y": 7.91
+                    },
+                    "EndPoint": {
+                      "x": 3.3343,
+                      "y": 7.6992
+                    },
+                    "Variance": {
+                      "x": 0.8752163,
+                      "y": -0.483731717
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.373436958,
+                    "NextFootholdId": 23,
+                    "PreviousFootholdId": 0,
+                    "groupID": 4,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "325f858e-7bcf-4988-bdb1-bf1cd7504ddf",
+                    "Id": 22,
+                    "StartPoint": {
+                      "x": -2.6447,
+                      "y": 12.6273
+                    },
+                    "EndPoint": {
+                      "x": -2.34,
+                      "y": 12.4114
+                    },
+                    "Variance": {
+                      "x": 0.8159346,
+                      "y": -0.578144252
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.478016675,
+                    "NextFootholdId": 24,
+                    "PreviousFootholdId": 22,
+                    "groupID": 4,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "325f858e-7bcf-4988-bdb1-bf1cd7504ddf",
+                    "Id": 23,
+                    "StartPoint": {
+                      "x": -2.34,
+                      "y": 12.4114
+                    },
+                    "EndPoint": {
+                      "x": -1.88,
+                      "y": 12.2814
+                    },
+                    "Variance": {
+                      "x": 0.962309361,
+                      "y": -0.271957278
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.36132288,
+                    "NextFootholdId": 25,
+                    "PreviousFootholdId": 23,
+                    "groupID": 4,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "325f858e-7bcf-4988-bdb1-bf1cd7504ddf",
+                    "Id": 24,
+                    "StartPoint": {
+                      "x": -1.88,
+                      "y": 12.2814
+                    },
+                    "EndPoint": {
+                      "x": -0.52,
+                      "y": 12.2214
+                    },
+                    "Variance": {
+                      "x": 0.999028265,
+                      "y": -0.0440743826
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.68026781,
+                    "NextFootholdId": 26,
+                    "PreviousFootholdId": 24,
+                    "groupID": 4,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "325f858e-7bcf-4988-bdb1-bf1cd7504ddf",
+                    "Id": 25,
+                    "StartPoint": {
+                      "x": -0.52,
+                      "y": 12.2214
+                    },
+                    "EndPoint": {
+                      "x": 1.16,
+                      "y": 12.2514
+                    },
+                    "Variance": {
+                      "x": 0.999840558,
+                      "y": 0.0178541373
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.25063992,
+                    "NextFootholdId": 27,
+                    "PreviousFootholdId": 25,
+                    "groupID": 4,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "325f858e-7bcf-4988-bdb1-bf1cd7504ddf",
+                    "Id": 26,
+                    "StartPoint": {
+                      "x": 1.16,
+                      "y": 12.2514
+                    },
+                    "EndPoint": {
+                      "x": 2.41,
+                      "y": 12.2114
+                    },
+                    "Variance": {
+                      "x": 0.9994884,
+                      "y": -0.0319835953
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.978765845,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 26,
+                    "groupID": 4,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "325f858e-7bcf-4988-bdb1-bf1cd7504ddf",
+                    "Id": 27,
+                    "StartPoint": {
+                      "x": 2.41,
+                      "y": 12.2114
+                    },
+                    "EndPoint": {
+                      "x": 3.3712,
+                      "y": 12.0268
+                    },
+                    "Variance": {
+                      "x": 0.982053041,
+                      "y": -0.188604742
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.362318546,
+                    "NextFootholdId": 29,
+                    "PreviousFootholdId": 0,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "ba9b264f-2c64-4d42-9ba2-a7345e3a8f21",
+                    "Id": 28,
+                    "StartPoint": {
+                      "x": -2.6964,
+                      "y": 0.3487
+                    },
+                    "EndPoint": {
+                      "x": -2.3516,
+                      "y": 0.46
+                    },
+                    "Variance": {
+                      "x": 0.9516488,
+                      "y": 0.3071883
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.6637017,
+                    "NextFootholdId": 30,
+                    "PreviousFootholdId": 28,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "ba9b264f-2c64-4d42-9ba2-a7345e3a8f21",
+                    "Id": 29,
+                    "StartPoint": {
+                      "x": -2.3516,
+                      "y": 0.46
+                    },
+                    "EndPoint": {
+                      "x": -1.6916,
+                      "y": 0.53
+                    },
+                    "Variance": {
+                      "x": 0.994422555,
+                      "y": 0.105469011
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.14529467,
+                    "NextFootholdId": 31,
+                    "PreviousFootholdId": 29,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "ba9b264f-2c64-4d42-9ba2-a7345e3a8f21",
+                    "Id": 30,
+                    "StartPoint": {
+                      "x": -1.6916,
+                      "y": 0.53
+                    },
+                    "EndPoint": {
+                      "x": -0.5516,
+                      "y": 0.42
+                    },
+                    "Variance": {
+                      "x": 0.995377,
+                      "y": -0.09604514
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.01636612,
+                    "NextFootholdId": 32,
+                    "PreviousFootholdId": 30,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "ba9b264f-2c64-4d42-9ba2-a7345e3a8f21",
+                    "Id": 31,
+                    "StartPoint": {
+                      "x": -0.5516,
+                      "y": 0.42
+                    },
+                    "EndPoint": {
+                      "x": 0.4384,
+                      "y": 0.19
+                    },
+                    "Variance": {
+                      "x": 0.974058449,
+                      "y": -0.2262964
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7368174,
+                    "NextFootholdId": 33,
+                    "PreviousFootholdId": 31,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "ba9b264f-2c64-4d42-9ba2-a7345e3a8f21",
+                    "Id": 32,
+                    "StartPoint": {
+                      "x": 0.4384,
+                      "y": 0.19
+                    },
+                    "EndPoint": {
+                      "x": 1.1384,
+                      "y": -0.04
+                    },
+                    "Variance": {
+                      "x": 0.950031757,
+                      "y": -0.3121533
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.8357034,
+                    "NextFootholdId": 34,
+                    "PreviousFootholdId": 32,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "ba9b264f-2c64-4d42-9ba2-a7345e3a8f21",
+                    "Id": 33,
+                    "StartPoint": {
+                      "x": 1.1384,
+                      "y": -0.04
+                    },
+                    "EndPoint": {
+                      "x": 1.9184,
+                      "y": -0.34
+                    },
+                    "Variance": {
+                      "x": 0.9333456,
+                      "y": -0.358979046
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.51925552,
+                    "NextFootholdId": 35,
+                    "PreviousFootholdId": 33,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "ba9b264f-2c64-4d42-9ba2-a7345e3a8f21",
+                    "Id": 34,
+                    "StartPoint": {
+                      "x": 1.9184,
+                      "y": -0.34
+                    },
+                    "EndPoint": {
+                      "x": 3.2547,
+                      "y": -1.0628
+                    },
+                    "Variance": {
+                      "x": 0.8795755,
+                      "y": -0.475759357
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.139770091,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 34,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "ba9b264f-2c64-4d42-9ba2-a7345e3a8f21",
+                    "Id": 35,
+                    "StartPoint": {
+                      "x": 3.2547,
+                      "y": -1.0628
+                    },
+                    "EndPoint": {
+                      "x": 3.3655,
+                      "y": -1.148
+                    },
+                    "Variance": {
+                      "x": 0.7927306,
+                      "y": -0.6095721
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.612919152,
+                    "NextFootholdId": 37,
+                    "PreviousFootholdId": 0,
+                    "groupID": 6,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "95839ee3-2c42-4768-b784-236ec84821eb",
+                    "Id": 36,
+                    "StartPoint": {
+                      "x": -2.666,
+                      "y": -2.3387
+                    },
+                    "EndPoint": {
+                      "x": -2.0887,
+                      "y": -2.5446
+                    },
+                    "Variance": {
+                      "x": 0.941885769,
+                      "y": -0.3359333
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 5.163509,
+                    "NextFootholdId": 38,
+                    "PreviousFootholdId": 36,
+                    "groupID": 6,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "95839ee3-2c42-4768-b784-236ec84821eb",
+                    "Id": 37,
+                    "StartPoint": {
+                      "x": -2.0887,
+                      "y": -2.5446
+                    },
+                    "EndPoint": {
+                      "x": 3.0737,
+                      "y": -2.6516
+                    },
+                    "Variance": {
+                      "x": 0.9997853,
+                      "y": -0.0207223184
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.2815445,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 37,
+                    "groupID": 6,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer0",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "95839ee3-2c42-4768-b784-236ec84821eb",
+                    "Id": 38,
+                    "StartPoint": {
+                      "x": 3.0737,
+                      "y": -2.6516
+                    },
+                    "EndPoint": {
+                      "x": 3.3552,
+                      "y": -2.6566
+                    },
+                    "Variance": {
+                      "x": 0.9998423,
+                      "y": -0.0177595876
+                    },
+                    "IsDynamic": false
+                  }
+                ]
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "AudioClipRUID": "e08a91d5292e423ebbc511ff14df482c",
+              "Bgm": true,
+              "Loop": true,
+              "Mute": false,
+              "PlayOnEnable": true,
+              "Volume": 1.0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "02bb12c8-893a-48b2-993e-3fe86d5df22a",
+        "path": "/maps/나무줄기둥지/Background",
+        "componentNames": "MOD.Core.BackgroundComponent",
+        "jsonString": {
+          "name": "Background",
+          "path": "/maps/나무줄기둥지/Background",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 0,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.BackgroundComponent",
+              "SolidColor": {
+                "r": 0.5019608,
+                "g": 0.5019608,
+                "b": 0.5019608,
+                "a": 0.7058824
+              },
+              "TemplateRUID": "0667696a42b14370a44ebdd3092989ff",
+              "Type": 1,
+              "WebUrl": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "d967b941-9081-4f6e-8554-2277987bf02a",
+        "path": "/maps/나무줄기둥지/MapleMapLayer",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer",
+          "path": "/maps/나무줄기둥지/MapleMapLayer",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 1,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 2,
+              "Locked": false,
+              "MapLayerName": "Layer1",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "48078dab-613b-4b4f-a75d-0439c133dfc7",
+        "path": "/maps/나무줄기둥지/TileMap",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap",
+          "path": "/maps/나무줄기둥지/TileMap",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 2,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 1000.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FootholdDrag": 2.5,
+              "FootholdForce": 0.0,
+              "FootholdWalkSpeedFactor": 1.0,
+              "IgnoreMapLayerCheck": false,
+              "IsOddGridPosition": false,
+              "OrderInLayer": 1,
+              "SortingLayer": "MapLayer2",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "e0dc449d9a71413da005f42b1638df72"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "9cf20c12-8f75-45e6-96c3-a8cf639f5a06",
+        "path": "/maps/나무줄기둥지/MapleMapLayer_2",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_2",
+          "path": "/maps/나무줄기둥지/MapleMapLayer_2",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 3,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 1,
+              "Locked": false,
+              "MapLayerName": "Layer3",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "f0c6c012-4a73-4ab0-b20e-b064e83ed134",
+        "path": "/maps/나무줄기둥지/TileMap_2",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_2",
+          "path": "/maps/나무줄기둥지/TileMap_2",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 4,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FootholdDrag": 2.5,
+              "FootholdForce": 0.0,
+              "FootholdWalkSpeedFactor": 1.0,
+              "IgnoreMapLayerCheck": false,
+              "IsOddGridPosition": false,
+              "OrderInLayer": 1,
+              "SortingLayer": "MapLayer1",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "421e5a4c-0051-40d9-b697-af82e34528dd",
+        "path": "/maps/나무줄기둥지/MapleMapLayer_3",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_3",
+          "path": "/maps/나무줄기둥지/MapleMapLayer_3",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 5,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 0,
+              "Locked": false,
+              "MapLayerName": "Layer4",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "e72a2cfd-0d7d-4ed0-8f7b-ba87c82ebb65",
+        "path": "/maps/나무줄기둥지/TileMap_3",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_3",
+          "path": "/maps/나무줄기둥지/TileMap_3",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 6,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.225,
+                "y": 0.15,
+                "z": 999.998
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FootholdDrag": 2.5,
+              "FootholdForce": 0.0,
+              "FootholdWalkSpeedFactor": 1.0,
+              "IgnoreMapLayerCheck": false,
+              "IsOddGridPosition": true,
+              "OrderInLayer": 1,
+              "SortingLayer": "MapLayer0",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "cd1ebe69-a590-48b4-a17b-d8c74a83f2e0",
+        "path": "/maps/나무줄기둥지/MapleMapLayer_4",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_4",
+          "path": "/maps/나무줄기둥지/MapleMapLayer_4",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 7,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 3,
+              "Locked": false,
+              "MapLayerName": "Layer5",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "87178777-aa38-4bc4-a505-8504648ff5a8",
+        "path": "/maps/나무줄기둥지/TileMap_4",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_4",
+          "path": "/maps/나무줄기둥지/TileMap_4",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 8,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 999.997
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FootholdDrag": 2.5,
+              "FootholdForce": 0.0,
+              "FootholdWalkSpeedFactor": 1.0,
+              "IgnoreMapLayerCheck": false,
+              "IsOddGridPosition": false,
+              "OrderInLayer": 1,
+              "SortingLayer": "MapLayer3",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "b7faf5fa-72a3-4594-9f9f-1391206bdbb8",
+        "path": "/maps/나무줄기둥지/MapleMapLayer_5",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_5",
+          "path": "/maps/나무줄기둥지/MapleMapLayer_5",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 9,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 4,
+              "Locked": false,
+              "MapLayerName": "Layer6",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "e6f34c23-4231-4aee-9727-306ddb863e0f",
+        "path": "/maps/나무줄기둥지/TileMap_5",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_5",
+          "path": "/maps/나무줄기둥지/TileMap_5",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 10,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.225,
+                "y": 0.15,
+                "z": 999.996
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FootholdDrag": 2.5,
+              "FootholdForce": 0.0,
+              "FootholdWalkSpeedFactor": 1.0,
+              "IgnoreMapLayerCheck": false,
+              "IsOddGridPosition": true,
+              "OrderInLayer": 1,
+              "SortingLayer": "MapLayer4",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "aa56fc85-8e5d-4a01-9576-905adb6947c4",
+        "path": "/maps/나무줄기둥지/MapleMapLayer_6",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_6",
+          "path": "/maps/나무줄기둥지/MapleMapLayer_6",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 11,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 5,
+              "Locked": false,
+              "MapLayerName": "Layer7",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "b5227740-4be0-4ee0-929d-e18c52741b33",
+        "path": "/maps/나무줄기둥지/TileMap_6",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_6",
+          "path": "/maps/나무줄기둥지/TileMap_6",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 12,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 999.995
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FootholdDrag": 2.5,
+              "FootholdForce": 0.0,
+              "FootholdWalkSpeedFactor": 1.0,
+              "IgnoreMapLayerCheck": false,
+              "IsOddGridPosition": false,
+              "OrderInLayer": 1,
+              "SortingLayer": "MapLayer5",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "fc28c0b2-460c-499b-8d82-268ff3081f57",
+        "path": "/maps/나무줄기둥지/MapleMapLayer_7",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_7",
+          "path": "/maps/나무줄기둥지/MapleMapLayer_7",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 13,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 6,
+              "Locked": false,
+              "MapLayerName": "Layer8",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "87461ae6-7f6c-46a5-8935-9ef10a2bf6c6",
+        "path": "/maps/나무줄기둥지/TileMap_7",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_7",
+          "path": "/maps/나무줄기둥지/TileMap_7",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 14,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.225,
+                "y": 0.15,
+                "z": 999.994
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FootholdDrag": 2.5,
+              "FootholdForce": 0.0,
+              "FootholdWalkSpeedFactor": 1.0,
+              "IgnoreMapLayerCheck": false,
+              "IsOddGridPosition": true,
+              "OrderInLayer": 1,
+              "SortingLayer": "MapLayer6",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "39c18606-9f11-4dca-b6bb-c05ed0b43529",
+        "path": "/maps/나무줄기둥지/BGMSound",
+        "componentNames": "MOD.Core.SoundComponent",
+        "jsonString": {
+          "name": "BGMSound",
+          "path": "/maps/나무줄기둥지/BGMSound",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 15,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "AudioClipRUID": "e08a91d5292e423ebbc511ff14df482c",
+              "Bgm": true,
+              "Loop": false,
+              "Mute": false,
+              "PlayOnEnable": false,
+              "Volume": 1.0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "bc79fdb0-168c-421c-8cba-bcbe37a222d7",
+        "path": "/maps/나무줄기둥지/foothold-3350",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-3350",
+          "path": "/maps/나무줄기둥지/foothold-3350",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 16,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.07,
+                "y": 2.87,
+                "z": 999.993
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "8d7b179de9a741e1931eae07574f7bcf",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -2.76594019,
+                    "y": 0.46376133
+                  },
+                  {
+                    "x": -1.91,
+                    "y": 0.57
+                  },
+                  {
+                    "x": -0.77,
+                    "y": 0.46
+                  },
+                  {
+                    "x": 0.22,
+                    "y": 0.23
+                  },
+                  {
+                    "x": 0.92,
+                    "y": 0.0
+                  },
+                  {
+                    "x": 1.7,
+                    "y": -0.3
+                  },
+                  {
+                    "x": 3.30201817,
+                    "y": -0.9884956
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "99295d41-40d4-468b-b8b9-c42d1c4aed12",
+        "path": "/maps/나무줄기둥지/foothold-3350_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-3350_1",
+          "path": "/maps/나무줄기둥지/foothold-3350_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 17,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.2,
+                "y": 5.84,
+                "z": 999.988
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "8d7b179de9a741e1931eae07574f7bcf",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -2.88447237,
+                    "y": 0.442565918
+                  },
+                  {
+                    "x": -1.91,
+                    "y": 0.57
+                  },
+                  {
+                    "x": -0.77,
+                    "y": 0.46
+                  },
+                  {
+                    "x": 0.22,
+                    "y": 0.23
+                  },
+                  {
+                    "x": 0.92,
+                    "y": 0.0
+                  },
+                  {
+                    "x": 1.7,
+                    "y": -0.3
+                  },
+                  {
+                    "x": 2.64,
+                    "y": -0.7
+                  },
+                  {
+                    "x": 3.17467856,
+                    "y": -0.9366379
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "5936a920-d723-4098-8714-c5a7f928459b",
+        "path": "/maps/나무줄기둥지/foothold-3350_2",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-3350_2",
+          "path": "/maps/나무줄기둥지/foothold-3350_2",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 18,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.312896967,
+                "y": 8.609956,
+                "z": 999.986
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "8d7b179de9a741e1931eae07574f7bcf",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -2.9979887,
+                    "y": 0.357831955
+                  },
+                  {
+                    "x": -2.57,
+                    "y": 0.5
+                  },
+                  {
+                    "x": -1.91,
+                    "y": 0.57
+                  },
+                  {
+                    "x": -0.77,
+                    "y": 0.46
+                  },
+                  {
+                    "x": 0.22,
+                    "y": 0.23
+                  },
+                  {
+                    "x": 0.92,
+                    "y": 0.0
+                  },
+                  {
+                    "x": 1.7,
+                    "y": -0.3
+                  },
+                  {
+                    "x": 2.64,
+                    "y": -0.7
+                  },
+                  {
+                    "x": 3.02143812,
+                    "y": -0.9107089
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "ab05036e-19eb-49ee-a2c4-7d893c83c832",
+        "path": "/maps/나무줄기둥지/Rope",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope",
+          "path": "/maps/나무줄기둥지/Rope",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 19,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -1.63,
+                "y": -0.71,
+                "z": 999.992
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": -0.23,
+                "y": -1.29
+              },
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.46,
+                "y": 2.57
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "76c3c66b05cb4f5ab5995d156a1ac011",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": -0.004999995
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 2.57
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "325f858e-7bcf-4988-bdb1-bf1cd7504ddf",
+        "path": "/maps/나무줄기둥지/foothold-3475",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-3475",
+          "path": "/maps/나무줄기둥지/foothold-3475",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 20,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.38,
+                "y": 12.5613718,
+                "z": 999.991
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "d1fda1b405504011b0faa0d3227e840f",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -3.02467871,
+                    "y": 0.0659742355
+                  },
+                  {
+                    "x": -2.72,
+                    "y": -0.15
+                  },
+                  {
+                    "x": -2.26,
+                    "y": -0.28
+                  },
+                  {
+                    "x": -0.9,
+                    "y": -0.34
+                  },
+                  {
+                    "x": 0.78,
+                    "y": -0.31
+                  },
+                  {
+                    "x": 2.03,
+                    "y": -0.35
+                  },
+                  {
+                    "x": 2.99123859,
+                    "y": -0.5345583
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "ba9b264f-2c64-4d42-9ba2-a7345e3a8f21",
+        "path": "/maps/나무줄기둥지/foothold-3350_3",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-3350_3",
+          "path": "/maps/나무줄기둥지/foothold-3350_3",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 21,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.2183847,
+                "y": -0.04,
+                "z": 999.984
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "8d7b179de9a741e1931eae07574f7bcf",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -2.91482973,
+                    "y": 0.38867256
+                  },
+                  {
+                    "x": -2.57,
+                    "y": 0.5
+                  },
+                  {
+                    "x": -1.91,
+                    "y": 0.57
+                  },
+                  {
+                    "x": -0.77,
+                    "y": 0.46
+                  },
+                  {
+                    "x": 0.22,
+                    "y": 0.23
+                  },
+                  {
+                    "x": 0.92,
+                    "y": 0.0
+                  },
+                  {
+                    "x": 1.7,
+                    "y": -0.3
+                  },
+                  {
+                    "x": 3.03635287,
+                    "y": -1.02278781
+                  },
+                  {
+                    "x": 3.14707375,
+                    "y": -1.10796452
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "8f57e922-83f0-4958-bf42-90df1f300f76",
+        "path": "/maps/나무줄기둥지/Rope_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_1",
+          "path": "/maps/나무줄기둥지/Rope_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 22,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 1.65,
+                "y": -1.14,
+                "z": 999.99
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": -1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": 0.21,
+                "y": -0.9
+              },
+              "FlipX": true,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.43,
+                "y": 1.8
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "2862ee9220b548a3ace4d88ddd31a9dd",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": -0.00500001,
+                "y": 0.0
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 1.8
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "95839ee3-2c42-4768-b784-236ec84821eb",
+        "path": "/maps/나무줄기둥지/foothold-2824",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2824",
+          "path": "/maps/나무줄기둥지/foothold-2824",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 23,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.156144828,
+                "y": -2.318761,
+                "z": 999.973
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "6c17ea80e60a4f09bae9b1eff51b8bcd",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -2.822177,
+                    "y": -0.0199115276
+                  },
+                  {
+                    "x": -2.24486232,
+                    "y": -0.225841045
+                  },
+                  {
+                    "x": 2.917534,
+                    "y": -0.332831621
+                  },
+                  {
+                    "x": 3.19903874,
+                    "y": -0.337876081
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "3b53a5e7-5275-45a5-a8b3-977332f31119",
+        "path": "/maps/나무줄기둥지/Rope_2",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_2",
+          "path": "/maps/나무줄기둥지/Rope_2",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 24,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 2.61,
+                "y": 1.75,
+                "z": 999.989
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": -1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": 0.18,
+                "y": -0.5
+              },
+              "FlipX": true,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.36,
+                "y": 1.0
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "b846817595f543b683d5db81b8a7b138",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "0b318eb9-b3dc-4155-8850-2cd125a744fe",
+        "path": "/maps/나무줄기둥지/Rope_3",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_3",
+          "path": "/maps/나무줄기둥지/Rope_3",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 25,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.34,
+                "y": 4.91,
+                "z": 999.987
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": -1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": 0.23,
+                "y": -1.29
+              },
+              "FlipX": true,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.46,
+                "y": 2.57
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "76c3c66b05cb4f5ab5995d156a1ac011",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": -0.004999995
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 2.57
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "d7802a65-9497-4888-8af8-2703c5e2f69d",
+        "path": "/maps/나무줄기둥지/Rope_4",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_4",
+          "path": "/maps/나무줄기둥지/Rope_4",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 26,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -1.7,
+                "y": 8.26,
+                "z": 999.985
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": -0.21,
+                "y": -0.9
+              },
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.43,
+                "y": 1.8
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "2862ee9220b548a3ace4d88ddd31a9dd",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.00500001,
+                "y": 0.0
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 1.8
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "5040346b-f038-4735-8afc-a9d4cd25b9e9",
+        "path": "/maps/나무줄기둥지/Rope_5",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_5",
+          "path": "/maps/나무줄기둥지/Rope_5",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 27,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.22,
+                "y": 10.97,
+                "z": 999.983
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": -1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": 0.23,
+                "y": -1.29
+              },
+              "FlipX": true,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.46,
+                "y": 2.57
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "76c3c66b05cb4f5ab5995d156a1ac011",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": -0.004999995
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 2.57
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "a94c8803-8e34-43ea-a9a5-210d05e4c20e",
+        "path": "/maps/나무줄기둥지/Rope_6",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_6",
+          "path": "/maps/나무줄기둥지/Rope_6",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 28,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -1.63,
+                "y": 11.78,
+                "z": 999.982
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": -0.18,
+                "y": -0.5
+              },
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.36,
+                "y": 1.0
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "b846817595f543b683d5db81b8a7b138",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "397976aa-9a6a-445e-a979-396667d680d8",
+        "path": "/maps/나무줄기둥지/Rope_7",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_7",
+          "path": "/maps/나무줄기둥지/Rope_7",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 29,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 1.03,
+                "y": 11.76,
+                "z": 999.981
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": -1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": 0.18,
+                "y": -0.5
+              },
+              "FlipX": true,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.36,
+                "y": 1.0
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "b846817595f543b683d5db81b8a7b138",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "f2eac40d-2ac6-45b7-85a3-56e88a8bd10d",
+        "path": "/maps/나무줄기둥지/Rope_8",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_8",
+          "path": "/maps/나무줄기둥지/Rope_8",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 30,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -1.53,
+                "y": 5.5,
+                "z": 999.98
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": -0.21,
+                "y": -0.9
+              },
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.43,
+                "y": 1.8
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "2862ee9220b548a3ace4d88ddd31a9dd",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.00500001,
+                "y": 0.0
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 1.8
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "af2084ea-4384-42a0-be4f-f72cad6a0b27",
+        "path": "/maps/나무줄기둥지/Rope_9",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_9",
+          "path": "/maps/나무줄기둥지/Rope_9",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 31,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 1.7,
+                "y": 2.19,
+                "z": 999.979
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": -1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": 0.18,
+                "y": -0.5
+              },
+              "FlipX": true,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.36,
+                "y": 1.0
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "b846817595f543b683d5db81b8a7b138",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "6b01e200-236d-428c-b073-aeb97c5112d1",
+        "path": "/maps/나무줄기둥지/Rope_10",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_10",
+          "path": "/maps/나무줄기둥지/Rope_10",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 32,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.42,
+                "y": -0.1,
+                "z": 999.978
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": -0.18,
+                "y": -0.5
+              },
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.36,
+                "y": 1.0
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "b846817595f543b683d5db81b8a7b138",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "8a64d9d1-f9fb-4a4a-afa4-f24d5a88859c",
+        "path": "/maps/나무줄기둥지/Rope_11",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_11",
+          "path": "/maps/나무줄기둥지/Rope_11",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 33,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -1.26,
+                "y": 2.19,
+                "z": 999.977
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": -0.23,
+                "y": -1.29
+              },
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.46,
+                "y": 2.57
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "76c3c66b05cb4f5ab5995d156a1ac011",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": -0.004999995
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 2.57
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "4dde9e76-de9f-4783-8ce7-6b0412f8816b",
+        "path": "/maps/나무줄기둥지/Rope_12",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.ClimbableSpriteRendererComponent,MOD.Core.ClimbableComponent",
+        "jsonString": {
+          "name": "Rope_12",
+          "path": "/maps/나무줄기둥지/Rope_12",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 34,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "rope",
+            "sub_entity_id": null
+          },
+          "modelId": "rope",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 1.48,
+                "y": 7.25,
+                "z": 999.976
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableSpriteRendererComponent",
+              "BodySpriteFlipInfo": {
+                "x": -1.0,
+                "y": 1.0
+              },
+              "BodySpriteLocalPos": {
+                "x": 0.23,
+                "y": -1.29
+              },
+              "FlipX": true,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "NeedGizmo": true,
+              "OrderInLayer": 2,
+              "OriginOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OriginRectSize": {
+                "x": 0.46,
+                "y": 2.57
+              },
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer1",
+              "SpriteRUID": "76c3c66b05cb4f5ab5995d156a1ac011",
+              "SpriteRUIDHead": "",
+              "SpriteRUIDTail": "",
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ClimbableComponent",
+              "AllowHorizontalMove": false,
+              "BoxOffset": {
+                "x": 0.0,
+                "y": -0.004999995
+              },
+              "BoxSize": {
+                "x": 0.5,
+                "y": 2.57
+              },
+              "ClimbableAnimationType": 0,
+              "IsUseDefaultObjectBoxSize": true,
+              "SpeedFactor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "5ad78536-fc62-48db-817e-61b9233c5c03",
+        "path": "/maps/나무줄기둥지/SpawnLocation",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.SpawnLocationComponent",
+        "jsonString": {
+          "name": "SpawnLocation",
+          "path": "/maps/나무줄기둥지/SpawnLocation",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 35,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "mapobject",
+            "sub_entity_id": null
+          },
+          "modelId": "mapobject",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.835190654,
+                "y": 1.40159917,
+                "z": 999.975
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 0,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer6",
+              "SpriteRUID": "8ef238e0d0ca4bb783aca526cff35d11",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpawnLocationComponent",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "3b0a1c1a-7b84-4bfa-9dc0-7aa33890693a",
+        "path": "/maps/나무줄기둥지/Monsters",
+        "componentNames": "MOD.Core.TransformComponent",
+        "jsonString": {
+          "name": "Monsters",
+          "path": "/maps/나무줄기둥지/Monsters",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 37,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "4a236c3e-58f8-40b3-b18b-5e2486ef43d3",
+        "path": "/maps/나무줄기둥지/Monsters/Model_Slime_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.StateAnimationComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.MovementComponent,MOD.Core.AIWanderComponent,MOD.Core.StateComponent,MOD.Core.HitComponent,MOD.Core.DamageSkinSpawnerComponent,MOD.Core.SoundComponent,MOD.Core.DamageSkinSettingComponent,script.Monster,script.MonsterAttack",
+        "jsonString": {
+          "name": "Model_Slime_1",
+          "path": "/maps/나무줄기둥지/Monsters/Model_Slime_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 0,
+          "pathConstraints": "////",
+          "revision": 0,
+          "modelId": "movemonster",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 0.197826177,
+                "y": -2.08584023,
+                "z": 999.971
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateAnimationComponent",
+              "ActionSheet": {
+                "move": "250125f56da14199aac7d2db7c6b7358",
+                "stand": "1053fc56b0c34dc387cccd6572714523",
+                "die": "31ecb6c7cbc24599881f00cb01599f09",
+                "hit": "272cde2c61c044118d2d6ab0b856bd84"
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "RenderSetting": 1,
+              "SortingLayer": "MapLayer2",
+              "SpriteRUID": "01ff81f528c547c1bc1b77336ef45be9",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.RigidbodyComponent",
+              "DownJumpSpeed": 0.0,
+              "Gravity": 1.0,
+              "IgnoreMoveBoundary": true,
+              "IsBlockVerticalLine": false,
+              "IsQuaterViewMove": false,
+              "IsolatedMove": true,
+              "JumpBias": 0.0,
+              "Mass": 100.0,
+              "MoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "QuaterViewAccelerationX": 4.0,
+              "QuaterViewAccelerationY": 4.0,
+              "RealMoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "WalkAcceleration": 0.5,
+              "WalkDrag": 1000.0,
+              "WalkJump": 1.0,
+              "WalkSlant": 0.9,
+              "WalkSpeed": 0.5,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.MovementComponent",
+              "InputSpeed": 1.0,
+              "JumpForce": 1.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.AIWanderComponent",
+              "IsLegacy": false,
+              "LogEnabled": false,
+              "UpdateAuthority": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateComponent",
+              "Enable": true,
+              "IsLegacy": false
+            },
+            {
+              "@type": "MOD.Core.HitComponent",
+              "BoxSize": {
+                "x": 0.5884733,
+                "y": 0.6712026
+              },
+              "IsLegacy": false,
+              "Enable": true,
+              "CollisionGroup": {
+                "Id": "8992acd1e8cd45838db6f10a7b41df09"
+              },
+              "ColliderOffset": {
+                "x": -0.006348133,
+                "y": 0.247435212
+              },
+              "ColliderType": 1
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSpawnerComponent",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "AudioClipRUID": "d9a586f4dc854e8799f6a51b68262760",
+              "Bgm": false,
+              "Loop": false,
+              "Mute": false,
+              "PlayOnEnable": false,
+              "Volume": 1.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSettingComponent",
+              "DamageSkinId": {
+                "DataId": "1d90e99a6a86495b8549e0deb2a41a67"
+              },
+              "DelayPerAttack": 0.05,
+              "TweenType": 0,
+              "Enable": true
+            },
+            {
+              "@type": "script.Monster",
+              "Enable": true,
+              "MaxHp": 50,
+              "RespawnOn": true,
+              "RespawnDelay": 20,
+              "DestroyDelay": 0.6
+            },
+            {
+              "@type": "script.MonsterAttack",
+              "Enable": true,
+              "ContactDamage": 42
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "movemonster",
+            "sub_entity_id": null
+          }
+        }
+      },
+      {
+        "id": "4cef5173-c225-41ba-9e44-eeba50b8ddd2",
+        "path": "/maps/나무줄기둥지/Monsters/Model_Slime_2",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.StateAnimationComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.MovementComponent,MOD.Core.AIWanderComponent,MOD.Core.StateComponent,MOD.Core.HitComponent,MOD.Core.DamageSkinSpawnerComponent,MOD.Core.SoundComponent,MOD.Core.DamageSkinSettingComponent,script.Monster,script.MonsterAttack",
+        "jsonString": {
+          "name": "Model_Slime_2",
+          "path": "/maps/나무줄기둥지/Monsters/Model_Slime_2",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 1,
+          "pathConstraints": "////",
+          "revision": 0,
+          "modelId": "movemonster",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.6829063,
+                "y": 1.1184082,
+                "z": 999.97
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateAnimationComponent",
+              "ActionSheet": {
+                "move": "250125f56da14199aac7d2db7c6b7358",
+                "stand": "1053fc56b0c34dc387cccd6572714523",
+                "die": "31ecb6c7cbc24599881f00cb01599f09",
+                "hit": "272cde2c61c044118d2d6ab0b856bd84"
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "RenderSetting": 1,
+              "SortingLayer": "MapLayer2",
+              "SpriteRUID": "01ff81f528c547c1bc1b77336ef45be9",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.RigidbodyComponent",
+              "DownJumpSpeed": 0.0,
+              "Gravity": 1.0,
+              "IgnoreMoveBoundary": true,
+              "IsBlockVerticalLine": false,
+              "IsQuaterViewMove": false,
+              "IsolatedMove": true,
+              "JumpBias": 0.0,
+              "Mass": 100.0,
+              "MoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "QuaterViewAccelerationX": 4.0,
+              "QuaterViewAccelerationY": 4.0,
+              "RealMoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "WalkAcceleration": 0.5,
+              "WalkDrag": 1000.0,
+              "WalkJump": 1.0,
+              "WalkSlant": 0.9,
+              "WalkSpeed": 0.5,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.MovementComponent",
+              "InputSpeed": 1.0,
+              "JumpForce": 1.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.AIWanderComponent",
+              "IsLegacy": false,
+              "LogEnabled": false,
+              "UpdateAuthority": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateComponent",
+              "Enable": true,
+              "IsLegacy": false
+            },
+            {
+              "@type": "MOD.Core.HitComponent",
+              "BoxSize": {
+                "x": 0.5884733,
+                "y": 0.6712026
+              },
+              "IsLegacy": false,
+              "Enable": true,
+              "CollisionGroup": {
+                "Id": "8992acd1e8cd45838db6f10a7b41df09"
+              },
+              "ColliderOffset": {
+                "x": -0.006348133,
+                "y": 0.247435212
+              },
+              "ColliderType": 1
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSpawnerComponent",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "AudioClipRUID": "d9a586f4dc854e8799f6a51b68262760",
+              "Bgm": false,
+              "Loop": false,
+              "Mute": false,
+              "PlayOnEnable": false,
+              "Volume": 1.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSettingComponent",
+              "DamageSkinId": {
+                "DataId": "1d90e99a6a86495b8549e0deb2a41a67"
+              },
+              "DelayPerAttack": 0.05,
+              "TweenType": 0,
+              "Enable": true
+            },
+            {
+              "@type": "script.Monster",
+              "Enable": true,
+              "MaxHp": 50,
+              "RespawnOn": true,
+              "RespawnDelay": 20,
+              "DestroyDelay": 0.6
+            },
+            {
+              "@type": "script.MonsterAttack",
+              "Enable": true,
+              "ContactDamage": 42
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "movemonster",
+            "sub_entity_id": null
+          }
+        }
+      },
+      {
+        "id": "34e30895-e7bd-41ab-90fd-62ea5c7ebd96",
+        "path": "/maps/나무줄기둥지/Monsters/Model_Slime",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.StateAnimationComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.MovementComponent,MOD.Core.AIWanderComponent,MOD.Core.StateComponent,MOD.Core.HitComponent,MOD.Core.DamageSkinSpawnerComponent,MOD.Core.SoundComponent,MOD.Core.DamageSkinSettingComponent,script.Monster,script.MonsterAttack",
+        "jsonString": {
+          "name": "Model_Slime",
+          "path": "/maps/나무줄기둥지/Monsters/Model_Slime",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 2,
+          "pathConstraints": "////",
+          "revision": 0,
+          "modelId": "movemonster",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.907104254,
+                "y": -2.31513,
+                "z": 999.972
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateAnimationComponent",
+              "ActionSheet": {
+                "move": "250125f56da14199aac7d2db7c6b7358",
+                "stand": "1053fc56b0c34dc387cccd6572714523",
+                "die": "31ecb6c7cbc24599881f00cb01599f09",
+                "hit": "272cde2c61c044118d2d6ab0b856bd84"
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "RenderSetting": 1,
+              "SortingLayer": "MapLayer2",
+              "SpriteRUID": "01ff81f528c547c1bc1b77336ef45be9",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.RigidbodyComponent",
+              "DownJumpSpeed": 0.0,
+              "Gravity": 1.0,
+              "IgnoreMoveBoundary": true,
+              "IsBlockVerticalLine": false,
+              "IsQuaterViewMove": false,
+              "IsolatedMove": true,
+              "JumpBias": 0.0,
+              "Mass": 100.0,
+              "MoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "QuaterViewAccelerationX": 4.0,
+              "QuaterViewAccelerationY": 4.0,
+              "RealMoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "WalkAcceleration": 0.5,
+              "WalkDrag": 1000.0,
+              "WalkJump": 1.0,
+              "WalkSlant": 0.9,
+              "WalkSpeed": 0.5,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.MovementComponent",
+              "InputSpeed": 1.0,
+              "JumpForce": 1.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.AIWanderComponent",
+              "IsLegacy": false,
+              "LogEnabled": false,
+              "UpdateAuthority": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateComponent",
+              "Enable": true,
+              "IsLegacy": false
+            },
+            {
+              "@type": "MOD.Core.HitComponent",
+              "BoxSize": {
+                "x": 0.5884733,
+                "y": 0.6712026
+              },
+              "IsLegacy": false,
+              "Enable": true,
+              "CollisionGroup": {
+                "Id": "8992acd1e8cd45838db6f10a7b41df09"
+              },
+              "ColliderOffset": {
+                "x": -0.006348133,
+                "y": 0.247435212
+              },
+              "ColliderType": 1
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSpawnerComponent",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "AudioClipRUID": "d9a586f4dc854e8799f6a51b68262760",
+              "Bgm": false,
+              "Loop": false,
+              "Mute": false,
+              "PlayOnEnable": false,
+              "Volume": 1.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSettingComponent",
+              "DamageSkinId": {
+                "DataId": "1d90e99a6a86495b8549e0deb2a41a67"
+              },
+              "DelayPerAttack": 0.05,
+              "TweenType": 0,
+              "Enable": true
+            },
+            {
+              "@type": "script.Monster",
+              "Enable": true,
+              "MaxHp": 50,
+              "RespawnOn": true,
+              "RespawnDelay": 20,
+              "DestroyDelay": 0.6
+            },
+            {
+              "@type": "script.MonsterAttack",
+              "Enable": true,
+              "ContactDamage": 42
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "movemonster",
+            "sub_entity_id": null
+          }
+        }
+      },
+      {
+        "id": "6ebd0e5f-4f82-492b-aafd-1adb86e0e115",
+        "path": "/maps/나무줄기둥지/MapObject",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "jsonString": {
+          "name": "MapObject",
+          "path": "/maps/나무줄기둥지/MapObject",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 40,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "mapobject",
+            "sub_entity_id": null
+          },
+          "modelId": "mapobject",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.7983561,
+                "y": -1.03880465,
+                "z": 999.972
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 0,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer2",
+              "SpriteRUID": "b9376931529f4bc5a7eae5e40b1b220d",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "6d11ec2e-79e0-407f-b1e1-10e8989ebdc1",
+        "path": "/maps/나무줄기둥지/Exit_0",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent,MOD.Core.TagComponent",
+        "jsonString": {
+          "name": "Exit_0",
+          "path": "/maps/나무줄기둥지/Exit_0",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 41,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "portal",
+            "sub_entity_id": null
+          },
+          "modelId": "portal",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 2.656157,
+                "y": -2.588777,
+                "z": 999.974
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 20,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer6",
+              "SpriteRUID": "edd691cd6ce2417c81f1aee6b6ebedd3",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.PortalComponent",
+              "BoxOffset": {
+                "x": 0.0149999857,
+                "y": 0.63
+              },
+              "BoxSize": {
+                "x": 1.01,
+                "y": 1.42
+              },
+              "IsLegacy": false,
+              "PortalEntityRef": {
+                "IsRelative": false,
+                "EntityId": "8a192dde-6a5a-4193-9176-6da8cc128547"
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TagComponent",
+              "Tags": [
+                "MODRespawnArea"
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "c6286f5d-8bd9-5cc1-98b3-9aaa06a91c98",
+        "path": "/maps/나무줄기둥지/Destination_0",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TextRendererComponent",
+        "jsonString": {
+          "name": "Destination_0",
+          "path": "/maps/나무줄기둥지/Destination_0",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 42,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 2.656157,
+                "y": -0.8387769999999999,
+                "z": 999.974
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.075,
+                "y": 0.075,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextRendererComponent",
+              "Text": "솟아오른 나무 정상 ↑",
+              "FontSize": 18,
+              "FontColor": {
+                "r": 1.0,
+                "g": 0.9607843137254902,
+                "b": 0.8431372549019608,
+                "a": 1
+              },
+              "OutlineColor": {
+                "r": 0.11764705882352941,
+                "g": 0.13725490196078433,
+                "b": 0.24705882352941178,
+                "a": 1
+              },
+              "OutlineWidth": 0.18,
+              "OrderInLayer": 100,
+              "SortingLayer": "MapLayer6",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      }
+    ]
+  }
+}

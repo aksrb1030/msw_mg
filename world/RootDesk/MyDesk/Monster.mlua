@@ -1,0 +1,73 @@
+@Component
+script Monster extends Component
+
+    @Sync
+    property number MaxHp = 100
+    @Sync
+    property number Hp = 0
+    @Sync
+    property boolean IsDead = false
+    property boolean RespawnOn = true
+    property number RespawnDelay = 20
+    property number DestroyDelay = 0.6
+    property number FrozenUntil = 0
+    property Vector2 Home = Vector2(0,0)
+
+    @ExecSpace("ServerOnly")
+    method void OnBeginPlay()
+        self.Hp = self.MaxHp
+        local p = self.Entity.TransformComponent.WorldPosition
+        self.Home = Vector2(p.x,p.y)
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Freeze()
+        self.FrozenUntil = _UtilLogic.ElapsedSeconds + 3
+        self.Entity.AIWanderComponent.Enable = false
+        _TimerService:SetTimerOnce(function()
+            if isvalid(self) and _UtilLogic.ElapsedSeconds >= self.FrozenUntil then
+                self.Entity.AIWanderComponent.Enable = true
+            end
+        end,3)
+    end
+
+    @ExecSpace("ServerOnly")
+    method void Respawn()
+        if not isvalid(self.Entity) then return end
+        self.Entity:SetEnable(true)
+        self.Entity.AIWanderComponent.Enable = true
+        self.FrozenUntil = 0
+        self.Entity.RigidbodyComponent:SetWorldPosition(self.Home)
+        self.Hp = self.MaxHp
+        self.Entity.StateComponent:ChangeState("IDLE")
+        self.Entity:SetVisible(true)
+        self.IsDead = false
+    end
+
+    @ExecSpace("ServerOnly")
+    @EventSender("Self")
+    handler HandleHitEvent(HitEvent event)
+        local attacker = event.AttackerEntity
+        if self.IsDead or self.Hp <= 0 or event.TotalDamage <= 0 then return end
+        if not isvalid(attacker) or not isvalid(attacker.PlayerAttack) then return end
+        if not attacker.PlayerAttack.Admitted or attacker.CurrentMap ~= self.Entity.CurrentMap then return end
+        self.Hp = math.max(0, self.Hp - event.TotalDamage)
+        if self.Hp > 0 then return end
+        self.IsDead = true
+        self.Entity.StateComponent:ChangeState("DEAD")
+        _TimerService:SetTimerOnce(function()
+            if not isvalid(self.Entity) then return end
+            self.Entity:SetVisible(false)
+            self.Entity:SetEnable(false)
+        end, self.DestroyDelay)
+        if self.RespawnOn then
+            _TimerService:SetTimerOnce(function()
+                if isvalid(self) then self:Respawn() end
+            end, self.RespawnDelay)
+        end
+        attacker.PlayerAttack:DropLoot(self.Entity)
+        local species = string.match(self.Entity.Name or "", "Model_([%a]+)") or ""
+        local rewards = {Snail=1,BlueSnail=1,RedSnail=1,Slime=2,Pig=2,OrangeMushroom=3,RibonPig=4,Stump=5,Shroom=5,GreenMushroom=6,DarkStump=6,HornyMushroom=7,BlueMushroom=8,ZombieMushroom=11,DarkAxeStump=12,WildBoar=13,Fierry=18,Mano=50,IronHog=46,DarkStoneGolem=90,MixedStoneGolem=112,StoneGolem=145}
+        attacker.PlayerAttack:RewardHunt(rewards[species] or math.max(1,math.ceil(self.MaxHp/50)))
+    end
+end

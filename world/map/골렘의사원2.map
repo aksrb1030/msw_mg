@@ -1,0 +1,4558 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "map://골렘의사원2",
+  "ContentType": "x-mod/map",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.23.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Binary",
+    "Entities": [
+      {
+        "id": "0cc8b561-34c4-4e47-b9db-fb492d6b08f5",
+        "path": "/maps/골렘의사원2",
+        "componentNames": "MOD.Core.MapComponent,MOD.Core.FootholdComponent",
+        "jsonString": {
+          "name": "골렘의사원2",
+          "path": "/maps/골렘의사원2",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 0,
+          "pathConstraints": "//",
+          "revision": 1,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.MapComponent",
+              "IsInstanceMap": false,
+              "TileMapMode": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.FootholdComponent",
+              "FootholdsByLayer": {
+                "1": [
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 12,
+                    "PreviousFootholdId": 11,
+                    "groupID": 1,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 1,
+                    "StartPoint": {
+                      "x": 18.960001,
+                      "y": 7.15
+                    },
+                    "EndPoint": {
+                      "x": 19.74,
+                      "y": 7.15
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 14,
+                    "PreviousFootholdId": 13,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 2,
+                    "StartPoint": {
+                      "x": 19.86,
+                      "y": 7.75000048
+                    },
+                    "EndPoint": {
+                      "x": 20.64,
+                      "y": 7.75000048
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 16,
+                    "PreviousFootholdId": 15,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 3,
+                    "StartPoint": {
+                      "x": 20.76,
+                      "y": 8.35
+                    },
+                    "EndPoint": {
+                      "x": 21.539999,
+                      "y": 8.35
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 18,
+                    "PreviousFootholdId": 17,
+                    "groupID": 4,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 4,
+                    "StartPoint": {
+                      "x": 21.66,
+                      "y": 8.950001
+                    },
+                    "EndPoint": {
+                      "x": 22.4399986,
+                      "y": 8.950001
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 20,
+                    "PreviousFootholdId": 19,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 5,
+                    "StartPoint": {
+                      "x": 20.76,
+                      "y": 9.55
+                    },
+                    "EndPoint": {
+                      "x": 21.539999,
+                      "y": 9.55
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 22,
+                    "PreviousFootholdId": 21,
+                    "groupID": 6,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 6,
+                    "StartPoint": {
+                      "x": 19.86,
+                      "y": 10.1500006
+                    },
+                    "EndPoint": {
+                      "x": 20.64,
+                      "y": 10.1500006
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 24,
+                    "PreviousFootholdId": 23,
+                    "groupID": 7,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 7,
+                    "StartPoint": {
+                      "x": 18.960001,
+                      "y": 10.75
+                    },
+                    "EndPoint": {
+                      "x": 19.74,
+                      "y": 10.75
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 26,
+                    "PreviousFootholdId": 25,
+                    "groupID": 8,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 8,
+                    "StartPoint": {
+                      "x": 18.06,
+                      "y": 11.35
+                    },
+                    "EndPoint": {
+                      "x": 18.8399982,
+                      "y": 11.35
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 28,
+                    "PreviousFootholdId": 27,
+                    "groupID": 9,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 9,
+                    "StartPoint": {
+                      "x": 17.16,
+                      "y": 11.9500008
+                    },
+                    "EndPoint": {
+                      "x": 17.9399986,
+                      "y": 11.9500008
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.7799988,
+                    "NextFootholdId": 30,
+                    "PreviousFootholdId": 29,
+                    "groupID": 10,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 10,
+                    "StartPoint": {
+                      "x": 16.26,
+                      "y": 12.55
+                    },
+                    "EndPoint": {
+                      "x": 17.039999,
+                      "y": 12.55
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 1,
+                    "PreviousFootholdId": 0,
+                    "groupID": 1,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 11,
+                    "StartPoint": {
+                      "x": 18.960001,
+                      "y": 6.9
+                    },
+                    "EndPoint": {
+                      "x": 18.960001,
+                      "y": 7.15
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 1,
+                    "groupID": 1,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 12,
+                    "StartPoint": {
+                      "x": 19.74,
+                      "y": 7.15
+                    },
+                    "EndPoint": {
+                      "x": 19.74,
+                      "y": 6.9
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 2,
+                    "PreviousFootholdId": 0,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 13,
+                    "StartPoint": {
+                      "x": 19.86,
+                      "y": 7.50000048
+                    },
+                    "EndPoint": {
+                      "x": 19.86,
+                      "y": 7.75000048
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 2,
+                    "groupID": 2,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 14,
+                    "StartPoint": {
+                      "x": 20.64,
+                      "y": 7.75000048
+                    },
+                    "EndPoint": {
+                      "x": 20.64,
+                      "y": 7.50000048
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 3,
+                    "PreviousFootholdId": 0,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 15,
+                    "StartPoint": {
+                      "x": 20.76,
+                      "y": 8.1
+                    },
+                    "EndPoint": {
+                      "x": 20.76,
+                      "y": 8.35
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 3,
+                    "groupID": 3,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 16,
+                    "StartPoint": {
+                      "x": 21.539999,
+                      "y": 8.35
+                    },
+                    "EndPoint": {
+                      "x": 21.539999,
+                      "y": 8.1
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 4,
+                    "PreviousFootholdId": 0,
+                    "groupID": 4,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 17,
+                    "StartPoint": {
+                      "x": 21.66,
+                      "y": 8.700001
+                    },
+                    "EndPoint": {
+                      "x": 21.66,
+                      "y": 8.950001
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 4,
+                    "groupID": 4,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 18,
+                    "StartPoint": {
+                      "x": 22.4399986,
+                      "y": 8.950001
+                    },
+                    "EndPoint": {
+                      "x": 22.4399986,
+                      "y": 8.700001
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 5,
+                    "PreviousFootholdId": 0,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 19,
+                    "StartPoint": {
+                      "x": 20.76,
+                      "y": 9.3
+                    },
+                    "EndPoint": {
+                      "x": 20.76,
+                      "y": 9.55
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 5,
+                    "groupID": 5,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 20,
+                    "StartPoint": {
+                      "x": 21.539999,
+                      "y": 9.55
+                    },
+                    "EndPoint": {
+                      "x": 21.539999,
+                      "y": 9.3
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 6,
+                    "PreviousFootholdId": 0,
+                    "groupID": 6,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 21,
+                    "StartPoint": {
+                      "x": 19.86,
+                      "y": 9.900001
+                    },
+                    "EndPoint": {
+                      "x": 19.86,
+                      "y": 10.1500006
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 6,
+                    "groupID": 6,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 22,
+                    "StartPoint": {
+                      "x": 20.64,
+                      "y": 10.1500006
+                    },
+                    "EndPoint": {
+                      "x": 20.64,
+                      "y": 9.900001
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 7,
+                    "PreviousFootholdId": 0,
+                    "groupID": 7,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 23,
+                    "StartPoint": {
+                      "x": 18.960001,
+                      "y": 10.5
+                    },
+                    "EndPoint": {
+                      "x": 18.960001,
+                      "y": 10.75
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 7,
+                    "groupID": 7,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 24,
+                    "StartPoint": {
+                      "x": 19.74,
+                      "y": 10.75
+                    },
+                    "EndPoint": {
+                      "x": 19.74,
+                      "y": 10.5
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 8,
+                    "PreviousFootholdId": 0,
+                    "groupID": 8,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 25,
+                    "StartPoint": {
+                      "x": 18.06,
+                      "y": 11.1
+                    },
+                    "EndPoint": {
+                      "x": 18.06,
+                      "y": 11.35
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 8,
+                    "groupID": 8,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 26,
+                    "StartPoint": {
+                      "x": 18.8399982,
+                      "y": 11.35
+                    },
+                    "EndPoint": {
+                      "x": 18.8399982,
+                      "y": 11.1
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 9,
+                    "PreviousFootholdId": 0,
+                    "groupID": 9,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 27,
+                    "StartPoint": {
+                      "x": 17.16,
+                      "y": 11.7000008
+                    },
+                    "EndPoint": {
+                      "x": 17.16,
+                      "y": 11.9500008
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 9,
+                    "groupID": 9,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 28,
+                    "StartPoint": {
+                      "x": 17.9399986,
+                      "y": 11.9500008
+                    },
+                    "EndPoint": {
+                      "x": 17.9399986,
+                      "y": 11.7000008
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 10,
+                    "PreviousFootholdId": 0,
+                    "groupID": 10,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 29,
+                    "StartPoint": {
+                      "x": 16.26,
+                      "y": 12.3
+                    },
+                    "EndPoint": {
+                      "x": 16.26,
+                      "y": 12.55
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": 1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 0.25,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 10,
+                    "groupID": 10,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 2.5,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": false,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "f5426af3-b383-49f2-a068-052b3f291db2",
+                    "Id": 30,
+                    "StartPoint": {
+                      "x": 17.039999,
+                      "y": 12.55
+                    },
+                    "EndPoint": {
+                      "x": 17.039999,
+                      "y": 12.3
+                    },
+                    "Variance": {
+                      "x": 0.0,
+                      "y": -1.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 4.21,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 0,
+                    "groupID": 11,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "cb6db362-0803-4f31-bb25-eb66bfc05cdf",
+                    "Id": 31,
+                    "StartPoint": {
+                      "x": 14.6323,
+                      "y": 6.7953
+                    },
+                    "EndPoint": {
+                      "x": 18.8423,
+                      "y": 6.7953
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 3.6804142,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 0,
+                    "groupID": 12,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "bc1ec012-a3cf-4074-b4f0-636f97297c36",
+                    "Id": 33,
+                    "StartPoint": {
+                      "x": 14.8888,
+                      "y": 11.8373
+                    },
+                    "EndPoint": {
+                      "x": 18.5692,
+                      "y": 11.8274
+                    },
+                    "Variance": {
+                      "x": 0.999996364,
+                      "y": -0.00268994
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 4.3390007,
+                    "NextFootholdId": 35,
+                    "PreviousFootholdId": 0,
+                    "groupID": 13,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "10ff8ff8-3fec-4103-a79f-dff382f6118d",
+                    "Id": 34,
+                    "StartPoint": {
+                      "x": 17.1248,
+                      "y": 12.821
+                    },
+                    "EndPoint": {
+                      "x": 21.4638,
+                      "y": 12.821
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 2.52712965,
+                    "NextFootholdId": 36,
+                    "PreviousFootholdId": 34,
+                    "groupID": 13,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "7d9e7591-40ae-4c24-bfa3-15316975d1b6",
+                    "Id": 35,
+                    "StartPoint": {
+                      "x": 21.468,
+                      "y": 12.8138
+                    },
+                    "EndPoint": {
+                      "x": 23.9951,
+                      "y": 12.8015
+                    },
+                    "Variance": {
+                      "x": 0.999988139,
+                      "y": -0.004866999
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 2.52713156,
+                    "NextFootholdId": 37,
+                    "PreviousFootholdId": 35,
+                    "groupID": 13,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "eef13a9f-6e93-45e0-9038-f89937f94c9a",
+                    "Id": 36,
+                    "StartPoint": {
+                      "x": 23.9728,
+                      "y": 12.8147
+                    },
+                    "EndPoint": {
+                      "x": 26.4999,
+                      "y": 12.8024
+                    },
+                    "Variance": {
+                      "x": 0.999988139,
+                      "y": -0.00486737257
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 1.00367093,
+                    "NextFootholdId": 38,
+                    "PreviousFootholdId": 36,
+                    "groupID": 13,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "1ba7fcc2-e55a-43f1-a7d5-d3d88a1f995c",
+                    "Id": 37,
+                    "StartPoint": {
+                      "x": 26.5056,
+                      "y": 12.7962
+                    },
+                    "EndPoint": {
+                      "x": 27.5092,
+                      "y": 12.7842
+                    },
+                    "Variance": {
+                      "x": 0.9999285,
+                      "y": -0.0119561935
+                    },
+                    "IsDynamic": false
+                  },
+                  {
+                    "Length": 2.52280426,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 37,
+                    "groupID": 13,
+                    "layer": 1,
+                    "sortingLayerName": "MapLayer7",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "80e8cbb6-ec4a-4e19-98a5-56bfcb640496",
+                    "Id": 38,
+                    "StartPoint": {
+                      "x": 27.5042,
+                      "y": 12.7936
+                    },
+                    "EndPoint": {
+                      "x": 30.027,
+                      "y": 12.7892
+                    },
+                    "Variance": {
+                      "x": 0.9999985,
+                      "y": -0.00174419128
+                    },
+                    "IsDynamic": false
+                  }
+                ],
+                "3": [
+                  {
+                    "Length": 3.23999882,
+                    "NextFootholdId": 0,
+                    "PreviousFootholdId": 0,
+                    "groupID": 14,
+                    "layer": 3,
+                    "sortingLayerName": "MapLayer6",
+                    "attribute": {
+                      "walk": 1.0,
+                      "force": 0.0,
+                      "drag": 1.0,
+                      "isBlockVertical": false,
+                      "isDynamic": false,
+                      "isCustomFoothold": true,
+                      "inertiaOption": 0
+                    },
+                    "OwnerId": "75da5601-f92d-4c09-bb94-39704da13408",
+                    "Id": 32,
+                    "StartPoint": {
+                      "x": 15.0824,
+                      "y": 12.8199
+                    },
+                    "EndPoint": {
+                      "x": 18.3224,
+                      "y": 12.8199
+                    },
+                    "Variance": {
+                      "x": 1.0,
+                      "y": 0.0
+                    },
+                    "IsDynamic": false
+                  }
+                ]
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "b782a201-7b3b-4516-b2c1-94a3d7b4a482",
+        "path": "/maps/골렘의사원2/Background",
+        "componentNames": "MOD.Core.BackgroundComponent",
+        "jsonString": {
+          "name": "Background",
+          "path": "/maps/골렘의사원2/Background",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 0,
+          "pathConstraints": "///",
+          "revision": 1,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.BackgroundComponent",
+              "TemplateRUID": "9d53d9c270cc43f49eacd4e718a0432b",
+              "Type": 1,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "84b73c38-8472-4ea8-a4f8-6a12f002e031",
+        "path": "/maps/골렘의사원2/MapleMapLayer",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer",
+          "path": "/maps/골렘의사원2/MapleMapLayer",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 1,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 0,
+              "Locked": false,
+              "MapLayerName": "Layer1",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "387c9551-60da-47e4-955b-e0415b9929e2",
+        "path": "/maps/골렘의사원2/TileMap",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap",
+          "path": "/maps/골렘의사원2/TileMap",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 2,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 1000.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "FootholdDrag": 2.5,
+              "IsOddGridPosition": false,
+              "SortingLayer": "MapLayer0",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "e7c2465b-f1fc-4deb-86fb-f383d3144412",
+        "path": "/maps/골렘의사원2/MapleMapLayer_1",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_1",
+          "path": "/maps/골렘의사원2/MapleMapLayer_1",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 3,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 1,
+              "Locked": false,
+              "MapLayerName": "Layer2",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "3e63a1a3-5401-45ff-8c12-49b076a45c03",
+        "path": "/maps/골렘의사원2/TileMap_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_1",
+          "path": "/maps/골렘의사원2/TileMap_1",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 4,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 1000.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "FootholdDrag": 2.5,
+              "IsOddGridPosition": false,
+              "SortingLayer": "MapLayer1",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "a83b5944-f374-4e87-a96e-f59d12753594",
+        "path": "/maps/골렘의사원2/MapleMapLayer_2",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_2",
+          "path": "/maps/골렘의사원2/MapleMapLayer_2",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 5,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 2,
+              "Locked": false,
+              "MapLayerName": "Layer3",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "215865c5-afa2-4135-97cf-47d6c2213152",
+        "path": "/maps/골렘의사원2/TileMap_2",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_2",
+          "path": "/maps/골렘의사원2/TileMap_2",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 6,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 1000.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "FootholdDrag": 2.5,
+              "IsOddGridPosition": false,
+              "SortingLayer": "MapLayer2",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "6ca95782-143d-472d-8af4-02d7267eac19",
+        "path": "/maps/골렘의사원2/MapleMapLayer_3",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_3",
+          "path": "/maps/골렘의사원2/MapleMapLayer_3",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 7,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 3,
+              "Locked": false,
+              "MapLayerName": "Layer4",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "737d63ec-b3a5-4e57-acb7-94352cdb966b",
+        "path": "/maps/골렘의사원2/TileMap_3",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_3",
+          "path": "/maps/골렘의사원2/TileMap_3",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 8,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 1000.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "FootholdDrag": 2.5,
+              "IsOddGridPosition": false,
+              "SortingLayer": "MapLayer3",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "f6d6f116-01fb-4669-9e20-416d61270c39",
+        "path": "/maps/골렘의사원2/MapleMapLayer_4",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_4",
+          "path": "/maps/골렘의사원2/MapleMapLayer_4",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 9,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 4,
+              "Locked": false,
+              "MapLayerName": "Layer5",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "05ad99e5-4f3d-425f-8978-cd0e5074e5ec",
+        "path": "/maps/골렘의사원2/TileMap_4",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_4",
+          "path": "/maps/골렘의사원2/TileMap_4",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 10,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 1000.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "FootholdDrag": 2.5,
+              "IsOddGridPosition": false,
+              "SortingLayer": "MapLayer4",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "772fbd3d-994c-4d06-b04b-6f44834c948d",
+        "path": "/maps/골렘의사원2/MapleMapLayer_5",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_5",
+          "path": "/maps/골렘의사원2/MapleMapLayer_5",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 11,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 5,
+              "Locked": false,
+              "MapLayerName": "Layer6",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "07073afe-c70c-4120-b0e7-2c9f9932e29e",
+        "path": "/maps/골렘의사원2/TileMap_5",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_5",
+          "path": "/maps/골렘의사원2/TileMap_5",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 12,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 1000.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "FootholdDrag": 2.5,
+              "IsOddGridPosition": false,
+              "SortingLayer": "MapLayer5",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "738cb0e5-0a95-4d03-a8bb-d9325d9b9ea1",
+        "path": "/maps/골렘의사원2/MapleMapLayer_6",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_6",
+          "path": "/maps/골렘의사원2/MapleMapLayer_6",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 13,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 6,
+              "Locked": false,
+              "MapLayerName": "Layer7",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "232cb31a-7c1f-423e-8519-ef339bf70de3",
+        "path": "/maps/골렘의사원2/TileMap_6",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_6",
+          "path": "/maps/골렘의사원2/TileMap_6",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 14,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 1000.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "FootholdDrag": 2.5,
+              "IsOddGridPosition": false,
+              "SortingLayer": "MapLayer6",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "9dfea3808bbd49a5877d8624df21b1c7"
+              },
+              "Tiles": [],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "ed4b68ef-19a7-4019-8408-c95c78b17007",
+        "path": "/maps/골렘의사원2/MapleMapLayer_7",
+        "componentNames": "MOD.Core.MapLayerComponent",
+        "jsonString": {
+          "name": "MapleMapLayer_7",
+          "path": "/maps/골렘의사원2/MapleMapLayer_7",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 15,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "maplemaplayer",
+            "sub_entity_id": null
+          },
+          "modelId": "maplemaplayer",
+          "@components": [
+            {
+              "@type": "MOD.Core.MapLayerComponent",
+              "IsVisible": true,
+              "LayerSortOrder": 7,
+              "Locked": false,
+              "MapLayerName": "Layer8",
+              "Thumbnail": "",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "f5426af3-b383-49f2-a068-052b3f291db2",
+        "path": "/maps/골렘의사원2/TileMap_7",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TileMapComponent",
+        "jsonString": {
+          "name": "TileMap_7",
+          "path": "/maps/골렘의사원2/TileMap_7",
+          "nameEditable": false,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 16,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "tilemap",
+            "sub_entity_id": null
+          },
+          "modelId": "tilemap",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": -0.225,
+                "y": -0.15,
+                "z": 1000.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TileMapComponent",
+              "FootholdDrag": 2.5,
+              "IsOddGridPosition": false,
+              "SortingLayer": "MapLayer7",
+              "TileMapVersion": 1,
+              "TileSetRUID": {
+                "DataId": "46701ff2021b4d1fb21fbf5790b1ab14"
+              },
+              "Tiles": [
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 43,
+                    "y": 23
+                  },
+                  "tileIndex": 1
+                },
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 45,
+                    "y": 25
+                  },
+                  "tileIndex": 0
+                },
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 47,
+                    "y": 27
+                  },
+                  "tileIndex": 1
+                },
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 49,
+                    "y": 29
+                  },
+                  "tileIndex": 1
+                },
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 47,
+                    "y": 31
+                  },
+                  "tileIndex": 0
+                },
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 45,
+                    "y": 33
+                  },
+                  "tileIndex": 0
+                },
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 43,
+                    "y": 35
+                  },
+                  "tileIndex": 0
+                },
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 41,
+                    "y": 37
+                  },
+                  "tileIndex": 1
+                },
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 39,
+                    "y": 39
+                  },
+                  "tileIndex": 1
+                },
+                {
+                  "type": 11,
+                  "position": {
+                    "x": 37,
+                    "y": 41
+                  },
+                  "tileIndex": 1
+                }
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "cb6db362-0803-4f31-bb25-eb66bfc05cdf",
+        "path": "/maps/골렘의사원2/foothold-2074",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2074",
+          "path": "/maps/골렘의사원2/foothold-2074",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 17,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.7123375,
+                "y": 6.135276,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "5ede2c5972004772b682161765d23978",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -2.08,
+                    "y": 0.66
+                  },
+                  {
+                    "x": 2.13,
+                    "y": 0.66
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "76334881-390a-41c4-9527-feff0b664a58",
+        "path": "/maps/골렘의사원2/foothold-2074_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2074_1",
+          "path": "/maps/골렘의사원2/foothold-2074_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 18,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.6977444,
+                "y": 4.867158,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "5ede2c5972004772b682161765d23978",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                []
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "19b8a0f5-0553-4d58-aeee-a664b1fedc99",
+        "path": "/maps/골렘의사원2/foothold-2074_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2074_1_1",
+          "path": "/maps/골렘의사원2/foothold-2074_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 19,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.6900024,
+                "y": 3.54530168,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": 1,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "5ede2c5972004772b682161765d23978",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                []
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "94c55b4c-1107-4945-8855-95a53d5342a5",
+        "path": "/maps/골렘의사원2/foothold-2074_1_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2074_1_1_1",
+          "path": "/maps/골렘의사원2/foothold-2074_1_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 20,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.6822586,
+                "y": 2.238054,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": 0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "5ede2c5972004772b682161765d23978",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                []
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "c9dfebd9-367a-4d46-881e-933de08a4bd9",
+        "path": "/maps/골렘의사원2/foothold-2074_1_1_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2074_1_1_1_1",
+          "path": "/maps/골렘의사원2/foothold-2074_1_1_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 21,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.65991,
+                "y": 0.945420742,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": -1,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "5ede2c5972004772b682161765d23978",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                []
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "697a9735-163d-41b2-8b62-72a2b3e0c752",
+        "path": "/maps/골렘의사원2/foothold-2074_1_1_1_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2074_1_1_1_1_1",
+          "path": "/maps/골렘의사원2/foothold-2074_1_1_1_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 22,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.65215,
+                "y": -0.361825228,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": -2,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "5ede2c5972004772b682161765d23978",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                []
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "75da5601-f92d-4c09-bb94-39704da13408",
+        "path": "/maps/골렘의사원2/foothold-2080",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2080",
+          "path": "/maps/골렘의사원2/foothold-2080",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 23,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.7123852,
+                "y": 12.3599,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer6",
+              "SpriteRUID": "548a6ee0f0c240b196003626948c4e8b",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -1.63,
+                    "y": 0.46
+                  },
+                  {
+                    "x": 1.61,
+                    "y": 0.46
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "4cf4d60d-2722-4c5f-9108-125ace9cd0e1",
+        "path": "/maps/골렘의사원2/foothold-2085",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2085",
+          "path": "/maps/골렘의사원2/foothold-2085",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 24,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.7424812,
+                "y": 7.31886244,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.8070261,
+                "y": 0.8070257,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "e7a51b6239f7406ca0a0446d37f415f2",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                []
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "f65b6eff-f071-45e5-8b48-720b977381f8",
+        "path": "/maps/골렘의사원2/foothold-2085_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2085_1",
+          "path": "/maps/골렘의사원2/foothold-2085_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 25,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.7205677,
+                "y": 8.538408,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.8070261,
+                "y": 0.8070257,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": 3,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "e7a51b6239f7406ca0a0446d37f415f2",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                []
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "4a230c3e-58e5-4e86-b786-ca9f876978c7",
+        "path": "/maps/골렘의사원2/foothold-2085_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2085_1_1",
+          "path": "/maps/골렘의사원2/foothold-2085_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 26,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.7449989,
+                "y": 9.838804,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.8070261,
+                "y": 0.8070257,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": 4,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "e7a51b6239f7406ca0a0446d37f415f2",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                []
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "bc1ec012-a3cf-4074-b4f0-636f97297c36",
+        "path": "/maps/골렘의사원2/foothold-2085_1_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2085_1_1_1",
+          "path": "/maps/골렘의사원2/foothold-2085_1_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 27,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.73854,
+                "y": 11.1296806,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.8070261,
+                "y": 0.8070257,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": 0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "e7a51b6239f7406ca0a0446d37f415f2",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -2.29209566,
+                    "y": 0.876816
+                  },
+                  {
+                    "x": 2.268362,
+                    "y": 0.8645226
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "10ff8ff8-3fec-4103-a79f-dff382f6118d",
+        "path": "/maps/골렘의사원2/foothold-2039",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2039",
+          "path": "/maps/골렘의사원2/foothold-2039",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 28,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 19.312542,
+                "y": 12.3683958,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.911564946,
+                "y": 0.9839205,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": -5,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "e67139492b7b4b1fb145a98b15fcdfb4",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -2.4,
+                    "y": 0.46
+                  },
+                  {
+                    "x": 2.36,
+                    "y": 0.46
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "7d9e7591-40ae-4c24-bfa3-15316975d1b6",
+        "path": "/maps/골렘의사원2/foothold-2039_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2039_1",
+          "path": "/maps/골렘의사원2/foothold-2039_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 29,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 21.8437824,
+                "y": 12.3489237,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.911564946,
+                "y": 0.9839205,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": -4,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "e67139492b7b4b1fb145a98b15fcdfb4",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -0.4122697,
+                    "y": 0.4724927
+                  },
+                  {
+                    "x": 2.36,
+                    "y": 0.46
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "eef13a9f-6e93-45e0-9038-f89937f94c9a",
+        "path": "/maps/골렘의사원2/foothold-2039_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2039_1_1",
+          "path": "/maps/골렘의사원2/foothold-2039_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 30,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 24.3485641,
+                "y": 12.3498459,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.911564946,
+                "y": 0.9839205,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": -3,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "e67139492b7b4b1fb145a98b15fcdfb4",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -0.4122697,
+                    "y": 0.4724927
+                  },
+                  {
+                    "x": 2.36,
+                    "y": 0.46
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "1ba7fcc2-e55a-43f1-a7d5-d3d88a1f995c",
+        "path": "/maps/골렘의사원2/foothold-2039_1_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2039_1_1_1",
+          "path": "/maps/골렘의사원2/foothold-2039_1_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 31,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 26.8164177,
+                "y": 12.31709,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.911564946,
+                "y": 0.9839205,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": -2,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "e67139492b7b4b1fb145a98b15fcdfb4",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -0.340927631,
+                    "y": 0.486923039
+                  },
+                  {
+                    "x": 0.759980857,
+                    "y": 0.474747181
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "f2871417-1c07-4763-8619-b295ad7bce23",
+        "path": "/maps/골렘의사원2/object-9095",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "jsonString": {
+          "name": "object-9095",
+          "path": "/maps/골렘의사원2/object-9095",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 32,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "MapObject",
+            "sub_entity_id": null
+          },
+          "modelId": "mapobject",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 16.1314049,
+                "y": 7.55529976,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "c8be94d176a0476886caec2d8f4fcefb",
+              "StartFrameIndex": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "c0962a0c-8783-45ae-86f5-55d9f9a7e8f7",
+        "path": "/maps/골렘의사원2/object-8942",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "jsonString": {
+          "name": "object-8942",
+          "path": "/maps/골렘의사원2/object-8942",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 35,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "MapObject",
+            "sub_entity_id": null
+          },
+          "modelId": "mapobject",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 17.1116676,
+                "y": 13.506917,
+                "z": 999.998047
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "0d50fae230974cf0a7e58bcd45de24a4",
+              "StartFrameIndex": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "71c6eb13-36e4-4d2c-994d-b064744ee1ed",
+        "path": "/maps/골렘의사원2/object-7913",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "jsonString": {
+          "name": "object-7913",
+          "path": "/maps/골렘의사원2/object-7913",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 36,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "MapObject",
+            "sub_entity_id": null
+          },
+          "modelId": "mapobject",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 24.2181664,
+                "y": 13.1461077,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "a904367d6d054d649d201f0f3b6446ce",
+              "StartFrameIndex": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "00e84ebb-a49a-4603-8586-0de7472df255",
+        "path": "/maps/골렘의사원2/object-9536",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "jsonString": {
+          "name": "object-9536",
+          "path": "/maps/골렘의사원2/object-9536",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 37,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "MapObject",
+            "sub_entity_id": null
+          },
+          "modelId": "mapobject",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 19.29272,
+                "y": 13.21961,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "b4d62fed6a804725b92eb5ea7c87a0d9",
+              "StartFrameIndex": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "a9333a80-7dc1-48c2-9eb9-4f6ade98d968",
+        "path": "/maps/골렘의사원2/object-9593",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "jsonString": {
+          "name": "object-9593",
+          "path": "/maps/골렘의사원2/object-9593",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 38,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "MapObject",
+            "sub_entity_id": null
+          },
+          "modelId": "mapobject",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 22.0100212,
+                "y": 9.280001,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer0",
+              "SpriteRUID": "15aa9a5c565a45a78216aab04240df5a",
+              "StartFrameIndex": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "595808b9-dc48-448c-bf06-8f53f0e482c0",
+        "path": "/maps/골렘의사원2/Monster",
+        "componentNames": "MOD.Core.TransformComponent",
+        "jsonString": {
+          "name": "Monster",
+          "path": "/maps/골렘의사원2/Monster",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 39,
+          "pathConstraints": "///",
+          "revision": 1,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "39cf4edb-c218-4400-a9c7-264998d11ec4",
+        "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.StateAnimationComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.MovementComponent,MOD.Core.AIWanderComponent,MOD.Core.StateComponent,MOD.Core.HitComponent,MOD.Core.DamageSkinSpawnerComponent,MOD.Core.SoundComponent,MOD.Core.DamageSkinSettingComponent,script.Monster,script.MonsterAttack",
+        "jsonString": {
+          "name": "Model_StoneGolem_nh",
+          "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 0,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": "movemonster",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 21.2050285,
+                "y": 12.896,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateAnimationComponent",
+              "Enable": true,
+              "ActionSheet": {
+                "move": "736ecda03d4444dea5f9089c02c54eb2",
+                "stand": "23761b84fca14bbfa671436791e4e0bb",
+                "die": "824cc999e71a4016b38c699534f77fac",
+                "hit": "006168737e2a4f80882a9e50fe5712ab",
+                "attack": "de58d8a5e7784bdeb3c42ee2564c444f"
+              }
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 1,
+              "SortingLayer": "MapLayer7",
+              "Enable": true,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "SpriteRUID": "23761b84fca14bbfa671436791e4e0bb"
+            },
+            {
+              "@type": "MOD.Core.RigidbodyComponent",
+              "MoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "RealMoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.MovementComponent",
+              "Enable": true,
+              "InputSpeed": 0.7
+            },
+            {
+              "@type": "MOD.Core.AIWanderComponent",
+              "IsLegacy": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateComponent",
+              "Enable": true,
+              "IsLegacy": false
+            },
+            {
+              "@type": "MOD.Core.HitComponent",
+              "IsLegacy": false,
+              "Enable": true,
+              "BoxSize": {
+                "x": 1.71493888,
+                "y": 1.6038661
+              },
+              "CollisionGroup": {
+                "Id": "8992acd1e8cd45838db6f10a7b41df09"
+              },
+              "ColliderOffset": {
+                "x": 0.0009841919,
+                "y": 0.7
+              },
+              "ColliderType": 1
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSpawnerComponent",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "Enable": true,
+              "AudioClipRUID": "d9a586f4dc854e8799f6a51b68262760"
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSettingComponent",
+              "Enable": true
+            },
+            {
+              "@type": "script.Monster",
+              "Enable": true,
+              "MaxHp": 8500,
+              "RespawnOn": true,
+              "RespawnDelay": 20,
+              "DestroyDelay": 0.6
+            },
+            {
+              "@type": "script.MonsterAttack",
+              "Enable": true,
+              "ContactDamage": 180
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "movemonster",
+            "sub_entity_id": null
+          }
+        }
+      },
+      {
+        "id": "9e889e37-b623-45d0-b7b9-98285a685100",
+        "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.StateAnimationComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.MovementComponent,MOD.Core.AIWanderComponent,MOD.Core.StateComponent,MOD.Core.HitComponent,MOD.Core.DamageSkinSpawnerComponent,MOD.Core.SoundComponent,MOD.Core.DamageSkinSettingComponent,script.Monster,script.MonsterAttack",
+        "jsonString": {
+          "name": "Model_StoneGolem_nh_1",
+          "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 1,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": "movemonster",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 24.07072,
+                "y": 12.8892231,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateAnimationComponent",
+              "Enable": true,
+              "ActionSheet": {
+                "move": "736ecda03d4444dea5f9089c02c54eb2",
+                "stand": "23761b84fca14bbfa671436791e4e0bb",
+                "die": "824cc999e71a4016b38c699534f77fac",
+                "hit": "006168737e2a4f80882a9e50fe5712ab",
+                "attack": "de58d8a5e7784bdeb3c42ee2564c444f"
+              }
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 1,
+              "SortingLayer": "MapLayer7",
+              "Enable": true,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "SpriteRUID": "23761b84fca14bbfa671436791e4e0bb"
+            },
+            {
+              "@type": "MOD.Core.RigidbodyComponent",
+              "MoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "RealMoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.MovementComponent",
+              "Enable": true,
+              "InputSpeed": 0.7
+            },
+            {
+              "@type": "MOD.Core.AIWanderComponent",
+              "IsLegacy": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateComponent",
+              "Enable": true,
+              "IsLegacy": false
+            },
+            {
+              "@type": "MOD.Core.HitComponent",
+              "IsLegacy": false,
+              "Enable": true,
+              "BoxSize": {
+                "x": 1.71493888,
+                "y": 1.6038661
+              },
+              "CollisionGroup": {
+                "Id": "8992acd1e8cd45838db6f10a7b41df09"
+              },
+              "ColliderOffset": {
+                "x": 0.0009841919,
+                "y": 0.7
+              },
+              "ColliderType": 1
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSpawnerComponent",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "Enable": true,
+              "AudioClipRUID": "d9a586f4dc854e8799f6a51b68262760"
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSettingComponent",
+              "Enable": true
+            },
+            {
+              "@type": "script.Monster",
+              "Enable": true,
+              "MaxHp": 8500,
+              "RespawnOn": true,
+              "RespawnDelay": 20,
+              "DestroyDelay": 0.6
+            },
+            {
+              "@type": "script.MonsterAttack",
+              "Enable": true,
+              "ContactDamage": 180
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "movemonster",
+            "sub_entity_id": null
+          }
+        }
+      },
+      {
+        "id": "048279ce-285a-4f6f-be8e-02d1524a7961",
+        "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh_2",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.StateAnimationComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.MovementComponent,MOD.Core.AIWanderComponent,MOD.Core.StateComponent,MOD.Core.HitComponent,MOD.Core.DamageSkinSpawnerComponent,MOD.Core.SoundComponent,MOD.Core.DamageSkinSettingComponent,script.Monster,script.MonsterAttack",
+        "jsonString": {
+          "name": "Model_StoneGolem_nh_2",
+          "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh_2",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 2,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": "movemonster",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 17.5925217,
+                "y": 12.8948994,
+                "z": 999.9971
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateAnimationComponent",
+              "Enable": true,
+              "ActionSheet": {
+                "move": "736ecda03d4444dea5f9089c02c54eb2",
+                "stand": "23761b84fca14bbfa671436791e4e0bb",
+                "die": "824cc999e71a4016b38c699534f77fac",
+                "hit": "006168737e2a4f80882a9e50fe5712ab",
+                "attack": "de58d8a5e7784bdeb3c42ee2564c444f"
+              }
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 1,
+              "SortingLayer": "MapLayer7",
+              "Enable": true,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "SpriteRUID": "23761b84fca14bbfa671436791e4e0bb"
+            },
+            {
+              "@type": "MOD.Core.RigidbodyComponent",
+              "MoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "RealMoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.MovementComponent",
+              "Enable": true,
+              "InputSpeed": 0.7
+            },
+            {
+              "@type": "MOD.Core.AIWanderComponent",
+              "IsLegacy": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateComponent",
+              "Enable": true,
+              "IsLegacy": false
+            },
+            {
+              "@type": "MOD.Core.HitComponent",
+              "IsLegacy": false,
+              "Enable": true,
+              "BoxSize": {
+                "x": 1.71493888,
+                "y": 1.6038661
+              },
+              "CollisionGroup": {
+                "Id": "8992acd1e8cd45838db6f10a7b41df09"
+              },
+              "ColliderOffset": {
+                "x": 0.0009841919,
+                "y": 0.7
+              },
+              "ColliderType": 1
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSpawnerComponent",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "Enable": true,
+              "AudioClipRUID": "d9a586f4dc854e8799f6a51b68262760"
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSettingComponent",
+              "Enable": true
+            },
+            {
+              "@type": "script.Monster",
+              "Enable": true,
+              "MaxHp": 8500,
+              "RespawnOn": true,
+              "RespawnDelay": 20,
+              "DestroyDelay": 0.6
+            },
+            {
+              "@type": "script.MonsterAttack",
+              "Enable": true,
+              "ContactDamage": 180
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "movemonster",
+            "sub_entity_id": null
+          }
+        }
+      },
+      {
+        "id": "e0e3b9e6-6dac-48d2-b081-ec817f52eb4f",
+        "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh_3",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.StateAnimationComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.MovementComponent,MOD.Core.AIWanderComponent,MOD.Core.StateComponent,MOD.Core.HitComponent,MOD.Core.DamageSkinSpawnerComponent,MOD.Core.SoundComponent,MOD.Core.DamageSkinSettingComponent,script.Monster,script.MonsterAttack",
+        "jsonString": {
+          "name": "Model_StoneGolem_nh_3",
+          "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh_3",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 3,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": "movemonster",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 17.85302,
+                "y": 6.8703,
+                "z": 999.998047
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateAnimationComponent",
+              "Enable": true,
+              "ActionSheet": {
+                "move": "736ecda03d4444dea5f9089c02c54eb2",
+                "stand": "23761b84fca14bbfa671436791e4e0bb",
+                "die": "824cc999e71a4016b38c699534f77fac",
+                "hit": "006168737e2a4f80882a9e50fe5712ab",
+                "attack": "de58d8a5e7784bdeb3c42ee2564c444f"
+              }
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 1,
+              "SortingLayer": "MapLayer7",
+              "Enable": true,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "SpriteRUID": "23761b84fca14bbfa671436791e4e0bb"
+            },
+            {
+              "@type": "MOD.Core.RigidbodyComponent",
+              "MoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "RealMoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.MovementComponent",
+              "Enable": true,
+              "InputSpeed": 0.7
+            },
+            {
+              "@type": "MOD.Core.AIWanderComponent",
+              "IsLegacy": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateComponent",
+              "Enable": true,
+              "IsLegacy": false
+            },
+            {
+              "@type": "MOD.Core.HitComponent",
+              "IsLegacy": false,
+              "Enable": true,
+              "BoxSize": {
+                "x": 1.71493888,
+                "y": 1.6038661
+              },
+              "CollisionGroup": {
+                "Id": "8992acd1e8cd45838db6f10a7b41df09"
+              },
+              "ColliderOffset": {
+                "x": 0.0009841919,
+                "y": 0.7
+              },
+              "ColliderType": 1
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSpawnerComponent",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "Enable": true,
+              "AudioClipRUID": "d9a586f4dc854e8799f6a51b68262760"
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSettingComponent",
+              "Enable": true
+            },
+            {
+              "@type": "script.Monster",
+              "Enable": true,
+              "MaxHp": 8500,
+              "RespawnOn": true,
+              "RespawnDelay": 20,
+              "DestroyDelay": 0.6
+            },
+            {
+              "@type": "script.MonsterAttack",
+              "Enable": true,
+              "ContactDamage": 180
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "movemonster",
+            "sub_entity_id": null
+          }
+        }
+      },
+      {
+        "id": "5584a474-94bd-41a4-b7fc-defac27f5e8a",
+        "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.StateAnimationComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.MovementComponent,MOD.Core.AIWanderComponent,MOD.Core.StateComponent,MOD.Core.HitComponent,MOD.Core.DamageSkinSpawnerComponent,MOD.Core.SoundComponent,MOD.Core.DamageSkinSettingComponent,script.Monster,script.MonsterAttack",
+        "jsonString": {
+          "name": "Model_StoneGolem_nh_1_1",
+          "path": "/maps/골렘의사원2/Monster/Model_StoneGolem_nh_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 4,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": "movemonster",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 26.999588,
+                "y": 12.8652935,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateAnimationComponent",
+              "Enable": true,
+              "ActionSheet": {
+                "move": "736ecda03d4444dea5f9089c02c54eb2",
+                "stand": "23761b84fca14bbfa671436791e4e0bb",
+                "die": "824cc999e71a4016b38c699534f77fac",
+                "hit": "006168737e2a4f80882a9e50fe5712ab",
+                "attack": "de58d8a5e7784bdeb3c42ee2564c444f"
+              }
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 1,
+              "SortingLayer": "MapLayer7",
+              "Enable": true,
+              "OrderInLayer": 2,
+              "PlayRate": 1.0,
+              "SpriteRUID": "23761b84fca14bbfa671436791e4e0bb"
+            },
+            {
+              "@type": "MOD.Core.RigidbodyComponent",
+              "MoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "RealMoveVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.MovementComponent",
+              "Enable": true,
+              "InputSpeed": 0.7
+            },
+            {
+              "@type": "MOD.Core.AIWanderComponent",
+              "IsLegacy": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.StateComponent",
+              "Enable": true,
+              "IsLegacy": false
+            },
+            {
+              "@type": "MOD.Core.HitComponent",
+              "IsLegacy": false,
+              "Enable": true,
+              "BoxSize": {
+                "x": 1.71493888,
+                "y": 1.6038661
+              },
+              "CollisionGroup": {
+                "Id": "8992acd1e8cd45838db6f10a7b41df09"
+              },
+              "ColliderOffset": {
+                "x": 0.0009841919,
+                "y": 0.7
+              },
+              "ColliderType": 1
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSpawnerComponent",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "Enable": true,
+              "AudioClipRUID": "d9a586f4dc854e8799f6a51b68262760"
+            },
+            {
+              "@type": "MOD.Core.DamageSkinSettingComponent",
+              "Enable": true
+            },
+            {
+              "@type": "script.Monster",
+              "Enable": true,
+              "MaxHp": 8500,
+              "RespawnOn": true,
+              "RespawnDelay": 20,
+              "DestroyDelay": 0.6
+            },
+            {
+              "@type": "script.MonsterAttack",
+              "Enable": true,
+              "ContactDamage": 180
+            }
+          ],
+          "@version": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "movemonster",
+            "sub_entity_id": null
+          }
+        }
+      },
+      {
+        "id": "a8e51bfa-bd8c-4e1f-8b5e-3ce4b977967c",
+        "path": "/maps/골렘의사원2/SpawnLocation",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.SpawnLocationComponent",
+        "jsonString": {
+          "name": "SpawnLocation",
+          "path": "/maps/골렘의사원2/SpawnLocation",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 42,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "MapObject",
+            "sub_entity_id": null
+          },
+          "modelId": "mapobject",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 14.929821,
+                "y": 6.97603655,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "8ef238e0d0ca4bb783aca526cff35d11",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpawnLocationComponent",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "80e8cbb6-ec4a-4e19-98a5-56bfcb640496",
+        "path": "/maps/골렘의사원2/foothold-2039_1_1_1_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.CustomFootholdComponent",
+        "jsonString": {
+          "name": "foothold-2039_1_1_1_1",
+          "path": "/maps/골렘의사원2/foothold-2039_1_1_1_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 43,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "Foothold",
+            "sub_entity_id": null
+          },
+          "modelId": "foothold",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 29.33423,
+                "y": 12.3220711,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.911564946,
+                "y": 0.9839205,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "EndFrameIndex": 2147483647,
+              "OrderInLayer": -1,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "e67139492b7b4b1fb145a98b15fcdfb4",
+              "StartFrameIndex": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CustomFootholdComponent",
+              "edgeLists": [
+                [
+                  {
+                    "x": -2.00759935,
+                    "y": 0.479249418
+                  },
+                  {
+                    "x": 0.759980857,
+                    "y": 0.474747181
+                  }
+                ]
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "056b69e7-4183-4448-8f75-fe06b648e680",
+        "path": "/maps/골렘의사원2/BGMSound",
+        "componentNames": "MOD.Core.SoundComponent",
+        "jsonString": {
+          "name": "BGMSound",
+          "path": "/maps/골렘의사원2/BGMSound",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 45,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.SoundComponent",
+              "AudioClipRUID": "9c20f99bffe04e8ab7d1f24029cfc760",
+              "Bgm": true,
+              "Loop": true,
+              "Mute": false,
+              "PlayOnEnable": true,
+              "Volume": 1.0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "2f39707b-b1e3-4d78-9b0e-824867d766b2",
+        "path": "/maps/골렘의사원2/Exit_0",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent,MOD.Core.TagComponent",
+        "jsonString": {
+          "name": "Exit_0",
+          "path": "/maps/골렘의사원2/Exit_0",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 46,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "portal",
+            "sub_entity_id": null
+          },
+          "modelId": "portal",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 15.8867645,
+                "y": 6.892672,
+                "z": 999.998047
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 20,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "edd691cd6ce2417c81f1aee6b6ebedd3",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.PortalComponent",
+              "BoxOffset": {
+                "x": 0.0149999857,
+                "y": 0.63
+              },
+              "BoxSize": {
+                "x": 1.01,
+                "y": 1.42
+              },
+              "IsLegacy": false,
+              "PortalEntityRef": {
+                "IsRelative": false,
+                "EntityId": "214ae8ce-b330-45cd-b120-60f02cde9fc5"
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TagComponent",
+              "Tags": [
+                "MODRespawnArea"
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "4b4a8a79-7950-5354-8d5e-623de240dab9",
+        "path": "/maps/골렘의사원2/Destination_0",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TextRendererComponent",
+        "jsonString": {
+          "name": "Destination_0",
+          "path": "/maps/골렘의사원2/Destination_0",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 47,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 15.8867645,
+                "y": 8.642672000000001,
+                "z": 999.998047
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.075,
+                "y": 0.075,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextRendererComponent",
+              "Text": "골렘의사원1 ↑",
+              "FontSize": 18,
+              "FontColor": {
+                "r": 1.0,
+                "g": 0.9607843137254902,
+                "b": 0.8431372549019608,
+                "a": 1
+              },
+              "OutlineColor": {
+                "r": 0.11764705882352941,
+                "g": 0.13725490196078433,
+                "b": 0.24705882352941178,
+                "a": 1
+              },
+              "OutlineWidth": 0.18,
+              "OrderInLayer": 100,
+              "SortingLayer": "MapLayer7",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "b8e606e3-bba2-40de-9930-b67d6013a449",
+        "path": "/maps/골렘의사원2/Exit_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent,MOD.Core.TagComponent",
+        "jsonString": {
+          "name": "Exit_1",
+          "path": "/maps/골렘의사원2/Exit_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "displayOrder": 48,
+          "pathConstraints": "///",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "portal",
+            "sub_entity_id": null
+          },
+          "modelId": "portal",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 29.1098118,
+                "y": 12.8712645,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "DrawMode": 0,
+              "EndFrameIndex": 2147483647,
+              "FlipX": false,
+              "FlipY": false,
+              "IgnoreMapLayerCheck": false,
+              "OrderInLayer": 20,
+              "PlayRate": 1.0,
+              "RenderSetting": 0,
+              "SortingLayer": "MapLayer7",
+              "SpriteRUID": "edd691cd6ce2417c81f1aee6b6ebedd3",
+              "StartFrameIndex": 0,
+              "TiledSize": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.PortalComponent",
+              "BoxOffset": {
+                "x": 0.0149999857,
+                "y": 0.63
+              },
+              "BoxSize": {
+                "x": 1.01,
+                "y": 1.42
+              },
+              "IsLegacy": false,
+              "PortalEntityRef": {
+                "IsRelative": false,
+                "EntityId": "4c590e8e-d0de-4634-848d-93acdb38abef"
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TagComponent",
+              "Tags": [
+                "MODRespawnArea"
+              ],
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "79c44760-6afc-55e6-a9ef-1465cc7bbda7",
+        "path": "/maps/골렘의사원2/Destination_1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TextRendererComponent",
+        "jsonString": {
+          "name": "Destination_1",
+          "path": "/maps/골렘의사원2/Destination_1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 49,
+          "pathConstraints": "///",
+          "revision": 0,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 29.1098118,
+                "y": 14.6212645,
+                "z": 999.999
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 0.075,
+                "y": 0.075,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextRendererComponent",
+              "Text": "골렘의사원3 ↑",
+              "FontSize": 18,
+              "FontColor": {
+                "r": 1.0,
+                "g": 0.9607843137254902,
+                "b": 0.8431372549019608,
+                "a": 1
+              },
+              "OutlineColor": {
+                "r": 0.11764705882352941,
+                "g": 0.13725490196078433,
+                "b": 0.24705882352941178,
+                "a": 1
+              },
+              "OutlineWidth": 0.18,
+              "OrderInLayer": 100,
+              "SortingLayer": "MapLayer7",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      }
+    ]
+  }
+}

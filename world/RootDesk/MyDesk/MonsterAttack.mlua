@@ -1,0 +1,28 @@
+@Component
+script MonsterAttack extends AttackComponent
+
+    property number ContactDamage = 30
+    property number NextContact = 0
+
+    @ExecSpace("ServerOnly")
+    method void AttackNear()
+        local now = _UtilLogic.ElapsedSeconds
+        if now < self.NextContact or self.Entity.Monster.IsDead then return end
+        self.NextContact = now + 0.2
+        local p = self.Entity.TransformComponent.WorldPosition
+        local size = self.Entity.HitComponent.BoxSize
+        local width = math.max(0.5, size.x)
+        local height = math.max(0.55, size.y)
+        local shape = BoxShape(Vector2(p.x, p.y + height/2), Vector2(width,height), 0)
+        self:AttackFast(shape, nil, CollisionGroups.Player)
+    end
+
+    method integer CalcDamage(Entity attacker, Entity defender, string attackInfo)
+        return math.max(1, math.floor(self.ContactDamage))
+    end
+
+    method boolean IsAttackTarget(Entity defender, string attackInfo)
+        if not isvalid(defender.PlayerComponent) or self.Entity.Monster.IsDead then return false end
+        return __base:IsAttackTarget(defender, attackInfo)
+    end
+end

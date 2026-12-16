@@ -1,0 +1,67 @@
+{
+  "id": "88cba561-f4cd-579b-a641-c94d4dc6dd3f",
+  "path": "/maps/map01/East",
+  "componentNames": "MOD.Core.TransformComponent,MOD.Core.TextRendererComponent",
+  "jsonString": {
+    "name": "East",
+    "path": "/maps/map01/East",
+    "nameEditable": true,
+    "enable": true,
+    "visible": true,
+    "localize": false,
+    "displayOrder": 43,
+    "pathConstraints": "///",
+    "revision": 0,
+    "modelId": null,
+    "@components": [
+      {
+        "@type": "MOD.Core.TransformComponent",
+        "Rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Position": {
+          "x": 6.125,
+          "y": 1.83,
+          "z": 999.999
+        },
+        "QuaternionRotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "Scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1.0
+        },
+        "ZRotation": 0.0,
+        "Enable": true
+      },
+      {
+        "@type": "MOD.Core.TextRendererComponent",
+        "Text": "리스항구  ↑",
+        "FontSize": 18,
+        "FontColor": {
+          "r": 1.0,
+          "g": 0.9607843137254902,
+          "b": 0.8431372549019608,
+          "a": 1
+        },
+        "OutlineColor": {
+          "r": 0.11764705882352941,
+          "g": 0.13725490196078433,
+          "b": 0.24705882352941178,
+          "a": 1
+        },
+        "OutlineWidth": 0.28,
+        "OrderInLayer": 8,
+        "SortingLayer": "MapLayer0",
+        "Enable": true
+      }
+    ],
+    "@version": 1
+  }
+}

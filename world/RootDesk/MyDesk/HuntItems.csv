@@ -1,0 +1,470 @@
+﻿Id,Name,Icon,Kind,Job,Power
+1,빨간포션,323920d2805d4ec1aa85eca9e3e1cab2,Potion,0,0
+2,파란포션,b562aa71340d4e429efa034d668a24ac,Potion,0,0
+3,파워엘릭서,08d3b8d150f64a53a42b8fa3c2ca6228,Potion,0,0
+4,나무판자,825e319c7b064767a3d3094cf38d68fa,Material,0,0
+5,페페인형,0f00e64b30394354b74da9ecdd57dc98,Material,0,0
+6,양피지,294ea34ebfc44500b2eb4772505a76c5,Material,0,0
+7,오팔,76c2920d02ba48dc8a2cbaa9b1e2d956,Material,0,0
+8,주문서,aef13e40cad249e29e9708aec796650c,Material,0,0
+9,배,f15ab6a0b8a6440aa9f72f71d4631e7e,Material,0,0
+10,엽전,d731d51e16e44eff8bf68becf3bb7f2a,Material,0,0
+11,헤어쿠폰,ed73fa98dc03416e9a985bba616cabc5,Material,0,0
+12,드레이크의 헤골,aa316af81ba343f881a134acb46f8c7e,Material,0,0
+13,렌치,c3bb827dc59444b5a0ffe21012988860,Material,0,0
+14,돌덩이,a29778710a0a4c5aa2090f293aa95ecb,Material,0,0
+15,편지지,f69bb471dec54692b1de9aa69ae1e68f,Material,0,0
+16,물컹물컹한 액체,89ff14273d9940eebe8d44b003563915,Material,0,0
+17,슬라임 방울,0c4f4c97ae3d4e76b85dc954ee05e061,Material,0,0
+18,달팽이 껍데기,949561b1a5cf40ca8de72e66b9df3e6d,Material,0,0
+19,버블링의 큰 방울,ee7a45c22990498892f74a3cc3c26fe8,Material,0,0
+20,버섯의 포자,606b873258264a8291238074f707f5c3,Material,0,0
+21,나뭇가지,186d4a28cc5344a8bcc381c80db8d426,Material,0,0
+22,뻣뻣한 깃털,8a668406667d48e89c0b29755bd3ebed,Material,0,0
+23,빨간리본,0c2847f2816d47f092f8348122008d7b,Material,0,0
+24,주황버섯의 갓,25294310aac142b1bf51f27744258d6b,Material,0,0
+25,나뭇잎,5e1d4e3045e34112ae743469df9b9b94,Material,0,0
+26,옥토퍼스의 다리,294ce4fd15bb405b8c57f0ae6f7a0bce,Material,0,0
+27,초록버섯의 갓,28196a696ff9477dbeca8ac938197842,Material,0,0
+28,장작,33d308e410bf4b168e63229587f6a817,Material,0,0
+29,묘목,b622d252bd354bdabaed88a2ff66d4da,Material,0,0
+30,파란버섯의 갓,ec785bba9b3f4865827ad47aeade9139,Material,0,0
+31,스티지의 날개,663913cb59df4ce9af570523df0c9d18,Material,0,0
+32,악마의 표식,33e82fba68ba4eb1910d682a43ceb852,Material,0,0
+33,주니어 네키의 가죽,e9fc5acfd1f84400ac50754d22d806fa,Material,0,0
+34,뿔버섯의 갓,c326f912b8ea4d5aa0febbc864d90ac3,Material,0,0
+35,도끼,65585470f07d4dfd829653265aba64cc,Material,0,0
+36,목판,a42a85caf6fd456d90d7d0ed3034b17b,Material,0,0
+37,좀비버섯의 부적,02cb4efe45e24517affd1dc7a5631e7e,Material,0,0
+38,석판,735e401a9e774d8e8f5fa394974ae849,Material,0,0
+39,와일드보어의 이빨,e2f81d1a7a2744ecb33828c631eeb14a,Material,0,0
+40,가죽,0168adce54424b6abd9e6bc9db2ddb36,Material,0,0
+41,이블아이의 꼬리,20e1e0458ad145dfbc1dc233a9203ff7,Material,0,0
+42,페어리털,33920cdae3ae40f6a78b8d1f149f03c2,Material,0,0
+43,검,460aac09b74445069b5717b11a55f44c,Weapon,1,17
+44,사브르,e052aac733c94ebf9c91abe7eb54342b,Weapon,1,32
+45,바이킹 소드,a70960a3182846b7b154c5e4b8b6a539,Weapon,1,37
+46,쿠크리,6e8f2e04bb4f4e758c3fdedf4996116b,Weapon,1,37
+47,일룬,6bdd758262834fed905ee7e4293de3d4,Weapon,1,42
+48,글라디우스,ad581d9d2a964d3398faa64fc468d6ee,Weapon,1,47
+49,메이플 소드,cb9810c508094399b5d1a4d0e2213f53,Weapon,1,48
+50,붉은 채찍,5abbe5207abf4369a84929af8e61ef59,Weapon,1,48
+51,커틀러스,e0493d4539ee4e25ad436cf8ba3401f0,Weapon,1,52
+52,화염의 카타나,7f4089f0348940db9aa3493c229e767f,Weapon,1,65
+53,광선채찍,3128032cdce443e491bbdff0cb0df1d7,Weapon,1,70
+54,트라우스,ad2a33e9fdd94fe1b049727d336a7ede,Weapon,1,57
+55,영웅의 글라디우스,285d6b791fbb48f09867ad5e812ba1f3,Weapon,1,63
+56,쥬얼 쿠아다라,27de57fbcf1e477689d14c03c4967be1,Weapon,1,67
+57,네오코라,17876beaa8c04bec80c35254bd910537,Weapon,1,77
+58,레드 카타나,9e3bac841b5a4fbcb768f490dd421d99,Weapon,1,83
+59,아츠,5ad84bcd62a1499ea56bb618f39da49b,Weapon,1,88
+60,프라우테,883ce4f04cba451aad7e51d9d7ededef,Weapon,1,93
+61,스파타,52b2e94332c64c4ca424abe60cdd69ca,Weapon,1,98
+62,나무 야구 방망이,e04b16b8bc2d4ee88b87e056dbc60d12,Weapon,1,20
+63,목검,49e5a39f0387467fba6374f371414db7,Weapon,1,30
+64,환목검,61434ac744044f2fa2954efed157e004,Weapon,1,35
+65,양손검,3711c2e0403742aba21dab1b703c4f7f,Weapon,1,40
+66,클러디,0b9836c8f0424849999f0915e3aa2c5c,Weapon,1,45
+67,알루미늄 야구 방망이,2999863100444655a1caf47e89d6770c,Weapon,1,48
+68,왕푸,85d634b350ae4260bd52b1ef902eba07,Weapon,1,50
+69,하이랜더,47d186030bdd461c9a3c2ba289def254,Weapon,1,55
+70,쟈드,70b3b85368744fd3aabe167b71ebc146,Weapon,1,60
+71,호검,cd2c99dc59fb482384886ec2d643e8a4,Weapon,1,70
+72,그리스,2f2eb10137894edea093225f8b5de669,Weapon,1,80
+73,그륜힐,fa6c0c858a6345378b429bc0990b54f0,Weapon,1,85
+74,그레이트 로헨,8c4b510748b644f5b9d2ea1ceda49ba7,Weapon,1,90
+75,청운검,3649c1242c6d4029bdebca58f8d1533e,Weapon,1,90
+76,라 투핸더,3cb91bd4f5804394b2499049b711cd58,Weapon,1,95
+77,참마도,441b6b38714c4cdbaf1771747d6e5779,Weapon,1,95
+78,참화도,0cf694ac894e4cdf8368172ef1616d44,Weapon,1,100
+79,블랙 투핸드소드,5393886c81d041c4aaa02e1b79f8fc1b,Weapon,1,123
+80,손 도끼,a79f3bd0bed348e79f36c14b7bb9b943,Weapon,1,17
+81,양날 도끼,e9220a1affdb423b9efea8e4d319c54a,Weapon,1,27
+82,전투 도끼,6b4a7d929e164a1583a4b4d43385c1e5,Weapon,1,32
+83,콘트라 엑스,cdda261ff7984b5db068da2b39dbdad4,Weapon,1,37
+84,미스릴 도끼,a01ae56e96dc4204bf3cd22b4a3f4c45,Weapon,1,42
+85,파이어 잭,e41e6dee07054578965be0ed97a09a45,Weapon,1,47
+86,당커,e560bbe166fb4b92913d0a79b623b98e,Weapon,1,52
+87,블루 카운터,cfec9848ddfe492a9be4689eada29791,Weapon,1,57
+88,벅,0f52f5d78b02481197eca02d345ef5ea,Weapon,1,67
+89,호크헤드,ee8f502e44534b41a04daaa287837b07,Weapon,1,77
+90,미하일,363f29eaf0ed434fa5054a78a2d836b8,Weapon,1,83
+91,리프 엑스,7bd2e8c0265e47418253affd03d90538,Weapon,1,88
+92,비펜니스,6c96c8141a0246ed99e3bc57ba5562f3,Weapon,1,93
+93,토마호크,438c77a99a654165956cb90c27ec5eec,Weapon,1,98
+94,쇠도끼,777d146c06cb4cdaa596266e9b0a23b8,Weapon,1,32
+95,철제도끼,1d56b5115bf84562a8ebfda295a96c48,Weapon,1,37
+96,강철도끼,9dd3c9fb212644f28f0b761986cc8fd0,Weapon,1,42
+97,양손 도끼,997de4d686464a86aa502ad8cb55a449,Weapon,1,47
+98,버크,99f48fd60f174ca1b5a5b1f78a3c7264,Weapon,1,52
+99,니암,d5788422dd5045e5a6b352f5b04dcfd8,Weapon,1,57
+100,버드빌,cca36dae531646059af598a0b2da7f25,Weapon,1,62
+101,라이징,9ef2107e3b004b8799b059a1ceead363,Weapon,1,72
+102,샤이닝,9d88f4befbf24178a8b0e420c6164f00,Weapon,1,79
+103,크로노,df761051ed254accb08f210072b0eb6e,Weapon,1,87
+104,헬리오스,d6ec3ce4372e4d11819d64fa4be92d23,Weapon,1,92
+105,클로니안 엑스,471e2c549a34487c984abf704cbf89b9,Weapon,1,97
+106,타바르,68b1f3d57c7c49b5bea9258e8b8d0016,Weapon,1,102
+107,몽둥이,be956c61815347c19bddedd6ce02c017,Weapon,1,19
+108,파이프,f1c0c384503c48da9b7f676412ed0e87,Weapon,1,29
+109,아이언 해머,e61b4677c49f45b9be979dc51acb70a0,Weapon,1,32
+110,망치,a7e9079d01e8451697e5879b4de43820,Weapon,1,34
+111,메이스,f1c3fc9fbf984386aae16b38b642398c,Weapon,1,34
+112,아이언 메이스,79c03bde1b6245c79dea8bbd15f62154,Weapon,1,39
+113,돈가방,dd5641e6c50e401e9afd5b4566b9238e,Weapon,1,39
+114,퓨전 메이스,f0655e2a1f2c45cc9f7537972543ab2d,Weapon,1,44
+115,막대사탕,494e2d34908541e8b9b0048361ad2940,Weapon,1,15
+116,워 해머,273b15a1d2a448f7ae58e8b8c0aae046,Weapon,1,49
+117,프라이 팬,3f7f8c7d7bb643ffa42f0329bb60e68c,Weapon,1,49
+118,젝커,f1fc676af5154b758dc3a9abf570b4a2,Weapon,1,59
+119,너클 메이스,45dbff5970534220990faf1309a0175c,Weapon,1,69
+120,타무스,075281e88d4043948ef777f7e84220e9,Weapon,1,79
+121,스튬,8a939be6d04941e0bda53654543f2291,Weapon,1,83
+122,꺾인 스튬,de19507364a045d984704571e7ea8b3b,Weapon,1,85
+123,골든해머,fd54884a4f214e3cb1b8d2c2148a13d7,Weapon,1,85
+124,루인해머,38a0bce619214ca3947dc386ad255480,Weapon,1,93
+125,배틀해머,9cca09a842724034858bc2db7105379e,Weapon,1,98
+126,나무 망치,72c429d61947424ebab91b01abbd0516,Weapon,1,32
+127,강철구 망치,e19a5de4496f42a89ae84fec90a4bfec,Weapon,1,37
+128,곡괭이,40ed1d3abbc34240a663de150b92bd4b,Weapon,1,42
+129,사각 망치,4eca6dd1fe9545cdacb147cdc06c7530,Weapon,1,42
+130,몽키 스페너,5635a3b59acc40f0acf2fd9c373ed5a5,Weapon,1,47
+131,미스릴 모울,8ce4977bf14d49249b5e341e9feb3a6e,Weapon,1,52
+132,빅해머,87531ef964d34390917da2cdd3c99d30,Weapon,1,57
+133,타이탄,08a1cab6a1f34e36bdb2899d0b52b183,Weapon,1,62
+134,골든 모울,1d450c7d1cc4472188afdba0ae45d0ef,Weapon,1,72
+135,플루튬,dae07ada9bb949c9a242690d08460a7e,Weapon,1,82
+136,호프만,5394c123cf1e4e48bafaaec7d717559a,Weapon,1,87
+137,크롬,6fffeaf907fc4207b7b7a0e3f2cecf9c,Weapon,1,92
+138,레오마이트,8ca957cf9373487ca8c44c98fe09be49,Weapon,1,97
+139,골든 스미스해머,2a54c2c72cf24a3c996a629a13d57feb,Weapon,1,102
+140,창,1fd870c690e04bf785350ed0e070b028,Weapon,1,32
+141,포크 창,03d9f03eb7ea4ca49e66c0fe824ece31,Weapon,1,37
+142,물고기 작살,9110f9c6b1924ff49219c2a62c08c907,Weapon,1,42
+143,죽창,21fc2ceb7268493dbbf8a2e2a1ddead8,Weapon,1,43
+144,삼지창,15974804e8424da88b9068525b3992a7,Weapon,1,52
+145,나카마키,c8cfe07f104147cca699da86adb0bb71,Weapon,1,57
+146,제코,9b3ca9c4ee3748e59fa9eb041f80b071,Weapon,1,62
+147,장팔사모,3b43f8a0e5844a7b8d5457f91cd2b9d8,Weapon,1,72
+148,십자창,17c86270a8414cdf87d1691b3d59e8ce,Weapon,1,82
+149,스페판,d47a2cb6460540d593dc13b6b6982060,Weapon,1,87
+150,호진공창,ce8d3f8b221a4467953732585bc09391,Weapon,1,92
+151,페어프로즌,e0c600ce001b40c5b9f88fb57bc8fbdc,Weapon,1,97
+152,피나카,efb119a10bba4b8392afd89c7c2f058f,Weapon,1,102
+153,스카이 스노우보드,b92c4290683a4926904e0778596452ff,Weapon,1,18
+154,폴암,9cbefc7216ee413aaa45976f4dc236c1,Weapon,1,32
+155,냉동참치,29ada8e219f2488583cdfb2e8ee54d7e,Weapon,1,60
+156,아쿠아 스노우보드,1a6c6362c3864b8ba2a2ea2ea9c6b4c4,Weapon,1,30
+157,아이언 볼,5b985f3503e84f87925b0ee127920a67,Weapon,1,37
+158,빨간색 서핑보드,5e510ac446c1406e898bce76bb27eab8,Weapon,1,39
+159,팬텀,06e7906badec4e3da5167a40976381ec,Weapon,1,42
+160,실버 스노우보드,3d9fd94b7259493497badb1cec1a46ff,Weapon,1,42
+161,화이트캔디,f9d96c3662f34994867181798b380088,Weapon,1,49
+162,지저분한 대걸레,795d13b2de3145efa63642170bc9e1e3,Weapon,1,47
+163,미스릴 폴암,f0c069082e10446b8b87e2baec68fc3e,Weapon,1,52
+164,도끼 폴암,ae614b1d879b4627b4b3e7e51187a09e,Weapon,1,57
+165,골든 스노우보드,dc177f31a373427dae393d54490c98a5,Weapon,1,54
+166,크레센트,c0397e4816484c679edf9e68435d071b,Weapon,1,62
+167,연두색 서핑보드,8368d8ea21c3476c8384db41a32d2533,Weapon,1,64
+168,다크 스노우보드,1b6bbc0d27024009874b54d571127448,Weapon,1,66
+169,청룡언월도,a78c14aee6de45e78dd68e0c8517e88f,Weapon,1,71
+170,구룡도,cde30f9ebaba48619c801333eb7d409b,Weapon,1,72
+171,슈퍼 스노우보드,b098d1a237df45a686062bc4f3bcca72,Weapon,1,75
+172,블러드 스노우보드,287ce888c5b94781a59a8fc129bf09a5,Weapon,1,78
+173,방천극,ad00b13d84514fdca460d2b1d273de03,Weapon,1,82
+174,메이플 카르스탄,c01e32835fd240d6a48fc35149e33258,Weapon,1,85
+175,황룡도,4fd817aa76ba47bc81ba7deb0872d19d,Weapon,1,87
+176,유성빙하도,7fe834e1a1fd4c499ef0fe9bae4c4622,Weapon,1,92
+177,월아산,4b67d81b5840470b9d2e8b69c13d1bf8,Weapon,1,92
+178,핼버드,e2d5c076e000418789d86b25140246d6,Weapon,1,97
+179,제드버그,4f42117876e7471d92fbfc5518e4ea8d,Weapon,1,102
+180,우드완드,b33bcced9f0d4d2f98e71e5738d61be3,Weapon,2,23
+181,하드우드완드,5348ec31a1e846ef9815fc2251ef0d6b,Weapon,2,28
+182,메탈완드,ed34171325a7490f97a800166cc018bd,Weapon,2,33
+183,아이스완드,02a99d47e3b84631965a4c7c37347e2b,Weapon,2,38
+184,미스릴완드,e7b3535ae68148c1b8653453a8891c1a,Weapon,2,43
+185,위저드완드,fc1a73e2940643299bb5536a67c3e968,Weapon,2,48
+186,크리스탈완드,c0fc8e068798472194a722d09e155eda,Weapon,2,53
+187,페어리완드,bdd45a9b8a3c462c963483cb29d46a82,Weapon,2,53
+188,크로미,d61039d5260c43f59144c8cbcb89e71e,Weapon,2,63
+189,이블테일러,28d2e0fe11b249ff8710d11f45a04fbe,Weapon,2,73
+190,엔젤윙즈,cd00c60ed15743c38ceb33ca3c6fb217,Weapon,2,83
+191,피닉스완드,5d1cffb229144ccbb969926202dd91f8,Weapon,2,93
+192,마기코라스,2218260f76644c17bcc35c1f0ab4cda7,Weapon,2,103
+193,다이몬의 완드,02c4521d697a4d628ffa590169764ce2,Weapon,2,113
+194,나무스태프,81d6b1cd73da4edaba8f557717a9aed5,Weapon,2,25
+195,사파이어 스태프,a2125339ce134f1cbb8bea6388d17c51,Weapon,2,30
+196,에메랄드 스태프,9556c7fef6b04279ae3f150567cf9952,Weapon,2,30
+197,고목나무 스태프,a7807475977b482eb3fc6829e4cc35cf,Weapon,2,35
+198,위저드 스태프,2c5b13a6df8c4a239f332c07eb774b43,Weapon,2,40
+199,써클윈드 스태프,95932d1f81834544a274fb7ee551595e,Weapon,2,44
+200,페탈 스태프,ebf47d57db774e6385f9b1d229b105f7,Weapon,2,50
+201,메이플 스태프,4eb346eaea9a4b0f81779fe50a447f79,Weapon,2,48
+202,홀 스태프,6ddc178f3cb14686a8926b594ebeca45,Weapon,2,55
+203,아크 스태프,20d0cd7991e547e596a4285745f08c8b,Weapon,2,60
+204,쏜즈,afccadfd4aa54d9ba544064c641d9e03,Weapon,2,70
+205,이블윙즈,ae9ed1f2033a479cbfc1a5a8a03cf351,Weapon,2,80
+206,레이든 스태프,3c079d6f487947a3b9e7b0a3d9ee44d3,Weapon,2,70
+207,백의의 서,ec2ab808065b40cfb201651f6e95ef25,Weapon,2,110
+208,흑마법의 서,5e2085855f2a45d0abefd6337045a85d,Weapon,2,110
+209,케이그,16f966d6a76e45b1a56ff1daf57eb344,Weapon,2,100
+210,블루마린,3970ad6aee6d4021ae25dd3866483681,Weapon,2,110
+211,워 보우,0d15d563d0084b8cb8aaa0cb011881bc,Weapon,3,25
+212,합금 활,354026c6c47e4583900428bf2bf90ee3,Weapon,3,30
+213,사냥꾼의 활,d446af8426324d0b880526be75099ad1,Weapon,3,35
+214,배틀 보우,3eb9e801ed974c57b6e615fa277e71a7,Weapon,3,40
+215,라이덴,3f3791244fbb446a9fa738530aa00184,Weapon,3,45
+216,레드 바이퍼,a30f82cd3c4442c58dedd3194a6dc82b,Weapon,3,50
+217,발터2000,37a198a9abf745249227f323b72362bc,Weapon,3,55
+218,올림푸스,3a2f8b18d3b34d22b83b1dc7f9e14f55,Weapon,3,65
+219,봉황위궁,bd018932755e4f11a24f4eb1a8925f5a,Weapon,3,75
+220,파이어 아룬드,d9731d510df04152a4c6b1e1dcd9d8dc,Weapon,3,85
+221,마린 아룬드,7a91e621476d4b9195e56d5d2e70c5ba,Weapon,3,85
+222,다크 아룬드,ae3374cd17c34bd1bea53257a1a5e45e,Weapon,3,85
+223,골든 아룬드,e8261b3ce7ae4c4dab6b6994166c18bf,Weapon,3,85
+224,메투스,32e4f3ce161b42a186f3b95195326f5a,Weapon,3,90
+225,골든 니스록,c1a87e0e1fb74404bb0db7a9d3b58ed2,Weapon,3,95
+226,다크 니스록,cb16f18f1c7f480bb613c8925bec0ee9,Weapon,3,95
+227,화이트 니스록,7d40d2e8631c4fb39ec0c0a1944f75e7,Weapon,3,95
+228,석궁,adb9df662400499c94e72514c266be9b,Weapon,3,29
+229,전투 석궁,5206b500300e4ebdb4da16a9151328da,Weapon,3,34
+230,발란쉐,0df0ecca92fd4804a4a90c69c4f3d871,Weapon,3,44
+231,산양 석궁,83aaf5d128ff4f53a16261f690185847,Weapon,3,44
+232,이글크로,d5af50a0ceb04d05ba39f446e89e9931,Weapon,3,49
+233,헤클러,9b22d1a01a7449a1ad44188a10843871,Weapon,3,54
+234,실버 크로우,7baa399f8b934990b0b8fcc2626ade7a,Weapon,3,59
+235,로우어,f5fb1db2b39246ab8538a8c8a9a4ba74,Weapon,3,68
+236,골든 크로우,319efd070ec74d719f34deb39644e074,Weapon,3,78
+237,그로스야거,e6cefd3840804f11b5e328f44b680ec5,Weapon,3,83
+238,골든 샬리트,15af861ed30345ab8322489d464462e3,Weapon,3,88
+239,마린 샬리트,d2e8ff107e0f4eabb918d76fb5b3a277,Weapon,3,88
+240,파이어 샬리트,dabfbee981e64194a5304f955c4378da,Weapon,3,88
+241,다크 샬리트,52ac63308e9f4100b210b80f1270ea74,Weapon,3,88
+242,카사 크로우,171366005f124c119e8b64852aa1eca9,Weapon,3,93
+243,옐로우 크로우,dad42f1d490b47f297c79cfecb99b765,Weapon,3,93
+244,화이트 네쉐르,e200dcf625ca48c399cd69a16bf29a85,Weapon,3,98
+245,골든 네쉐르,1da94440d15b48eeb2aafee64d574e20,Weapon,3,98
+246,다크 네쉐르,3373b3bf11d04156a6bfca5bdff59731,Weapon,3,98
+247,인페르나,51d327966ccc4488beff669956f9c4be,Weapon,3,101
+248,가니어,869d876d6ff14916aa050deb8f08473e,Weapon,4,10
+249,스틸 티탄즈,6a5c98b5dd304a5d9e82c7dc2bc8d05c,Weapon,4,12
+250,미스릴 티탄즈,84b576a1782043a9ac0ae28d612ea5ac,Weapon,4,12
+251,골드 티탄즈,2ffe6bb56d9e4cec846fd659efaeb13c,Weapon,4,12
+252,브론즈 이고르,3115083ccb74447ca033c37a1533272a,Weapon,4,14
+253,스틸 이고르,8fd80257c2a041b5acdd04964d850f5b,Weapon,4,14
+254,아다만티움 이고르,186fe1f22484475583c0ddc19fdd5006,Weapon,4,14
+255,메바,517999a82bb943d49feea0b3b12367dd,Weapon,4,16
+256,스틸 가즈,7d8999f6cb5e4745bbf07650864ebde0,Weapon,4,18
+257,미스릴 가즈,b2b9967373bc4c06a036aec555aa0572,Weapon,4,18
+258,아다만티움 가즈,6417ff9fde7b440591a185b622522a7a,Weapon,4,18
+259,브론즈 가디언,877e78e199524863bccd01de0e033254,Weapon,4,20
+260,실버 가디언,722bfe7809574cd6b3bbf56301e82d96,Weapon,4,20
+261,다크 가디언,6c8e02fc513e4907bf92b4e59394527b,Weapon,4,20
+262,메이플 스론즈,343dbe4f85c146abb8139bbc784863f3,Weapon,4,20
+263,스틸 보닌,eeccd97606464ea7a2d5eba697ce4c83,Weapon,4,22
+264,블러드 보닌,032d1818102447629a0b53feeedc9fcd,Weapon,4,22
+265,아다만티움 보닌,84d6cb9d565e44dbbc4c62a200613189,Weapon,4,22
+266,다크 보닌,5ba909ae33fd4e78badc3b1985937c35,Weapon,4,22
+267,스틸 슬레인,c36ae714cf6c408f80deb6d464e69c8a,Weapon,4,26
+268,블러드 슬레인,7d794d9e124240dd8e55f67782ad7c39,Weapon,4,26
+269,사파이어 슬레인,7af2d23eb06147ee9296e1e4addcd6ea,Weapon,4,26
+270,다크 슬레인,4626965a430446d7b114f897d8e5adc0,Weapon,4,26
+271,베인바이터,ae5293b86a3947779c4b04dab57e421b,Weapon,4,33
+272,브론즈 기간틱,56804dc534f84403abcdb0252f61e55d,Weapon,4,30
+273,블러드 기간틱,038a0474ae3d436ca8900ac8b073f789,Weapon,4,30
+274,사파이어 기간틱,e3bf271a08ec489199257c4db162d801,Weapon,4,30
+275,다크 기간틱,cc6a278fba6644b6a27c352d65ab7dcb,Weapon,4,30
+276,황갑충,0319f8f9fd514fcf93dda200a75597d2,Weapon,4,34
+277,녹갑충,ccb91416930a4fec82a52c41f82266c6,Weapon,4,34
+278,청갑충,5b4128e81f5b4e91b3b936981647f9e4,Weapon,4,34
+279,흑갑충,eb818e8266594cab99d97f5a4173ba96,Weapon,4,34
+280,코브라스티어,2967b5a8d70b4db4a407bc42d48afe32,Weapon,4,38
+281,캐스터스,1f90023a12434848a70be3f79c440df4,Weapon,4,42
+282,레드 크리븐,01715f0bbcdf4817b0e9b3efa46ae77e,Weapon,4,46
+283,도루코 대거,86ceb0aa55134eb39c9c55a8fc621569,Weapon,4,20
+284,후르츠 대거,b347553882d64ea6af506b8e6e2fb061,Weapon,4,28
+285,삼각 자마다르,052850b7fe384c749d7eb6c68747503a,Weapon,4,27
+286,필드 대거,23505b239e57488aa3dca2de21c4556f,Weapon,4,30
+287,삼지 자마다르,f8c611f0299d4edabcd967e0b4148bab,Weapon,4,32
+288,넙치검,e7dc374bd34f4075a71474929624de33,Weapon,4,35
+289,스팅어,09fe09995cc1401ca1daeaac1d7870cc,Weapon,4,37
+290,아이언 대거,8fba62a701d44b3f894efacc50b3b1ea,Weapon,4,40
+291,쌍지단도,9a8674a0351f4cf081ffa38efc9a0fa1,Weapon,4,42
+292,리프 크로,bb80cacb14eb4c0f997ea5ce9a27344f,Weapon,4,45
+293,카스,86467924df7c47aaa766e0f278e7d90e,Weapon,4,45
+294,반월 자마다르,d5450a05081e48e8a238cc1104835bc4,Weapon,4,47
+295,게파트,202c8c44cc6a41258096ab47d88c57ce,Weapon,4,50
+296,태극부채,efa509540d6042a689f6eafbd937b0a9,Weapon,4,50
+297,드래곤 토네일,73b4f8ba315e43958508c098fbef1c38,Weapon,4,55
+298,베즐러드,d8a33eabfdaf4201ad4db4f135d7cb95,Weapon,4,55
+299,신기타,04153435a5604746935ec60cccdcb313,Weapon,4,62
+300,차,9c82367859214311bd2350bcf01ede4a,Weapon,4,65
+301,게타,1ea68b7fd710410ea98204a564ef57a0,Weapon,4,72
+302,스네이크,0878028ab6314768a5b15281be34c04e,Weapon,4,75
+303,칸디네,252cfcec24a84ea6927c33665b526e8a,Weapon,4,77
+304,금강저,0731c453c5fc43daac0f1c5769a70e72,Weapon,4,80
+305,용천권,5d10b236b6f147368453106cf41a29f4,Weapon,4,85
+306,카타르,e43fe89ddfd14f1e98a2ddf9223d7281,Weapon,4,85
+307,바키트,cf16d714f5e3485a84779f2ba13b3451,Weapon,4,88
+308,커세어,decc1de687cf43d5954c004f71455ccd,Weapon,4,90
+309,블러드 대거,9c907d34986743f29e2e823fb3fcfe52,Weapon,4,93
+310,골드 트윈 나이프,b64b69339ab04c3d834f6bf7502a6e2f,Weapon,4,95
+311,파워 스트라이크,5da395a123df4fdbb284923f34e835eb,SkillBook,0,0
+312,슬러시 블러스트,0e13f0c2ed2e4153ae58ff1e2facf04e,SkillBook,0,0
+313,어퍼 차지,22174f3d19ff4854ab664bef4be1f4fb,SkillBook,0,0
+314,리프 어택,24abc85c4bc4452abfe200a9bd24422e,SkillBook,0,0
+315,아이언 바디,52162587bc534b9385af8c77513d93d4,SkillBook,0,0
+316,에너지 볼트,2d2fd410a67e4e15a3cd53e7d6c100b2,SkillBook,0,0
+317,매직 크로우,4b57936b06e848a49c8fed9125043158,SkillBook,0,0
+318,포이즌 브레스,701e2b48d3f44e058d89cc65e51743ea,SkillBook,0,0
+319,파이어 볼,1215b831b4f344a989b2eb69b5621c94,SkillBook,0,0
+320,콜드 빔,31c30270de024b4687f79842a2344fc4,SkillBook,0,0
+321,썬더 볼트,18c9c60a48274d6c9917292d381ee070,SkillBook,0,0
+322,더블 스탭,629bf146db9c415da64ed636b0ffdb7b,SkillBook,0,0
+323,럭키 세븐,1a1e9d6831e64cfa896caeb7f6da5091,SkillBook,0,0
+324,다크 사이트,06556c5a0b674c80a0c4fcecbc425417,SkillBook,0,0
+325,슈리켄 버스트,3bff9370604c46e98dbd74c4bc3bfc3e,SkillBook,0,0
+326,윈드 탈리스만,2dbfbe5629b54d4bb23709ff0f996976,SkillBook,0,0
+327,새비지 블로우,5146d54c65864a63b2d86e524e3a0c14,SkillBook,0,0
+328,엣지 카니발,0a72fb25ab844cee8126b64b202cd7b9,SkillBook,0,0
+329,페이크,1e74b1f530f040e88b8ae186acc21d1c,SkillBook,0,0
+330,더블 샷,200ff4b1b9cd4c6790e965509ec00499,SkillBook,0,0
+331,집중,792bd7bc01224ff7bf76fe1a2223f163,SkillBook,0,0
+332,에로우 봄,5dc96ca0e6674dc1b301965cfed9f168,SkillBook,0,0
+333,아이언 에로우,0cfe777a9cd04df9bbb22a18a598e9b7,SkillBook,0,0
+334,주황포션,2debf574d6d04f7083e980dbc8f462d9,Potion,0,0
+335,하얀포션,289c7bdcbdc8484ab7bad688b2519ca7,Potion,0,0
+336,아이언호그의 발굽,798c9751297543519cea1984b7b0333f,Material,0,0
+337,리게이터 가죽,94d658f1595d47559a3a0f9c24817b71,Material,0,0
+338,파이어보어의 송곳니,bc2522ab99304e0cb8a3f752fb99fe59,Material,0,0
+339,스켈레독의 뼈다귀,e4aaac556c5c40e6a76b716b5d53cb9b,Material,0,0
+340,드레이크 두게골,ada47c7b078a40809d0308afe578cba6,Material,0,0
+341,드레이크 비늘,f1fced64f3b2454dabeb2e1ecb1c7eff,Material,0,0
+342,아이언보어의 갑주,4daebdff66c3413eaeb9cdec8eac7255,Material,0,0
+343,엄티의 등껍질,025104e7790a4748bfbb542bc6512e82,Material,0,0
+344,더러운 붕대,17e8e0f5a9ea49b3af05675fdee1cf0a,Material,0,0
+345,클랑의 집게발,d2f6f00b08d84f88927d2ad6c6b30683,Material,0,0
+346,로랑의 집게발,729b348979354dd89216a1590cffaa1b,Material,0,0
+347,이상한 약,3f2826b40b194c90bf69ff79dfe3a0c3,Material,0,0
+348,크로코 가죽,5fd2c7faba50451f90da92bcf84dc10d,Material,0,0
+349,스톤골렘 돌 무더기,b1c0fd8c12b245958131db55e4d502e4,Material,0,0
+350,실험용 개구리,5ea0611c04b3451eb05cae7b21697028,Material,0,0
+351,누군가의 모자,a753d5a0a2cb4d21983baab688a756a3,Material,0,0
+352,갈비뼈,96a06a7c5bce4cdfb8edfc7755bc34e5,Material,0,0
+353,다크스톤골렘 돌 무더기,3f6354432d094c199bfb2f48bda8b973,Material,0,0
+354,믹스골렘 돌조각,591604d0287d4505aeeb3b0cee6a8ca1,Material,0,0
+355,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+356,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+357,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+358,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+359,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+360,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+361,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+362,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+363,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+364,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+365,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+366,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+367,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+368,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+369,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+370,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+371,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+372,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+373,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+374,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+375,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+376,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+377,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+378,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+379,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+380,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+381,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+382,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+383,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+384,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,1,0
+385,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+386,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+387,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+388,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+389,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+390,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+391,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+392,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+393,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+394,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+395,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+396,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+397,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+398,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+399,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+400,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+401,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+402,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+403,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+404,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+405,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+406,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+407,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+408,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+409,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+410,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+411,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,2,0
+412,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+413,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+414,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+415,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+416,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+417,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+418,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+419,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+420,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+421,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+422,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+423,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+424,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+425,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+426,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+427,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+428,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+429,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,3,0
+430,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+431,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+432,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+433,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+434,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+435,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+436,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+437,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+438,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+439,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+440,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+441,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+442,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+443,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+444,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+445,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+446,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+447,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,4,0
+448,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+449,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+450,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+451,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+452,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+453,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+454,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+455,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+456,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+457,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+458,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+459,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+460,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+461,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+462,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+463,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+464,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+465,구버전 교환권,aef13e40cad249e29e9708aec796650c,Legacy,5,0
+466,선원의 장갑,6a5c98b5dd304a5d9e82c7dc2bc8d05c,Weapon,5,18
+467,조수의 장갑,6a5c98b5dd304a5d9e82c7dc2bc8d05c,Weapon,5,45
+468,폭풍의 장갑,869d876d6ff14916aa050deb8f08473e,Weapon,5,78
+469,제독의 장갑,6a5c98b5dd304a5d9e82c7dc2bc8d05c,Weapon,5,112

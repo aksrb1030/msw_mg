@@ -1,0 +1,22 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "userdataset://bd5c87bb-68fa-56ba-98fb-3db1a102644d",
+  "ContentType": "x-mod/userdataset",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.23.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "name": "HuntItems",
+      "id": "bd5c87bb-68fa-56ba-98fb-3db1a102644d",
+      "serveronly": true,
+      "dynamicloading": 0
+    }
+  }
+}
