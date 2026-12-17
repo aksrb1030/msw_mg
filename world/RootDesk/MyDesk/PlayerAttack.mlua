@@ -290,8 +290,9 @@ script PlayerAttack extends AttackComponent
     @ExecSpace("ServerOnly")
     method boolean ReadJson(string data)
         local t = self._T
-        local d = _HttpService:JSONDecode(data)
-        if type(d) ~= "table" or self:Num(d.v) ~= 5 then return false end
+        -- JSONDecode throws on corrupt text; a failed read leaves t.storage nil so the bad save is never overwritten
+        local ok, d = pcall(function() return _HttpService:JSONDecode(data) end)
+        if not ok or type(d) ~= "table" or self:Num(d.v) ~= 5 then return false end
         local rows = t.items:GetRowCount()
         t.level = math.max(1, math.min(200, self:Num(d.level)))
         t.exp = math.max(0, self:Num(d.exp))
@@ -336,6 +337,10 @@ script PlayerAttack extends AttackComponent
         end
         for id,q in pairs(t.quests) do quests[tostring(id)] = {s=q.s or 0, n=q.n or 0} end
         for i = 1,8 do slots[i] = t.slots[i] or 0 end
+        -- MSW JSONEncode throws on a nested empty table; ReadJson treats a missing key as empty
+        if next(sp) == nil then sp = nil end
+        if next(bag) == nil then bag = nil end
+        if next(quests) == nil then quests = nil end
         return _HttpService:JSONEncode({v=5, level=t.level, exp=t.exp, meso=t.meso, job=t.job, tier=t.tier, path=t.path, ap={t.ap[1],t.ap[2],t.ap[3],t.ap[4]}, sp=sp, bag=bag, weapon=t.weapon, quests=quests, slots=slots, legacy=t.legacy})
     end
 

@@ -138,20 +138,22 @@ for f in sorted(desk.glob('*.mlua')):
 print('Syntax OK:', ', '.join(sorted(classes)))
 
 # JSON bridge with the same shape MSW's HttpService gives: objects keep string keys, arrays are 1-based.
-def to_py(v):
+def to_py(v, nested=False):
     if lupa.lua_type(v) != 'table': return v
     keys = list(v.keys())
+    # MSW JSONEncode throws LuaTableToJsonType.UnknownType on an empty table below the top level
+    assert keys or not nested, 'JSONEncode: nested empty table'
     if keys and all(isinstance(k, int) for k in keys) and sorted(keys) == list(range(1, len(keys) + 1)):
-        return [to_py(v[k]) for k in sorted(keys)]
+        return [to_py(v[k], True) for k in sorted(keys)]
     for k in keys: assert isinstance(k, str), f'JSON object key {k!r} must be a string'
-    return {k: to_py(v[k]) for k in keys}
+    return {k: to_py(v[k], True) for k in keys}
 def to_lua(v):
     if isinstance(v, dict): return lua.table_from({k: to_lua(x) for k, x in v.items()})
     if isinstance(v, list): return lua.table_from([to_lua(x) for x in v])
     return v
 g = lua.globals()
 g.json_encode = lambda t: json.dumps(to_py(t), ensure_ascii=False, separators=(",", ":"))
-g.json_decode = lambda s: to_lua(json.loads(s))
+g.json_decode = lambda s: to_lua(json.loads(s))  # raises on corrupt text, like MSW
 for name, cls in classes.items(): g[name] = cls
 for name, data in (('HuntItems', items), ('ClassSkills', skills), ('QuestData', quests), ('NpcData', npcs),
                    ('ShopData', shops), ('MonsterData', mobs)):
