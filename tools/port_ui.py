@@ -93,12 +93,12 @@ def clone(template, path):
     return rehome([e], e['path'], path)[0]
 
 
-def enable(e, on): e['jsonString']['enable'] = on
+def enable(e, on): e['jsonString']['enable'] = on; e['jsonString']['visible'] = True
 
 
 def img(e, ruid, color=None):
     s = comp(e, 'SpriteGUIRendererComponent')
-    s['ImageRUID'] = {'DataId': ruid} if ruid else None
+    s['ImageRUID'] = {'DataId': ruid or ''}
     if color: s['Color'] = dict(zip('rgba', color))
 
 
@@ -126,7 +126,7 @@ def main():
     enable(root, True); rect(root, (1, 0), (-330, 262), (8 * 76 + 8, 88)); new.append(root)
     for i in range(1, 9):
         p = f'{G}/SkillBar/Slot{i}'
-        s = clone(slot, p); rect(s, (0, 0.5), (42 + 76 * (i - 1), 0), (72, 72)); new.append(s)
+        s = clone(slot, p); rect(s, (0, 0.5), (42 + 76 * (i - 1), 0), (72, 72)); img(s, comp(slot, 'SpriteGUIRendererComponent')['ImageRUID']['DataId'], (0.12, 0.12, 0.18, 0.8)); new.append(s)
         q = clone(plus, p + '/Empty'); rect(q, (0.5, 0.5), (0, 0), (28, 28)); new.append(q)
         label(p + '/Name', (0.5, 0.5), (0, -4), (70, 56), '', 15)
         c = clone(plus, p + '/Cool'); rect(c, (0.5, 0.5), (0, 0), (72, 72))
@@ -152,61 +152,59 @@ def main():
             label(p + '/Icon', (0.5, 0.5), (0, 8), (50, 54), '!', 40, (1, 0.85, 0.2, 1))
         label(p + '/Label', (0.5, 0), (0, 14), (90, 26), caption, 16)
 
+    # Windows keep the source layout (their children use stretch anchors); only content changes.
     # --- inventory window: frame, title, meso, 8 item cards
     inv = rehome(subtree(dflt, S + '/Inventory'), S + '/Inventory', G + '/Inventory')
-    drop = ('/CheckDrop', '/CheckSell', '/ModeBtn', '/Scroll/', '/SortButton', '/item_slot')
+    drop = ('/CheckDrop', '/CheckSell', '/ModeBtn', '/SortButton', '/item_slot')
     tmpl = {e['path'].rsplit('/', 1)[1]: e for e in inv if '/item_slot' in e['path']}
     for e in inv:
         if any(d in e['path'] for d in drop) or e['path'].endswith('/InventoryPanel/Scroll'): continue
-        if e['path'] == G + '/Inventory': enable(e, False); rect(e, (0.5, 0.5), (560, 20), (717, 1031))
-        if e['path'].endswith('/Title'): text(e, '인벤토리')
+        if e['path'] == G + '/Inventory':  # source backdrop sat mid-screen and the panel hung 60px off the left edge
+            enable(e, False); img(e, None); rect(e, (0.5, 0.5), (103, -10), (717, 1031))
+        if e['path'].endswith('/Title'): text(e, '인벤토리', None, None, None, None, fit=True)
         if e['path'].endswith('/coin_count'): text(e, '0')
+        if e['path'].endswith('/Inventory_ScrollView'):  # 4 wider cells so each card has room for its name
+            comp(e, 'ScrollLayoutGroupComponent').update(CellSize={'x': 150.0, 'y': 175.0}, ConstraintCount=4, GridSpacing={'x': 12.0, 'y': 12.0})
         new.append(e)
     view = G + '/Inventory/InventoryPanel/Inventory_ScrollView'
     for i in range(8):
         p = f'{view}/Item{i + 1}'
-        s = clone(tmpl['item_slot'], p); enable(s, False)
-        rect(s, (0, 1), (95 + 170 * (i % 4), -95 - 250 * (i // 4)), (120, 120)); new.append(s)
-        ic = clone(tmpl['img_slot'], p + '/Icon'); rect(ic, (0.5, 0.5), (0, 0), (80, 80))
+        s = clone(tmpl['item_slot'], p); enable(s, False); img(s, None, (0, 0, 0, 0)); new.append(s)
+        ic = clone(tmpl['img_slot'], p + '/Icon'); rect(ic, (0.5, 1), (0, -50), (96, 96))
         comp(ic, 'SpriteGUIRendererComponent')['RaycastTarget'] = False; new.append(ic)
-        ct = clone(tmpl['item_count'], p + '/Count'); rect(ct, (1, 0), (-24, 18), (70, 30)); text(ct, '', 20, None, 5); new.append(ct)
-        label(p + '/Name', (0.5, 0), (0, -50), (165, 80), '', 18, (0.15, 0.1, 0.05, 1), 1, False)
-    hint = clone(BODY, view + '/Hint'); rect(hint, (0.5, 0), (0, 70), (660, 110)); text(hint, '', 20, None, 4); new.append(hint)
+        label(p + '/Name', (0.5, 0), (0, 36), (150, 70), '', 17)
+        label(p + '/Count', (1, 1), (-30, -86), (60, 26), '', 18, None, 5)
+    hint = clone(LABEL, G + '/Inventory/InventoryPanel/Hint'); rect(hint, (0.5, 0), (0, 70), (660, 90))
+    text(hint, '', 20, None, 4, False, fit=True); img(hint, None); new.append(hint)
 
-    # --- generic text window (skills, SP, stats, quest log, GM, guide) from the QuestInfo frame
-    info = rehome(subtree(dflt, S + '/QuestInfo'), S + '/QuestInfo', G + '/InfoWindow')
-    for e in info:
+    # --- generic text window (skills, SP, stats, quest log, GM, guide) from the QuestInfo frame:
+    #     title where the source title was, the body across the description + text areas
+    for e in rehome(subtree(dflt, S + '/QuestInfo'), S + '/QuestInfo', G + '/InfoWindow'):
         n = e['path'][len(G + '/InfoWindow'):]
         if n.startswith('/Quest') and n != '/QuestDescription' or n == '/UIText': continue
-        if n == '': enable(e, False); rect(e, (0.5, 0.5), (0, 60), (1000, 760))
-        if n == '/Title': rect(e, (0.5, 1), (0, -52), (900, 64)); text(e, '', 30, None, 4)
-        if n == '/QuestDescription': rect(e, (0.5, 0.5), (0, -30), (920, 620)); text(e, '', 25, None, 1)
-        if n == '/CloseButton': rect(e, (1, 1), (-44, -44), (50, 50))
+        if n == '': enable(e, False)
+        if n == '/Title': rect(e, (0.5, 0.5), (-60, 371), (1000, 65)); text(e, '', None, None, 3, fit=True)
+        if n == '/QuestDescription': rect(e, (0.5, 0.5), (0, -20), (1150, 680)); text(e, '', 26, None, 0, fit=True)
         new.append(e)
 
-    # --- shop window (ShopGroup/ShopUI moved into DefaultGroup), rows as text
+    # --- shop window (ShopGroup/ShopUI moved into DefaultGroup), rows as text over the list area
     for e in rehome(subtree(shop, '/ui/ShopGroup/ShopUI'), '/ui/ShopGroup/ShopUI', G + '/ShopUI'):
         if '/item_slot' in e['path'] or '/CheckBuy' in e['path']: continue
         if e['path'] == G + '/ShopUI': enable(e, False)
-        if e['path'].endswith('/Title_1'): text(e, '상점')
+        if e['path'].endswith('/Title_1'): text(e, '상점', None, None, None, None, fit=True)
         new.append(e)
-    rows = clone(BODY, G + '/ShopUI/Inventory_ScrollView_1/Rows'); rect(rows, (0.5, 0.5), (0, 0), (570, 820))
-    text(rows, '', 22, None, 1); new.append(rows)
+    rows = clone(LABEL, G + '/ShopUI/Rows'); rect(rows, (0.5, 0.5), (0, -40), (570, 830))
+    text(rows, '', 22, None, 0, False, fit=True); img(rows, None); new.append(rows)
 
-    # --- NPC talk panel (UIGroup/TalkPanel) with up to 4 clickable choices
+    # --- NPC talk panel (UIGroup/TalkPanel): source layout, up to 4 clickable choices
     for e in rehome(subtree(ui, '/ui/UIGroup/TalkPanel'), '/ui/UIGroup/TalkPanel', G + '/TalkPanel'):
         n = e['path'][len(G + '/TalkPanel'):]
         if n == '/ChosePointer': continue
-        if n == '':
-            enable(e, False); rect(e, (0.5, 0), (0, 360), (1300, 230)); img(e, '0c80d52cfe5626b4ca1bb5067c0c6938')
-        elif n == '/Portrait': enable(e, False)
-        elif n == '/Name': rect(e, (0, 1), (170, -32), (320, 50)); text(e, '', 26, (0.2, 0.12, 0.05, 1), 3)
-        elif n == '/Text': rect(e, (0.5, 0.5), (0, -10), (1220, 150)); text(e, '', 22, (0.1, 0.1, 0.1, 1), 3)
-        elif n.endswith('/UIText'): rect(e, (0.5, 0.5), (0, 0), (240, 54)); text(e, '', 22, (1, 1, 1, 1), 4, fit=True)
+        if n == '': enable(e, False)
+        elif n == '/Portrait': enable(e, False)  # no NPC portraits in the data yet
+        elif n in ('/Name', '/Text') or n.endswith('/UIText'): text(e, '', None, None, None, None, fit=True)
         elif n.startswith('/chose'):
-            i = int(n[-1])
-            rect(e, (1, 0), (-140, 290 + 64 * i), (250, 58)); img(e, 'cc3457b8e97b3e14f9d5c39ccdd640bf'); enable(e, False)
-            e['jsonString']['@components'].append(copy.deepcopy(button)); names(e)
+            enable(e, False); e['jsonString']['@components'].append(copy.deepcopy(button)); names(e)
         new.append(e)
 
     # --- world map: towns clickable (VisitTown), other pins display only, icon_pin = current map

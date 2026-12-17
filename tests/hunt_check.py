@@ -879,7 +879,7 @@ key(12) assert(t.panel == 0 and not uiOn("TalkPanel"))
 -- shop window
 moveTo("lith", 27.48, -4.0)
 key(9)
-assert(t.panel == 12 and uiOn("ShopUI") and uiText("ShopUI/Inventory_ScrollView_1/Rows"):find("빨간포션"))
+assert(t.panel == 12 and uiOn("ShopUI") and uiText("ShopUI/Rows"):find("빨간포션"))
 click("ShopUI/CloseButton") assert(t.panel == 0 and not uiOn("ShopUI"))
 -- quickslot: name, click casts, radial cooldown runs down
 t.level = 70

@@ -1332,6 +1332,13 @@ script PlayerAttack extends AttackComponent
         end
     end
 
+    @ExecSpace("ClientOnly")
+    method string Tidy(string text)
+        local trimmed = string.gsub(text, "^%s+", "")
+        local single = string.gsub(trimmed, "\n\n+", "\n")
+        return single
+    end
+
     @ExecSpace("Client")
     method void RenderHunt(string text, string panel, integer id)
         if self.Entity ~= _UserService.LocalPlayer then return end
@@ -1354,11 +1361,13 @@ script PlayerAttack extends AttackComponent
             if isvalid(e) then e.Enable = name == window end
         end
         if window == "Inventory" then
-            self:SetText("Inventory/InventoryPanel/Title", head)
-            self:SetText("Inventory/InventoryPanel/Inventory_ScrollView/Hint", (string.gsub(string.gsub(body, "^%s+", ""), "\n\n+", "\n")))
+            -- "가방 · 전체 1/1     T 분류 ..." : the tab and page go in the title, the key help in the hint
+            local title, keys = string.match(head, "^(.-)%s%s%s%s%s+(.*)$")
+            self:SetText("Inventory/InventoryPanel/Title", title or head)
+            self:SetText("Inventory/InventoryPanel/Hint", self:Tidy((keys or "") .. "\n" .. body))
         elseif window == "ShopUI" then
             self:SetText("ShopUI/Title_1", head)
-            self:SetText("ShopUI/Inventory_ScrollView_1/Rows", body)
+            self:SetText("ShopUI/Rows", body)
         elseif window == "InfoWindow" then
             self:SetText("InfoWindow/Title", head)
             self:SetText("InfoWindow/QuestDescription", body)
@@ -1366,11 +1375,12 @@ script PlayerAttack extends AttackComponent
             -- "[n] label" options become the choice buttons; the text keeps them when more than 4
             local options = {}
             for n, label in string.gmatch(body, "%[(%d)%]%s*([^%[\n]+)") do
-                options[#options+1] = {key = tonumber(n), label = (string.gsub(label, "%s+$", ""))}
+                local trimmed = string.gsub(label, "%s+$", "")
+                options[#options+1] = {key = tonumber(n), label = trimmed}
             end
             if #options <= 4 then body = string.gsub(body, "%[%d%][^\n]*", "") end
             self:SetText("TalkPanel/Name", head)
-            self:SetText("TalkPanel/Text", (string.gsub(string.gsub(body, "^%s+", ""), "\n\n+", "\n")))
+            self:SetText("TalkPanel/Text", self:Tidy(body))
             c.uiChoices = {}
             for i = 0,3 do
                 local option = #options <= 4 and options[i+1] or nil

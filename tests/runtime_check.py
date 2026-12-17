@@ -44,6 +44,7 @@ for e in ents:
     assert j['path']==e['path'] and j['name']==e['path'].rsplit('/',1)[1] and j['pathConstraints']=='/'*e['path'].count('/'),e['path']
     assert e['componentNames']==','.join(x['@type'] for x in j['@components']),e['path']
     assert all(x['@type'].startswith('MOD.Core.') for x in j['@components']),('script component left',e['path'])
+    assert j.get('visible') is not False,('hidden in the editor',e['path'])
     c=components(e)
     img=(c.get('SpriteGUIRendererComponent') or {}).get('ImageRUID')
     assert not (img or {}).get('DataId') or len(img['DataId'])==32,e['path']
