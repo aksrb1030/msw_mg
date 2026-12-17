@@ -200,7 +200,7 @@ def main():
     for e in rehome(subtree(ui, '/ui/UIGroup/TalkPanel'), '/ui/UIGroup/TalkPanel', G + '/TalkPanel'):
         n = e['path'][len(G + '/TalkPanel'):]
         if n == '/ChosePointer': continue
-        if n == '': enable(e, False)
+        if n == '': enable(e, False); rect(e, (0.5, 0), (-35, 430), (1437, 200))  # source y200 sat on the status bar
         elif n == '/Portrait': enable(e, False)  # no NPC portraits in the data yet
         elif n in ('/Name', '/Text') or n.endswith('/UIText'): text(e, '', None, None, None, None, fit=True)
         elif n.startswith('/chose'):
