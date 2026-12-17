@@ -227,11 +227,20 @@ end}
 _EffectService = {PlayEffectAttached = function(self, ruid, target) assert(#ruid == 32, ruid) self.count = (self.count or 0) + 1 end}
 _TweenLogic = {MoveOffset = function(_, e, off, time, ease) assert(time > 0 and ease == 0 and #e.SpriteRendererComponent.SpriteRUID == 32) end}
 ui = {}
+ButtonClickEvent = "ButtonClickEvent"
 _EntityService = {GetEntityByPath = function(_, path)
-  assert(path:find("^/ui/DefaultGroup/Hunt"), path)
-  ui[path] = ui[path] or {TextComponent = {}, SpriteGUIRendererComponent = {}}
+  assert(path:find("^/ui/DefaultGroup/"), path)
+  if not ui[path] then
+    local e = {Name = path:match("[^/]+$"), Enable = not uiInit or uiInit[path] ~= false, Children = {}, TextComponent = {}, SpriteGUIRendererComponent = {},
+      UITransformComponent = {anchoredPosition = Vector2(0, 0)}, clicks = {}}
+    function e:ConnectEvent(ev, f) assert(ev == ButtonClickEvent) self.clicks[#self.clicks + 1] = f end
+    ui[path] = e
+  end
   return ui[path]
 end}
+function click(path) local e = ui["/ui/DefaultGroup/" .. path] assert(e and #e.clicks > 0, "no click handler " .. path) _UtilLogic.ElapsedSeconds = _UtilLogic.ElapsedSeconds + 0.15 for _, f in ipairs(e.clicks) do f() end end
+function uiText(path) return ui["/ui/DefaultGroup/" .. path].TextComponent.Text end
+function uiOn(path) return ui["/ui/DefaultGroup/" .. path].Enable end
 
 function new(cls, entity)
   local o = {_T = {}, Entity = entity}
@@ -244,7 +253,7 @@ group = {Children = {}}
 function map:GetChildByName(n) if n == "Monster" then return group end return nil end
 
 pe = {Name = "player", CurrentMap = map, CurrentMapName = "map01",
-  PlayerComponent = {UserId = "owner", ProfileCode = "KpIdM", Hp = 1000, MaxHp = 1000},
+  PlayerComponent = {UserId = "owner", ProfileCode = "KpIdM", Hp = 1000, MaxHp = 1000, Nickname = "tester"},
   PlayerControllerComponent = {LookDirectionX = 1},
   TransformComponent = {WorldPosition = Vector3(0, 0, 0)},
   MovementComponent = {Jump = function() return true end},
@@ -829,3 +838,72 @@ sk:PanelKey(20)
 assert(t.tab == 1 and t.skillTab)
 ''')
 print('Combo orbs/finisher, charge arm/consume, final attack proc, teleport, dark sight and summons passed')
+
+# ---------------- ported Maple UI: status bar, quickslots, menu, windows, talk choices, world map ----------------
+ui_ents = json.loads((w / 'ui/DefaultGroup.ui').read_text(encoding='utf-8'))['ContentProto']['Entities']
+lua.globals().uiInit = lua.table_from({e['path']: e['jsonString']['enable'] for e in ui_ents})
+lua.execute(r'''
+fresh()
+local t = p._T
+ui, t.uiWired = {}, nil  -- client wires once; earlier sections' fresh() dropped its cooldown timer
+t.panel = 0 t.resend = 0
+p:ShowHuntPanel()
+assert(uiText("UIMyInfo/info_top/text_level") == "Lv. 1" and uiText("UIMyInfo/info_top/text_class") == "초보자")
+assert(uiText("UIMyInfo/info_top/text_name") == "tester")
+assert(uiText("UIMyInfo/info_bottom/Hp/text_value") == "1032 / 1032", uiText("UIMyInfo/info_bottom/Hp/text_value"))
+assert(ui["/ui/DefaultGroup/UIMyInfo/info_bottom/Hp/img_bar"].UITransformComponent.RectSize.x == 500)
+assert(uiText("HuntStatus"):find("I 가방"))
+for _, w in ipairs({"Inventory", "ShopUI", "TalkPanel", "InfoWindow"}) do assert(uiOn(w) == false, w) end
+-- menu buttons route through HuntCommand
+t.bag[1] = 5
+click("RPGButtons/BtnBag")
+assert(t.panel == 1 and uiOn("Inventory") and not uiOn("InfoWindow"))
+assert(uiOn("Inventory/InventoryPanel/Inventory_ScrollView/Item1") and uiText("Inventory/InventoryPanel/Inventory_ScrollView/Item1/Name"):find("빨간포션"))
+assert(ui["/ui/DefaultGroup/Inventory/InventoryPanel/Inventory_ScrollView/Item1/Icon"].SpriteGUIRendererComponent.ImageRUID == p:ItemCell(1, "Icon"))
+click("Inventory/CloseButton")
+assert(t.panel == 0 and not uiOn("Inventory"))
+click("RPGButtons/BtnStat") assert(t.panel == 8 and uiOn("InfoWindow") and uiText("InfoWindow/QuestDescription"):find("STR"))
+click("InfoWindow/CloseButton") click("RPGButtons/BtnSkill") assert(t.panel == 2 and uiOn("InfoWindow"))
+click("InfoWindow/CloseButton") assert(t.panel == 0)
+click("RPGButtons/BtnQuest") assert(t.panel == 11 and uiText("InfoWindow/Title"):find("퀘스트"))
+click("InfoWindow/CloseButton")
+-- NPC talk: quest offer shows choice buttons, clicking one answers the dialog
+moveTo("lith", 4.41, -4.0)
+key(9)
+assert(t.panel == 10 and uiOn("TalkPanel") and uiText("TalkPanel/Name"):find("체프"), uiText("TalkPanel/Name"))
+assert(uiOn("TalkPanel/chose0") and uiText("TalkPanel/chose0/UIText") == "수락", uiText("TalkPanel/chose0/UIText"))
+assert(not uiText("TalkPanel/Text"):find("%[1%]"))
+click("TalkPanel/chose0")
+assert(t.quests[2] and t.quests[2].s == 1)
+key(12) assert(t.panel == 0 and not uiOn("TalkPanel"))
+-- shop window
+moveTo("lith", 27.48, -4.0)
+key(9)
+assert(t.panel == 12 and uiOn("ShopUI") and uiText("ShopUI/Inventory_ScrollView_1/Rows"):find("빨간포션"))
+click("ShopUI/CloseButton") assert(t.panel == 0 and not uiOn("ShopUI"))
+-- quickslot: name, click casts, radial cooldown runs down
+t.level = 70
+p:SetJob(1, 3, 3)
+local cd = sk:Sk(1156)
+assert(cd and cd.Cooldown > 0, "dragon roar has no cooldown")
+t.sp[cd.Id] = 1 t.slots[1] = cd.Id t.mp = 9999 t.resend = 0
+p:ShowHuntPanel()
+assert(uiText("SkillBar/Slot1/Name") == cd.Name and uiOn("SkillBar/Slot1/Empty") == false)
+assert(uiText("SkillBar/Slot2/Name") ~= nil)
+click("SkillBar/Slot1")
+assert((t.cool[cd.Id] or 0) > _UtilLogic.ElapsedSeconds, "slot click did not cast " .. cd.Name)
+local fill = ui["/ui/DefaultGroup/SkillBar/Slot1/Cool"].SpriteGUIRendererComponent.FillAmount
+assert(fill > 0.5 and fill <= 1, "cooldown fill " .. tostring(fill))
+advance(cd.Cooldown + 0.2)
+assert(ui["/ui/DefaultGroup/SkillBar/Slot1/Cool"].SpriteGUIRendererComponent.FillAmount == 0)
+-- world map: toggle, town click teleports
+click("RPGButtons/BtnMap") assert(uiOn("World_map"))
+_TeleportService.dest = nil
+click("World_map/img_world_map/페리온")
+assert(_TeleportService.dest == "perion" and not uiOn("World_map"))
+''')
+touched = sorted(lua.eval('function() local r = {} for k in pairs(ui) do r[#r + 1] = k end return r end')().values())
+ui_paths = {e['path'] for e in ui_ents}
+missing = [p for p in touched if p not in ui_paths and not p.endswith('/icon_pin')]
+assert not missing, f'UI paths used by scripts but missing from DefaultGroup.ui: {missing}'
+print(f'Maple UI: status bar, quickslot cast + cooldown, menu buttons, 4 windows, talk choices, world map passed ({len(touched)} UI paths exist)')
