@@ -81,4 +81,8 @@ for i in range(1,9):
 import csv
 skills=list(csv.DictReader(open(world/'RootDesk/MyDesk/ClassSkills.csv',encoding='utf-8')))
 assert all(len(r['Icon'])==32 for r in skills),'skill without an icon RUID'
+assert len({r['Icon'] for r in skills})==len(skills),'two skills share an icon'
+roots={e['path']:e['jsonString'].get('displayOrder',0) for e in ents if e['path'].count('/')==3}
+kept=max(v for k,v in roots.items() if k.rsplit('/',1)[1] not in wins+('StatusBar','World_map'))
+assert kept<roots[G+'StatusBar']<min(roots[G+w] for w in wins)<roots[G+'World_map'],('draw order',roots)
 print(f'Classic UI: {len(ents)} entities, {len(clicks)} click targets, bars, cooldown overlays, hidden icons, {len(skills)} skill icons and start state OK')

@@ -968,8 +968,10 @@ script PlayerSkill extends Component
         local s = self:Sk(id or 0)
         if not s or t.job == 0 then return end
         local pa = self.Entity.PlayerAttack
+        local step = 1
+        if t.panel == 9 then step = math.max(1,t.batch or 1) end  -- t.batch is shared with the AP step; only P shows it
         local done = 0
-        for i = 1,math.max(1,t.batch or 1) do
+        for i = 1,step do
             if self:Learn(id) then done = done+1 end
         end
         if done > 0 then pa:NotifyHunt(s.Name .. " Lv." .. t.sp[id]) else pa:NotifyHunt(s.Name .. " · " .. self:LearnBlock(id)) end

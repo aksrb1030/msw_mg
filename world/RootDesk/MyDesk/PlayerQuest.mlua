@@ -535,10 +535,15 @@ script PlayerQuest extends Component
         if not npc or self._T.mode == "guide" or not isvalid(map) or npc.map ~= self.Entity.CurrentMapName then return "" end
         if npc.ruid == nil then
             npc.ruid = ""
+            local best = 0.1
             for _,e in ipairs(map.Children) do
-                if isvalid(e.SpriteRendererComponent) and isvalid(e.TransformComponent) then
+                if isvalid(e.SpriteRendererComponent) and isvalid(e.TransformComponent) and isvalid(e.ChatBalloonComponent) then
                     local p = e.TransformComponent.WorldPosition
-                    if math.abs(p.x-npc.x) < 0.1 and math.abs(p.y-npc.y) < 0.1 then npc.ruid = e.SpriteRendererComponent.SpriteRUID end
+                    local d = math.max(math.abs(p.x-npc.x), math.abs(p.y-npc.y))
+                    if d < best then
+                        best = d
+                        npc.ruid = e.SpriteRendererComponent.SpriteRUID
+                    end
                 end
             end
         end

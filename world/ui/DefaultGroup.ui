@@ -1320,7 +1320,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 0,
+          "displayOrder": 11,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -12126,7 +12126,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 1,
+          "displayOrder": 12,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -14941,7 +14941,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -15670,7 +15670,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -16399,7 +16399,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -17128,7 +17128,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -17857,7 +17857,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -18586,7 +18586,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -19315,7 +19315,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -20044,7 +20044,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -20773,7 +20773,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -21502,7 +21502,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -22231,7 +22231,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -22960,7 +22960,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -23689,7 +23689,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -24418,7 +24418,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -25147,7 +25147,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -25876,7 +25876,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -26605,7 +26605,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -27334,7 +27334,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -28063,7 +28063,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -28792,7 +28792,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -29521,7 +29521,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -30250,7 +30250,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -30979,7 +30979,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -31708,7 +31708,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -33461,7 +33461,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 2,
+          "displayOrder": 13,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -47447,7 +47447,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 3,
+          "displayOrder": 14,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -55460,7 +55460,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 4,
+          "displayOrder": 15,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -57018,7 +57018,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 5,
+          "displayOrder": 16,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -58188,7 +58188,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 6,
+          "displayOrder": 17,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -59886,7 +59886,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -60615,7 +60615,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -61344,7 +61344,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -62073,7 +62073,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -62802,7 +62802,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -63531,7 +63531,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -64260,7 +64260,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -64989,7 +64989,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "StartFrameIndex": 0,
               "Color": {
                 "r": 1,
@@ -65966,7 +65966,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 7,
+          "displayOrder": 18,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {
@@ -67116,11 +67116,11 @@
               "MobileOnly": false,
               "OffsetMax": {
                 "x": 226,
-                "y": -22
+                "y": -122
               },
               "OffsetMin": {
                 "x": 26,
-                "y": -222
+                "y": -322
               },
               "Pivot": {
                 "x": 0,
@@ -67139,7 +67139,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 26,
-                "y": -22
+                "y": -122
               },
               "Rotation": {
                 "x": 0.0,
@@ -67148,7 +67148,7 @@
               },
               "Position": {
                 "x": -474.0,
-                "y": 143.0,
+                "y": 43.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -69711,7 +69711,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 22,
+          "displayOrder": 19,
           "pathConstraints": "///",
           "revision": 0,
           "origin": {

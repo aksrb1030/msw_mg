@@ -874,6 +874,7 @@ assert(potion and sword, "bag items not shown")
 assert(uiText("ItemWin/Slot" .. potion .. "/Count") == "5" and uiOn("ItemWin/Slot3/Icon") == false)
 hover("ItemWin/Slot" .. potion, ButtonState.Hover) assert(uiText("ItemWin/Info"):find("빨간포션"))
 hover("ItemWin/Slot" .. potion, ButtonState.Normal) assert(uiText("ItemWin/Info") == "")
+hover("ItemWin/Slot" .. potion, ButtonState.Hover) t.resend = 0 p:ShowHuntPanel() assert(uiText("ItemWin/Info") == "", "stale hover name after refresh")
 t.level = 99
 p:SetJob(1, 0, 1)
 click("ItemWin/Slot" .. sword) assert(t.weapon == 44 and uiOn("ItemWin/Slot" .. sword .. "/Equip"))
@@ -892,7 +893,10 @@ click("StatWin/Close") assert(t.panel == 0)
 click("StatusBar/BtnQuest") assert(t.panel == 11 and uiOn("QuestWin") and uiText("QuestWin/Tab1/Label"):find("진행 중"))
 click("QuestWin/Close")
 -- NPC talk: portrait from the map entity, quest offer shows choice buttons, clicking one answers the dialog
-map.Children = {{Name = "npc-chef", TransformComponent = {WorldPosition = Vector3(4.41, -4.0, 0)}, SpriteRendererComponent = {SpriteRUID = "0123456789abcdef0123456789abcdef"}}}
+-- a portal on the same spot and a neighbouring NPC must not win over the NPC itself
+map.Children = {{Name = "npc-chef", TransformComponent = {WorldPosition = Vector3(4.41, -4.0, 0)}, SpriteRendererComponent = {SpriteRUID = "0123456789abcdef0123456789abcdef"}, ChatBalloonComponent = {}},
+  {Name = "npc-next", TransformComponent = {WorldPosition = Vector3(4.49, -3.97, 0)}, SpriteRendererComponent = {SpriteRUID = "ffffffffffffffffffffffffffffffff"}, ChatBalloonComponent = {}},
+  {Name = "portal", TransformComponent = {WorldPosition = Vector3(4.41, -4.0, 0)}, SpriteRendererComponent = {SpriteRUID = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"}}}
 moveTo("lith", 4.41, -4.0)
 key(9)
 assert(t.panel == 10 and uiOn("TalkWin") and uiText("TalkWin/NpcName"):find("체프"), uiText("TalkWin/NpcName"))
@@ -919,6 +923,7 @@ click("SkillWin/Tab1") assert(t.skillTab == 1)
 local first = sk:PageRows().rows[1]
 assert(uiText("SkillWin/Row1/Name") == sk:Sk(first).Name and #ui["/ui/DefaultGroup/SkillWin/Row1/Icon"].SpriteGUIRendererComponent.ImageRUID == 32)
 local lv = t.sp[first] or 0
+t.batch = 5  -- the AP step from the stat window must not leak into the K window's +
 click("SkillWin/Row1/Up") assert((t.sp[first] or 0) == lv + 1 and uiText("SkillWin/Row1/Level"):find("Lv. " .. (lv + 1)))
 click("SkillWin/Tab3")
 local roarRow

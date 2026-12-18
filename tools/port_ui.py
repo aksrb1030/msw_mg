@@ -91,7 +91,13 @@ def main():
     BUTTON = comp(dflt[S + '/RPGButtons/btn_inventory'], 'ButtonComponent')
     LABEL = dflt[S + '/UIMyInfo/info_top/text_level']                 # uitext entity
     SPRITE = dflt[S + '/ItemQuickSlot/slot_01/icon_plus']             # uisprite entity
-    new, order = [], {}
+    d = json.loads(DST.read_text(encoding='utf-8'))
+    ents = d['ContentProto']['Entities']
+    gone = [G + '/' + n for n in OWNED + RETIRED]
+    ents[:] = [e for e in ents if not any(e['path'] == g or e['path'].startswith(g + '/') for g in gone)]
+    # new roots draw above the kept ones (joystick, chat, key-hint line), in the order they are added
+    top = max(e['jsonString'].get('displayOrder', 0) for e in ents if e['path'].count('/') == 3)
+    new, order = [], {G: top}
 
     def add(template, path, xywh, color=None, ruid='', root=None):
         """xywh = top-left x, y (down), width, height inside the parent; root = (anchor, pos, size) for window roots"""
@@ -180,8 +186,7 @@ def main():
         r, cidx = divmod(i, 4)
         p = f'{W}/Slot{i + 1}'
         box(p, (28 + cidx * 70, 96 + r * 70, 64, 64), SLOT, button=True)
-        icon = box(p + '/Icon', (6, 6, 52, 52), WHITE); enable(icon, False)
-        comp(icon, 'SpriteGUIRendererComponent')['PreserveSprite'] = 1
+        icon = box(p + '/Icon', (6, 6, 52, 52), WHITE); enable(icon, False)  # stretched like the source inventory: AspectOnly keeps some icons' offset pivots
         label(p + '/Count', (20, 42, 44, 22), '', 15, DARK, 8, True)
         e = label(p + '/Equip', (2, 0, 22, 20), 'E', 14, (0.85, 0.1, 0.1, 1), 0, True); enable(e, False)
     label(W + '/Page', (14, 532, 200, 28), '1 / 1', 16, DARK, 3, True)
@@ -246,7 +251,6 @@ def main():
         p = f'{W}/Row{i + 1}'
         box(p, (12, 90 + i * 66, 576, 62), PANEL if i < 7 else CREAM, button=True)
         icon = box(p + '/Icon', (6, 6, 50, 50), WHITE); enable(icon, False)
-        comp(icon, 'SpriteGUIRendererComponent')['PreserveSprite'] = 1
         label(p + '/Name', (66, 4, 500, 30), '', 18, DARK, 3, True)
         label(p + '/Price', (66, 32, 500, 26), '', 16, (0.55, 0.40, 0.05, 1), 3, True)
     box(W + '/MesoBox', (12, 622, 576, 32), CREAM)
@@ -259,7 +263,8 @@ def main():
         if e['path'] in (W + '/TitleBar', W + '/Title', W + '/Close'): enable(e, False)
     box(W + '/Panel', (6, 6, 988, 318), PANEL)
     box(W + '/PortraitBox', (16, 16, 220, 250), SLOT)
-    pic = box(W + '/Portrait', (26, 22, 200, 200), WHITE); enable(pic, False)
+    # NPC sprites pivot at their feet and AspectOnly draws that pivot at the rect centre: the rect sits half a height low
+    pic = box(W + '/Portrait', (26, 122, 200, 200), WHITE); enable(pic, False)
     comp(pic, 'SpriteGUIRendererComponent')['PreserveSprite'] = 1
     box(W + '/NamePlate', (26, 228, 200, 32), TITLEBAR)
     label(W + '/NpcName', (26, 228, 200, 32), '', 17, WHITE, 4, True)
@@ -271,16 +276,12 @@ def main():
     # ---------------- world map: towns clickable (VisitTown), other pins display only, icon_pin = current map
     for e in rehome([copy.deepcopy(e) for p, e in dflt.items() if p == S + '/World_map' or p.startswith(S + '/World_map/')], S + '/World_map', G + '/World_map'):
         name = e['path'].rsplit('/', 1)[1]
-        if e['path'] == G + '/World_map': enable(e, False)
+        if e['path'] == G + '/World_map': enable(e, False); e['jsonString']['displayOrder'] = order[G] = order[G] + 1
         elif '/img_world_map/' in e['path'] and name not in TOWNS and comp(e, 'ButtonComponent'):
             e['jsonString']['@components'] = [c for c in e['jsonString']['@components'] if not c['@type'].endswith('ButtonComponent')]
             names(e)
         new.append(e)
 
-    d = json.loads(DST.read_text(encoding='utf-8'))
-    ents = d['ContentProto']['Entities']
-    gone = [G + '/' + n for n in OWNED + RETIRED]
-    ents[:] = [e for e in ents if not any(e['path'] == g or e['path'].startswith(g + '/') for g in gone)]
     for e in ents:
         if e['path'] == G + '/HuntStatus':
             rect(e, (0.5, 0), (0, 116), (1100, 34)); comp(e, 'TextComponent')['FontSize'] = 16

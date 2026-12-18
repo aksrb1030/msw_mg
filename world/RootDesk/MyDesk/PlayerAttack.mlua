@@ -1362,6 +1362,7 @@ script PlayerAttack extends AttackComponent
         for i = 1,4 do self:Paint("ItemWin/Tab" .. i, i == tab) end
         self:SetText("ItemWin/Page", (info[2] or "1") .. " / " .. (info[3] or "1"))
         self:SetText("ItemWin/Meso", meso)
+        self:SetText("ItemWin/Info", "")  -- the slot under the pointer may have changed; the next hover refills it
         for i = 1,24 do
             local f = self:Split(rows[i+1] or "", "~")
             local base = "ItemWin/Slot" .. i
