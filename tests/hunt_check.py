@@ -228,17 +228,24 @@ _EffectService = {PlayEffectAttached = function(self, ruid, target) assert(#ruid
 _TweenLogic = {MoveOffset = function(_, e, off, time, ease) assert(time > 0 and ease == 0 and #e.SpriteRendererComponent.SpriteRUID == 32) end}
 ui = {}
 ButtonClickEvent = "ButtonClickEvent"
+ButtonStateChangeEvent = "ButtonStateChangeEvent"
+ButtonState = {Normal = 0, Hover = 1}
+function Color(r, g, b, a) return {r = r, g = g, b = b, a = a} end
 _EntityService = {GetEntityByPath = function(_, path)
   assert(path:find("^/ui/DefaultGroup/"), path)
   if not ui[path] then
     local e = {Name = path:match("[^/]+$"), Enable = not uiInit or uiInit[path] ~= false, Children = {}, TextComponent = {}, SpriteGUIRendererComponent = {},
-      UITransformComponent = {anchoredPosition = Vector2(0, 0)}, clicks = {}}
-    function e:ConnectEvent(ev, f) assert(ev == ButtonClickEvent) self.clicks[#self.clicks + 1] = f end
+      UITransformComponent = {anchoredPosition = Vector2(0, 0), RectSize = Vector2(0, 22)}, clicks = {}, hovers = {}}
+    function e:ConnectEvent(ev, f)
+      assert(ev == ButtonClickEvent or ev == ButtonStateChangeEvent)
+      if ev == ButtonClickEvent then self.clicks[#self.clicks + 1] = f else self.hovers[#self.hovers + 1] = f end
+    end
     ui[path] = e
   end
   return ui[path]
 end}
 function click(path) local e = ui["/ui/DefaultGroup/" .. path] assert(e and #e.clicks > 0, "no click handler " .. path) _UtilLogic.ElapsedSeconds = _UtilLogic.ElapsedSeconds + 0.15 for _, f in ipairs(e.clicks) do f() end end
+function hover(path, state) for _, f in ipairs(ui["/ui/DefaultGroup/" .. path].hovers) do f({state = state}) end end
 function uiText(path) return ui["/ui/DefaultGroup/" .. path].TextComponent.Text end
 function uiOn(path) return ui["/ui/DefaultGroup/" .. path].Enable end
 
@@ -248,7 +255,7 @@ function new(cls, entity)
   return setmetatable(o, {__index = cls})
 end
 
-map = {}
+map = {Children = {}}
 group = {Children = {}}
 function map:GetChildByName(n) if n == "Monster" then return group end return nil end
 
@@ -839,7 +846,7 @@ assert(t.tab == 1 and t.skillTab)
 ''')
 print('Combo orbs/finisher, charge arm/consume, final attack proc, teleport, dark sight and summons passed')
 
-# ---------------- ported Maple UI: status bar, quickslots, menu, windows, talk choices, world map ----------------
+# ---------------- classic Maple UI: status bar, quickslots, item/skill/stat/quest/shop/talk windows, world map ----------------
 ui_ents = json.loads((w / 'ui/DefaultGroup.ui').read_text(encoding='utf-8'))['ContentProto']['Entities']
 lua.globals().uiInit = lua.table_from({e['path']: e['jsonString']['enable'] for e in ui_ents})
 lua.execute(r'''
@@ -848,62 +855,99 @@ local t = p._T
 ui, t.uiWired = {}, nil  -- client wires once; earlier sections' fresh() dropped its cooldown timer
 t.panel = 0 t.resend = 0
 p:ShowHuntPanel()
-assert(uiText("UIMyInfo/info_top/text_level") == "Lv. 1" and uiText("UIMyInfo/info_top/text_class") == "초보자")
-assert(uiText("UIMyInfo/info_top/text_name") == "tester")
-assert(uiText("UIMyInfo/info_bottom/Hp/text_value") == "1032 / 1032", uiText("UIMyInfo/info_bottom/Hp/text_value"))
-assert(ui["/ui/DefaultGroup/UIMyInfo/info_bottom/Hp/img_bar"].UITransformComponent.RectSize.x == 500)
+assert(uiText("StatusBar/Level") == "1" and uiText("StatusBar/Job") == "초보자" and uiText("StatusBar/Name") == "tester")
+assert(uiText("StatusBar/Hp/Text") == "[1032 / 1032]", uiText("StatusBar/Hp/Text"))
+assert(ui["/ui/DefaultGroup/StatusBar/Hp/Fill"].UITransformComponent.RectSize.x == 326)
 assert(uiText("HuntStatus"):find("I 가방"))
-for _, w in ipairs({"Inventory", "ShopUI", "TalkPanel", "InfoWindow"}) do assert(uiOn(w) == false, w) end
--- menu buttons route through HuntCommand
-t.bag[1] = 5
-click("RPGButtons/BtnBag")
-assert(t.panel == 1 and uiOn("Inventory") and not uiOn("InfoWindow"))
-assert(uiOn("Inventory/InventoryPanel/Inventory_ScrollView/Item1") and uiText("Inventory/InventoryPanel/Inventory_ScrollView/Item1/Name"):find("빨간포션"))
-assert(ui["/ui/DefaultGroup/Inventory/InventoryPanel/Inventory_ScrollView/Item1/Icon"].SpriteGUIRendererComponent.ImageRUID == p:ItemCell(1, "Icon"))
-click("Inventory/CloseButton")
-assert(t.panel == 0 and not uiOn("Inventory"))
-click("RPGButtons/BtnStat") assert(t.panel == 8 and uiOn("InfoWindow") and uiText("InfoWindow/QuestDescription"):find("STR"))
-click("InfoWindow/CloseButton") click("RPGButtons/BtnSkill") assert(t.panel == 2 and uiOn("InfoWindow"))
-click("InfoWindow/CloseButton") assert(t.panel == 0)
-click("RPGButtons/BtnQuest") assert(t.panel == 11 and uiText("InfoWindow/Title"):find("퀘스트"))
-click("InfoWindow/CloseButton")
--- NPC talk: quest offer shows choice buttons, clicking one answers the dialog
+for _, w in ipairs({"ItemWin", "SkillWin", "StatWin", "QuestWin", "ShopWin", "TalkWin", "InfoWin"}) do assert(uiOn(w) == false, w) end
+-- item window: tabs, slot icons + counts, hover name, slot click uses the item
+t.bag[1] = 5 t.bag[44] = 1
+click("StatusBar/BtnBag")
+assert(t.panel == 1 and uiOn("ItemWin") and not uiOn("InfoWin"))
+local potion, sword
+for i = 1, 24 do
+  local icon = ui["/ui/DefaultGroup/ItemWin/Slot" .. i .. "/Icon"]
+  if icon.Enable and icon.SpriteGUIRendererComponent.ImageRUID == p:ItemCell(1, "Icon") then potion = i end
+  if icon.Enable and icon.SpriteGUIRendererComponent.ImageRUID == p:ItemCell(44, "Icon") then sword = i end
+end
+assert(potion and sword, "bag items not shown")
+assert(uiText("ItemWin/Slot" .. potion .. "/Count") == "5" and uiOn("ItemWin/Slot3/Icon") == false)
+hover("ItemWin/Slot" .. potion, ButtonState.Hover) assert(uiText("ItemWin/Info"):find("빨간포션"))
+hover("ItemWin/Slot" .. potion, ButtonState.Normal) assert(uiText("ItemWin/Info") == "")
+t.level = 99
+p:SetJob(1, 0, 1)
+click("ItemWin/Slot" .. sword) assert(t.weapon == 44 and uiOn("ItemWin/Slot" .. sword .. "/Equip"))
+click("ItemWin/Tab3") assert(t.tab == 3 and ui["/ui/DefaultGroup/ItemWin/Tab3"].SpriteGUIRendererComponent.Color.r > 0.9)
+assert(ui["/ui/DefaultGroup/ItemWin/Slot1/Icon"].SpriteGUIRendererComponent.ImageRUID == p:ItemCell(1, "Icon") and not uiOn("ItemWin/Slot2/Icon"))
+click("ItemWin/Close")
+assert(t.panel == 0 and not uiOn("ItemWin"))
+-- stat window: + spends AP on that stat
+t.level = 10
+click("StatusBar/BtnStat") assert(t.panel == 8 and uiOn("StatWin") and uiText("StatWin/NameValue") == "tester")
+local ap, str = p:ApAvailable(), p:Stat(1)
+assert(ap > 0 and uiText("StatWin/Ap") == "AP   " .. ap and uiText("StatWin/Stat1") == tostring(str))
+click("StatWin/Up1") assert(p:Stat(1) == str + 1 and uiText("StatWin/Stat1") == tostring(str + 1))
+click("StatWin/Close") assert(t.panel == 0)
+-- quest window
+click("StatusBar/BtnQuest") assert(t.panel == 11 and uiOn("QuestWin") and uiText("QuestWin/Tab1/Label"):find("진행 중"))
+click("QuestWin/Close")
+-- NPC talk: portrait from the map entity, quest offer shows choice buttons, clicking one answers the dialog
+map.Children = {{Name = "npc-chef", TransformComponent = {WorldPosition = Vector3(4.41, -4.0, 0)}, SpriteRendererComponent = {SpriteRUID = "0123456789abcdef0123456789abcdef"}}}
 moveTo("lith", 4.41, -4.0)
 key(9)
-assert(t.panel == 10 and uiOn("TalkPanel") and uiText("TalkPanel/Name"):find("체프"), uiText("TalkPanel/Name"))
-assert(uiOn("TalkPanel/chose0") and uiText("TalkPanel/chose0/UIText") == "수락", uiText("TalkPanel/chose0/UIText"))
-assert(not uiText("TalkPanel/Text"):find("%[1%]"))
-click("TalkPanel/chose0")
+assert(t.panel == 10 and uiOn("TalkWin") and uiText("TalkWin/NpcName"):find("체프"), uiText("TalkWin/NpcName"))
+assert(uiOn("TalkWin/Portrait") and ui["/ui/DefaultGroup/TalkWin/Portrait"].SpriteGUIRendererComponent.ImageRUID == "0123456789abcdef0123456789abcdef")
+assert(uiOn("TalkWin/Choice0") and uiText("TalkWin/Choice0/Label") == "수락", uiText("TalkWin/Choice0/Label"))
+assert(not uiText("TalkWin/Text"):find("%[1%]"))
+click("TalkWin/Choice0")
 assert(t.quests[2] and t.quests[2].s == 1)
-key(12) assert(t.panel == 0 and not uiOn("TalkPanel"))
--- shop window
+click("TalkWin/Stop") assert(t.panel == 0 and not uiOn("TalkWin"))
+-- shop window: rows with icons and prices, a row click buys
 moveTo("lith", 27.48, -4.0)
 key(9)
-assert(t.panel == 12 and uiOn("ShopUI") and uiText("ShopUI/Rows"):find("빨간포션"))
-click("ShopUI/CloseButton") assert(t.panel == 0 and not uiOn("ShopUI"))
--- quickslot: name, click casts, radial cooldown runs down
+assert(t.panel == 12 and uiOn("ShopWin") and uiText("ShopWin/Row1/Name"):find("빨간포션") and uiText("ShopWin/Row1/Price"):find("메소"))
+assert(ui["/ui/DefaultGroup/ShopWin/Row1/Icon"].SpriteGUIRendererComponent.ImageRUID == p:ItemCell(1, "Icon") and uiOn("ShopWin/Row8"))
+local before = t.bag[1] or 0
+t.meso = 100000
+click("ShopWin/Row1") assert((t.bag[1] or 0) > before, "shop row click did not buy")
+click("ShopWin/Close") assert(t.panel == 0 and not uiOn("ShopWin"))
+-- skill window: tier tabs, icons, + invests SP, a row click puts the skill in the quickslot
 t.level = 70
 p:SetJob(1, 3, 3)
+click("StatusBar/BtnSkill") assert(t.panel == 2 and uiOn("SkillWin") and uiOn("SkillWin/Tab3") and not uiOn("SkillWin/Tab4"))
+click("SkillWin/Tab1") assert(t.skillTab == 1)
+local first = sk:PageRows().rows[1]
+assert(uiText("SkillWin/Row1/Name") == sk:Sk(first).Name and #ui["/ui/DefaultGroup/SkillWin/Row1/Icon"].SpriteGUIRendererComponent.ImageRUID == 32)
+local lv = t.sp[first] or 0
+click("SkillWin/Row1/Up") assert((t.sp[first] or 0) == lv + 1 and uiText("SkillWin/Row1/Level"):find("Lv. " .. (lv + 1)))
+click("SkillWin/Tab3")
+local roarRow
+for i, id in ipairs(sk:PageRows().rows) do if id == 1156 then roarRow = i end end
+assert(roarRow, "dragon roar not on the 3rd-job page")
+t.sp[1156] = 1 t.target = 1
+click("SkillWin/Row" .. roarRow) assert(t.slots[1] == 1156)
+click("SkillWin/Close")
+-- quickslot: icon, click casts, radial cooldown runs down
 local cd = sk:Sk(1156)
 assert(cd and cd.Cooldown > 0, "dragon roar has no cooldown")
-t.sp[cd.Id] = 1 t.slots[1] = cd.Id t.mp = 9999 t.resend = 0
+t.mp = 9999 t.resend = 0
 p:ShowHuntPanel()
-assert(uiText("SkillBar/Slot1/Name") == cd.Name and uiOn("SkillBar/Slot1/Empty") == false)
-assert(uiText("SkillBar/Slot2/Name") ~= nil)
-click("SkillBar/Slot1")
+assert(uiOn("StatusBar/Slot1/Icon") and ui["/ui/DefaultGroup/StatusBar/Slot1/Icon"].SpriteGUIRendererComponent.ImageRUID == cd.Icon)
+click("StatusBar/Slot1")
 assert((t.cool[cd.Id] or 0) > _UtilLogic.ElapsedSeconds, "slot click did not cast " .. cd.Name)
-local fill = ui["/ui/DefaultGroup/SkillBar/Slot1/Cool"].SpriteGUIRendererComponent.FillAmount
+local fill = ui["/ui/DefaultGroup/StatusBar/Slot1/Cool"].SpriteGUIRendererComponent.FillAmount
 assert(fill > 0.5 and fill <= 1, "cooldown fill " .. tostring(fill))
 advance(cd.Cooldown + 0.2)
-assert(ui["/ui/DefaultGroup/SkillBar/Slot1/Cool"].SpriteGUIRendererComponent.FillAmount == 0)
+assert(ui["/ui/DefaultGroup/StatusBar/Slot1/Cool"].SpriteGUIRendererComponent.FillAmount == 0)
 -- world map: toggle, town click teleports
-click("RPGButtons/BtnMap") assert(uiOn("World_map"))
+click("StatusBar/BtnMap") assert(uiOn("World_map"))
 _TeleportService.dest = nil
 click("World_map/img_world_map/페리온")
 assert(_TeleportService.dest == "perion" and not uiOn("World_map"))
+map.Children = {}
 ''')
 touched = sorted(lua.eval('function() local r = {} for k in pairs(ui) do r[#r + 1] = k end return r end')().values())
 ui_paths = {e['path'] for e in ui_ents}
 missing = [p for p in touched if p not in ui_paths and not p.endswith('/icon_pin')]
 assert not missing, f'UI paths used by scripts but missing from DefaultGroup.ui: {missing}'
-print(f'Maple UI: status bar, quickslot cast + cooldown, menu buttons, 4 windows, talk choices, world map passed ({len(touched)} UI paths exist)')
+print(f'Classic UI: status bar, quickslot cast + cooldown, item/stat/quest/talk/shop/skill windows, world map passed ({len(touched)} UI paths exist)')

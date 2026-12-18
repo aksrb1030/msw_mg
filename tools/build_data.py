@@ -51,7 +51,12 @@ for i in (1012, 1013, 1072, 1073, 1132, 1133, 3022, 3042, 3061, 3081):  # final 
 for i, (name, cols) in PATCH.items():
     assert by_id[i]['Name'] == name, (i, by_id[i]['Name'])
     by_id[i].update(cols)
-write_dataset('ClassSkills', header(skill_files[0]), skills)
+# Icon: an official MSW library skill icon RUID per skill (tools/spec/skill_icons.csv, Source says how it was matched)
+icons = {int(r['Id']): r['Icon'] for r in rows(SPEC / 'skill_icons.csv')}
+for r in skills:
+    r['Icon'] = icons[int(r['Id'])]
+    assert len(r['Icon']) == 32, r['Id']
+write_dataset('ClassSkills', header(skill_files[0]) + ['Icon'], skills)
 
 # ---------- NpcData ----------
 NPC_NAMES = {  # map entities that only carry a raw id as nametag

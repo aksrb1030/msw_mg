@@ -774,10 +774,10 @@ script PlayerAttack extends AttackComponent
             if kind == "Weapon" then tab = 2 elseif kind == "Potion" or kind == "SkillBook" then tab = 3 end
             if t.tab == 1 or tab == t.tab then rows[#rows+1] = id end
         end
-        t.pages = math.max(1,math.ceil(#rows/8))
+        t.pages = math.max(1,math.ceil(#rows/24))
         t.page = t.page % t.pages
         local slots = {}
-        for i = 1,8 do slots[i] = rows[t.page*8+i] end
+        for i = 1,24 do slots[i] = rows[t.page*24+i] end
         return slots
     end
 
@@ -1137,13 +1137,25 @@ script PlayerAttack extends AttackComponent
         local cards = {}
         local skill = self.Entity.PlayerSkill
         local quest = self.Entity.PlayerQuest
+        local portrait = ""
         if t.panel >= 4 and t.panel <= 7 and self:CanTest() then
             panel = self:TestPanel()
         elseif t.panel == 2 or t.panel == 9 then
-            if isvalid(skill) then panel = skill:PanelText(t.panel) end
+            if isvalid(skill) then
+                panel = skill:PanelText(t.panel)
+                cards[1] = skill:PanelRows()
+            end
         elseif t.panel == 3 or t.panel == 10 or t.panel == 11 or t.panel == 12 then
-            if isvalid(quest) then panel = quest:PanelText(t.panel) end
+            if isvalid(quest) then
+                panel = quest:PanelText(t.panel)
+                if t.panel == 12 then cards = quest._T.rows or {} end
+                if t.panel == 10 then portrait = quest:Portrait() end
+            end
         elseif t.panel == 8 then
+            -- stat window: STR DEX INT LUK, AP, max HP/MP, attack, crit %, weapon, AP step
+            local wname = "미장착"
+            if t.weapon > 0 then wname = self:ItemCell(t.weapon,"Name") .. " +" .. t.power end
+            cards[1] = table.concat({self:Stat(1), self:Stat(2), self:Stat(3), self:Stat(4), self:ApAvailable(), player.MaxHp, maxMp, self:BaseAttack(), math.floor(self:CritChance()*100), wname, t.batch}, "~")
             local weapon = "미장착"
             if t.weapon > 0 then weapon = self:ItemCell(t.weapon,"Name") end
             panel = title .. "   ·   남은 AP " .. self:ApAvailable() .. "   ·   S 닫기\n\n[1] STR  " .. self:Stat(1) .. "   최대 HP\n[2] DEX  " .. self:Stat(2) .. "   피해 감소\n[3] INT  " .. self:Stat(3) .. "   최대 MP · MP 회복\n[4] LUK  " .. self:Stat(4) .. "   치명타\n\n최대 HP " .. player.MaxHp .. "     최대 MP " .. maxMp .. "\n무기   " .. weapon .. "   +" .. t.power .. "      기본 공격력 " .. self:BaseAttack() .. "      치명타 " .. math.floor(self:CritChance()*100) .. "%\n\n숫자로 배분   ·   M 단위 변경   +" .. t.batch
@@ -1152,15 +1164,24 @@ script PlayerAttack extends AttackComponent
             local tabs = {"전체","장비","소비","기타"}
             panel = "가방   ·   " .. tabs[t.tab] .. "    " .. (t.page+1) .. "/" .. t.pages .. "     T 분류    N 다음    I 닫기"
             if #rows == 0 then panel = panel .. "\n\n이 분류에 아이템이 없습니다" end
-            for i,id in ipairs(rows) do
-                local label = "[" .. i .. "] " .. self:ItemCell(id,"Name") .. "\n× " .. t.bag[id]
-                if self:ItemCell(id,"Kind") == "Weapon" then
-                    label = "[" .. i .. "] " .. self:ItemCell(id,"Name") .. "\nLv." .. self:RequiredLevel(id) .. "   +" .. self:ItemCell(id,"Power")
-                    if id == t.weapon then label = label .. " 장착" end
+            -- item window: "tab~page~pages" then "icon~name~count~detail~equipped" per slot
+            cards[1] = t.tab .. "~" .. (t.page+1) .. "~" .. t.pages
+            for i = 1,24 do
+                local id = rows[i]
+                cards[i+1] = ""
+                if id then
+                    local count = tostring(t.bag[id])
+                    local detail = ""
+                    local worn = 0
+                    if self:ItemCell(id,"Kind") == "Weapon" then
+                        count = ""
+                        detail = "Lv." .. self:RequiredLevel(id) .. "  공격력 +" .. self:ItemCell(id,"Power")
+                        if id == t.weapon then worn = 1 end
+                    end
+                    cards[i+1] = table.concat({self:ItemCell(id,"Icon"), self:ItemCell(id,"Name"), count, detail, worn}, "~")
                 end
-                cards[i] = self:ItemCell(id,"Icon") .. label
             end
-            if #rows > 0 then panel = panel .. string.rep("\n",14) .. "숫자 1~8   장착·해제 / 사용     ·     보유 메소 " .. t.meso end
+            if #rows > 0 then panel = panel .. "\n\n숫자 1~8   장착·해제 / 사용     ·     보유 메소 " .. t.meso end
         end
         if t.original then line = "[GM · 저장 안 함]   " .. line end
         local items = table.concat(cards,"|")
@@ -1172,10 +1193,10 @@ script PlayerAttack extends AttackComponent
             if s then
                 local left = 0
                 if not t.freeCast then left = math.max(0, math.ceil(((t.cool[t.slots[i]] or 0) - now)*10)/10) end
-                slots[i] = s.Name .. "~" .. left .. "~" .. math.max(s.Cooldown or 0, left)
+                slots[i] = (s.Icon or "") .. "~" .. s.Name .. "~" .. left .. "~" .. math.max(s.Cooldown or 0, left)
             end
         end
-        local stats = table.concat({t.level, title, math.floor(player.Hp), player.MaxHp, math.floor(t.mp), maxMp, t.exp, need, t.meso, table.concat(slots,"|")}, "\t")
+        local stats = table.concat({t.level, title, math.floor(player.Hp), player.MaxHp, math.floor(t.mp), maxMp, t.exp, need, t.meso, table.concat(slots,"|"), t.panel, portrait}, "\t")
         if line ~= t.hud or panel ~= t.shown or items ~= t.cards or stats ~= t.stats or now >= (t.resend or 0) then
             t.hud = line
             t.shown = panel
@@ -1187,7 +1208,7 @@ script PlayerAttack extends AttackComponent
         end
     end
 
-    -- ===== client UI (ported Maple windows in /ui/DefaultGroup) =====
+    -- ===== client UI (classic Maple windows in /ui/DefaultGroup, built by tools/port_ui.py) =====
 
     @ExecSpace("ClientOnly")
     method Entity Ui(string path)
@@ -1201,11 +1222,42 @@ script PlayerAttack extends AttackComponent
     end
 
     @ExecSpace("ClientOnly")
-    method void Bar(string path, number value, number max)
+    method void Show(string path, boolean on)
+        local e = self:Ui(path)
+        if isvalid(e) then e.Enable = on end
+    end
+
+    @ExecSpace("ClientOnly")
+    method void SetIcon(string path, string ruid)
+        -- an empty RUID would draw a plain color box, so the icon is hidden instead
+        local e = self:Ui(path)
+        if not isvalid(e) then return end
+        e.Enable = ruid ~= ""
+        if ruid ~= "" then e.SpriteGUIRendererComponent.ImageRUID = ruid end
+    end
+
+    @ExecSpace("ClientOnly")
+    method void Paint(string path, boolean on)
+        -- tab look: selected = window white, others = classic blue-grey
+        local e = self:Ui(path)
+        if not isvalid(e) then return end
+        if on then e.SpriteGUIRendererComponent.Color = Color(0.97, 0.97, 0.95, 1) else e.SpriteGUIRendererComponent.Color = Color(0.55, 0.62, 0.76, 1) end
+    end
+
+    @ExecSpace("ClientOnly")
+    method void Bar(string path, number value, number max, number width)
         local ratio = 0
         if max > 0 then ratio = math.max(0, math.min(1, value/max)) end
-        local e = self:Ui("UIMyInfo/info_bottom/" .. path .. "/img_bar")
-        if isvalid(e) then e.UITransformComponent.RectSize = Vector2(500*ratio, 22) end
+        local e = self:Ui("StatusBar/" .. path .. "/Fill")
+        if isvalid(e) then e.UITransformComponent.RectSize = Vector2(width*ratio, e.UITransformComponent.RectSize.y) end
+    end
+
+    @ExecSpace("ClientOnly")
+    method table Split(string text, string sep)
+        -- keeps empty fields: "a~~b" -> {"a","","b"}
+        local out = {}
+        for v in string.gmatch(text .. sep, "([^" .. sep .. "]*)" .. sep) do out[#out+1] = v end
+        return out
     end
 
     @ExecSpace("ClientOnly")
@@ -1220,10 +1272,11 @@ script PlayerAttack extends AttackComponent
         if c.uiWired then return end
         c.uiWired = true
         c.uiCool = {}
+        c.uiNames = {}
         -- every click goes through the same server command path as the keyboard
         local keys = {Bag=11, Stat=18, Skill=12, Quest=22}
-        for name,key in pairs(keys) do self:OnClick("RPGButtons/Btn" .. name, function() self:HuntCommand(key) end) end
-        self:OnClick("RPGButtons/BtnMap", function()
+        for name,key in pairs(keys) do self:OnClick("StatusBar/Btn" .. name, function() self:HuntCommand(key) end) end
+        self:OnClick("StatusBar/BtnMap", function()
             local map = self:Ui("World_map")
             if isvalid(map) then map.Enable = not map.Enable self:PlacePin() end
         end)
@@ -1236,15 +1289,36 @@ script PlayerAttack extends AttackComponent
             end)
         end
         for i = 1,8 do
-            self:OnClick("SkillBar/Slot" .. i, function() self:HuntCommand(22+i) end)
-            self:OnClick("Inventory/InventoryPanel/Inventory_ScrollView/Item" .. i, function() self:HuntCommand(i) end)
+            self:OnClick("StatusBar/Slot" .. i, function() self:HuntCommand(22+i) end)
+            self:OnClick("SkillWin/Row" .. i, function() self:HuntCommand(i) end)
+            self:OnClick("SkillWin/Row" .. i .. "/Up", function() self:HuntCommand(30+i) end)
+            self:OnClick("ShopWin/Row" .. i, function() self:HuntCommand(i) end)
         end
+        for i = 1,4 do
+            self:OnClick("SkillWin/Tab" .. i, function() self:HuntCommand(38+i) end)
+            self:OnClick("ItemWin/Tab" .. i, function() self:HuntCommand(42+i) end)
+            self:OnClick("StatWin/Up" .. i, function() self:HuntCommand(i) end)
+        end
+        for i = 1,24 do
+            self:OnClick("ItemWin/Slot" .. i, function() self:HuntCommand(46+i) end)
+            -- classic tooltip: the hovered item's name goes in the info line under the grid
+            local slot = self:Ui("ItemWin/Slot" .. i)
+            if isvalid(slot) then
+                slot:ConnectEvent(ButtonStateChangeEvent, function(event)
+                    if event.state == ButtonState.Hover then self:SetText("ItemWin/Info", c.uiNames[i] or "")
+                    elseif event.state == ButtonState.Normal then self:SetText("ItemWin/Info", "") end
+                end)
+            end
+        end
+        for _,path in ipairs({"ItemWin/Next","SkillWin/Next","ShopWin/Next"}) do self:OnClick(path, function() self:HuntCommand(15) end) end
+        self:OnClick("StatWin/Batch", function() self:HuntCommand(21) end)
         for i = 0,3 do
-            self:OnClick("TalkPanel/chose" .. i, function() if c.uiChoices and c.uiChoices[i+1] then self:HuntCommand(c.uiChoices[i+1]) end end)
+            self:OnClick("TalkWin/Choice" .. i, function() if c.uiChoices and c.uiChoices[i+1] then self:HuntCommand(c.uiChoices[i+1]) end end)
         end
         -- B (16) closes any panel; the GM menu (4-7) toggles with G (17)
         local close = function() if c.uiPanel and c.uiPanel >= 4 and c.uiPanel <= 7 then self:HuntCommand(17) else self:HuntCommand(16) end end
-        for _,path in ipairs({"Inventory/CloseButton","InfoWindow/CloseButton","ShopUI/CloseButton"}) do self:OnClick(path, close) end
+        for _,name in ipairs({"ItemWin","SkillWin","StatWin","QuestWin","InfoWin","ShopWin"}) do self:OnClick(name .. "/Close", close) end
+        self:OnClick("TalkWin/Stop", close)
         _TimerService:SetTimerRepeat(function() self:TickCool() end, 0.1, 0.1)
     end
 
@@ -1252,7 +1326,7 @@ script PlayerAttack extends AttackComponent
     method void TickCool()
         local now = _UtilLogic.ElapsedSeconds
         for i = 1,8 do
-            local e = self:Ui("SkillBar/Slot" .. i .. "/Cool")
+            local e = self:Ui("StatusBar/Slot" .. i .. "/Cool")
             local cd = self._T.uiCool[i]
             if isvalid(e) then
                 local fill = 0
@@ -1281,55 +1355,122 @@ script PlayerAttack extends AttackComponent
         end
     end
 
+    @ExecSpace("ClientOnly")
+    method void FillItems(table rows, string meso)
+        local info = self:Split(rows[1] or "", "~")
+        local tab = tonumber(info[1]) or 1
+        for i = 1,4 do self:Paint("ItemWin/Tab" .. i, i == tab) end
+        self:SetText("ItemWin/Page", (info[2] or "1") .. " / " .. (info[3] or "1"))
+        self:SetText("ItemWin/Meso", meso)
+        for i = 1,24 do
+            local f = self:Split(rows[i+1] or "", "~")
+            local base = "ItemWin/Slot" .. i
+            self:SetIcon(base .. "/Icon", f[1] or "")
+            self:SetText(base .. "/Count", f[3] or "")
+            self:Show(base .. "/Equip", f[5] == "1")
+            local name = f[2] or ""
+            if (f[4] or "") ~= "" then name = name .. "   " .. f[4] end
+            self._T.uiNames[i] = name
+        end
+    end
+
+    @ExecSpace("ClientOnly")
+    method void FillSkills(table rows, integer id)
+        local info = self:Split(rows[1] or "", "~")
+        local tab = tonumber(info[1]) or 0
+        local tiers = tonumber(info[2]) or 0
+        for i = 1,4 do
+            self:Show("SkillWin/Tab" .. i, i <= math.max(1, tiers))
+            self:Paint("SkillWin/Tab" .. i, i == tab)
+        end
+        self:SetText("SkillWin/Sp", "SP   " .. (info[3] or "0"))
+        self:SetText("SkillWin/Page", (info[4] or "1") .. " / " .. (info[5] or "1"))
+        for i = 1,8 do
+            local f = self:Split(rows[i+1] or "", "~")
+            local base = "SkillWin/Row" .. i
+            local name = f[2] or ""
+            self:Show(base, name ~= "")
+            if name ~= "" then
+                self:SetIcon(base .. "/Icon", f[1] or "")
+                self:SetText(base .. "/Name", name)
+                self:SetText(base .. "/Level", "Lv. " .. (f[3] or "0") .. " / " .. (f[4] or "0"))
+                self:SetText(base .. "/Note", f[5] or "")
+                self:Show(base .. "/Up", f[6] == "1")
+            end
+        end
+        local hint = "스킬을 누르면 퀵슬롯 [" .. (info[6] or "1") .. "]에 등록   ·   M 슬롯 변경   ·   + SP 투자"
+        if tiers == 0 then hint = "전직 후 스킬을 배울 수 있습니다   ·   J 전직 안내"
+        elseif id == 9 then hint = "스킬이나 + 를 눌러 SP 투자   ·   M 투자 단위 +" .. (info[7] or "1") end
+        self:SetText("SkillWin/Hint", hint)
+    end
+
+    @ExecSpace("ClientOnly")
+    method void FillStats(table f, string level, string title)
+        local v = self:Split(f[1] or "", "~")
+        self:SetText("StatWin/NameValue", self.Entity.PlayerComponent.Nickname or "")
+        self:SetText("StatWin/JobValue", title)
+        self:SetText("StatWin/LevelValue", level)
+        self:SetText("StatWin/HpValue", v[6] or "")
+        self:SetText("StatWin/MpValue", v[7] or "")
+        for i = 1,4 do self:SetText("StatWin/Stat" .. i, v[i] or "") end
+        self:SetText("StatWin/Ap", "AP   " .. (v[5] or "0"))
+        self:SetText("StatWin/Batch/Label", "+" .. (v[11] or "1"))
+        for i = 1,4 do self:Show("StatWin/Up" .. i, (tonumber(v[5]) or 0) > 0) end
+        self:SetText("StatWin/Extra", "공격력   " .. (v[8] or "") .. "        치명타   " .. (v[9] or "") .. "%\n무기   " .. (v[10] or ""))
+    end
+
+    @ExecSpace("ClientOnly")
+    method void FillShop(table rows, string meso)
+        local info = self:Split(rows[1] or "", "~")
+        self:SetText("ShopWin/Page", (info[1] or "1") .. " / " .. (info[2] or "1"))
+        self:SetText("ShopWin/Meso", "보유 메소   " .. meso)
+        for i = 1,8 do
+            local f = self:Split(rows[i+1] or "", "~")
+            local base = "ShopWin/Row" .. i
+            local name = f[2] or ""
+            self:Show(base, name ~= "")
+            self:SetIcon(base .. "/Icon", f[1] or "")
+            self:SetText(base .. "/Name", name)
+            self:SetText(base .. "/Price", f[3] or "")
+        end
+    end
+
     @ExecSpace("Client")
     method void RenderDetails(string stats, string items)
         if self.Entity ~= _UserService.LocalPlayer then return end
         self:WireUi()
-        local f = {}
-        for v in string.gmatch(stats .. "\t", "([^\t]*)\t") do f[#f+1] = v end
-        local hp, maxHp, mp, maxMp, exp, need = tonumber(f[3]), tonumber(f[4]), tonumber(f[5]), tonumber(f[6]), tonumber(f[7]), tonumber(f[8])
-        self:SetText("UIMyInfo/info_top/text_level", "Lv. " .. f[1])
-        self:SetText("UIMyInfo/info_top/text_class", f[2])
-        self:SetText("UIMyInfo/info_top/text_name", self.Entity.PlayerComponent.Nickname or "")
-        self:Bar("Hp", hp, maxHp)
-        self:Bar("Mp", mp, maxMp)
-        self:SetText("UIMyInfo/info_bottom/Hp/text_value", hp .. " / " .. maxHp)
-        self:SetText("UIMyInfo/info_bottom/Mp/text_value", mp .. " / " .. maxMp)
+        local f = self:Split(stats, "\t")
+        local hp, maxHp, mp, maxMp, exp, need = tonumber(f[3]) or 0, tonumber(f[4]) or 0, tonumber(f[5]) or 0, tonumber(f[6]) or 0, tonumber(f[7]) or 0, tonumber(f[8]) or 0
+        self:SetText("StatusBar/Level", f[1] or "")
+        self:SetText("StatusBar/Job", f[2] or "")
+        self:SetText("StatusBar/Name", self.Entity.PlayerComponent.Nickname or "")
+        self:Bar("Hp", hp, maxHp, 326)
+        self:Bar("Mp", mp, maxMp, 326)
+        self:SetText("StatusBar/Hp/Text", "[" .. hp .. " / " .. maxHp .. "]")
+        self:SetText("StatusBar/Mp/Text", "[" .. mp .. " / " .. maxMp .. "]")
         if need > 0 then
-            self:Bar("Exp", exp, need)
-            self:SetText("UIMyInfo/info_bottom/Exp/text_value", exp .. " / " .. need .. "  (" .. string.format("%.2f", exp*100/need) .. "%)")
+            self:Bar("Exp", exp, need, 712)
+            self:SetText("StatusBar/Exp/Text", exp .. " / " .. need .. "   [" .. string.format("%.2f", exp*100/need) .. "%]")
         else
-            self:Bar("Exp", 1, 1)
-            self:SetText("UIMyInfo/info_bottom/Exp/text_value", "MAX")
+            self:Bar("Exp", 1, 1, 712)
+            self:SetText("StatusBar/Exp/Text", "MAX")
         end
-        self:SetText("Inventory/InventoryPanel/CoinPanel/coin_count", f[9])
         local now = _UtilLogic.ElapsedSeconds
-        local i = 0
-        for entry in string.gmatch((f[10] or "") .. "|", "([^|]*)|") do
-            i = i+1
-            if i > 8 then break end
-            local name, left, total = string.match(entry, "^(.*)~([%d%.]+)~([%d%.]+)$")
-            self:SetText("SkillBar/Slot" .. i .. "/Name", name or "")
-            local empty = self:Ui("SkillBar/Slot" .. i .. "/Empty")
-            if isvalid(empty) then empty.Enable = name == nil end
+        local slots = self:Split(f[10] or "", "|")
+        for i = 1,8 do
+            local icon, name, left, total = string.match(slots[i] or "", "^(%w*)~(.*)~([%d%.]+)~([%d%.]+)$")
+            self:SetIcon("StatusBar/Slot" .. i .. "/Icon", icon or "")
             self._T.uiCool[i] = {finish = now + (tonumber(left) or 0), total = tonumber(total) or 0}
         end
         self:TickCool()
-        local cards = {}
-        for entry in string.gmatch(items,"[^|]+") do cards[#cards+1] = entry end
-        for n = 1,8 do
-            local base = "Inventory/InventoryPanel/Inventory_ScrollView/Item" .. n
-            local slot = self:Ui(base)
-            if isvalid(slot) then
-                slot.Enable = cards[n] ~= nil
-                if cards[n] then
-                    local icon = self:Ui(base .. "/Icon")
-                    if isvalid(icon) then icon.SpriteGUIRendererComponent.ImageRUID = string.sub(cards[n],1,32) end
-                    self:SetText(base .. "/Name", string.sub(cards[n],33))
-                    self:SetText(base .. "/Count", "")
-                end
-            end
-        end
+        local id = tonumber(f[11]) or 0
+        local rows = self:Split(items, "|")
+        if id == 1 then self:FillItems(rows, f[9] or "0")
+        elseif id == 2 or id == 9 then self:FillSkills(rows, id)
+        elseif id == 8 then self:FillStats(rows, f[1] or "", f[2] or "")
+        elseif id == 12 then self:FillShop(rows, f[9] or "0")
+        elseif id == 10 then self:SetIcon("TalkWin/Portrait", f[12] or "") end
+        if id == 3 then self:SetIcon("TalkWin/Portrait", "") end
     end
 
     @ExecSpace("ClientOnly")
@@ -1351,44 +1492,48 @@ script PlayerAttack extends AttackComponent
         body = body or ""
         local window = ""
         if panel ~= "" then
-            if id == 1 then window = "Inventory"
-            elseif id == 12 then window = "ShopUI"
-            elseif id == 3 or id == 10 then window = "TalkPanel"
-            else window = "InfoWindow" end
+            if id == 1 then window = "ItemWin"
+            elseif id == 2 or id == 9 then window = "SkillWin"
+            elseif id == 8 then window = "StatWin"
+            elseif id == 11 then window = "QuestWin"
+            elseif id == 12 then window = "ShopWin"
+            elseif id == 3 or id == 10 then window = "TalkWin"
+            else window = "InfoWin" end
         end
-        for _,name in ipairs({"Inventory","ShopUI","TalkPanel","InfoWindow"}) do
-            local e = self:Ui(name)
-            if isvalid(e) then e.Enable = name == window end
-        end
-        if window == "Inventory" then
-            -- "가방 · 전체 1/1     T 분류 ..." : the tab and page go in the title, the key help in the hint
-            local title, keys = string.match(head, "^(.-)%s%s%s%s%s+(.*)$")
-            self:SetText("Inventory/InventoryPanel/Title", title or head)
-            self:SetText("Inventory/InventoryPanel/Hint", self:Tidy((keys or "") .. "\n" .. body))
-        elseif window == "ShopUI" then
-            self:SetText("ShopUI/Title_1", head)
-            self:SetText("ShopUI/Rows", body)
-        elseif window == "InfoWindow" then
-            self:SetText("InfoWindow/Title", head)
-            self:SetText("InfoWindow/QuestDescription", body)
-        elseif window == "TalkPanel" then
-            -- "[n] label" options become the choice buttons; the text keeps them when more than 4
+        for _,name in ipairs({"ItemWin","SkillWin","StatWin","QuestWin","ShopWin","TalkWin","InfoWin"}) do self:Show(name, name == window) end
+        if window == "InfoWin" then
+            self:SetText("InfoWin/Title", head)
+            self:SetText("InfoWin/Body", body)
+        elseif window == "QuestWin" then
+            -- "퀘스트 · 진행 중 n개 · L 닫기": the count goes on the tab
+            local count = string.match(head, "진행 중 %d+개") or "진행 중"
+            self:SetText("QuestWin/Tab1/Label", count)
+            self:SetText("QuestWin/Body", self:Tidy(body))
+        elseif window == "ShopWin" then
+            local npc = string.match(head, "^(.-)%s+·") or head
+            self:SetText("ShopWin/Title", "상점   ·   " .. npc)
+        elseif window == "TalkWin" then
+            -- "NPC · quest" head: the NPC name goes under the portrait; "[n] label" options become buttons
+            local npc, rest = string.match(head, "^(.-)%s+·%s+(.*)$")
+            if id == 3 then npc, rest = "전직 안내", head end
+            if npc == nil then npc, rest = head, "" end
             local options = {}
             for n, label in string.gmatch(body, "%[(%d)%]%s*([^%[\n]+)") do
                 local trimmed = string.gsub(label, "%s+$", "")
                 options[#options+1] = {key = tonumber(n), label = trimmed}
             end
             if #options <= 4 then body = string.gsub(body, "%[%d%][^\n]*", "") end
-            self:SetText("TalkPanel/Name", head)
-            self:SetText("TalkPanel/Text", self:Tidy(body))
+            body = string.gsub(body, "K 닫기", "")
+            if rest ~= "" then body = rest .. "\n\n" .. body end
+            self:SetText("TalkWin/NpcName", npc)
+            self:SetText("TalkWin/Text", self:Tidy(body))
             c.uiChoices = {}
             for i = 0,3 do
                 local option = #options <= 4 and options[i+1] or nil
-                local button = self:Ui("TalkPanel/chose" .. i)
-                if isvalid(button) then button.Enable = option ~= nil end
+                self:Show("TalkWin/Choice" .. i, option ~= nil)
                 if option then
                     c.uiChoices[i+1] = option.key
-                    self:SetText("TalkPanel/chose" .. i .. "/UIText", option.label)
+                    self:SetText("TalkWin/Choice" .. i .. "/Label", option.label)
                 end
             end
         end
@@ -1397,16 +1542,31 @@ script PlayerAttack extends AttackComponent
     @ExecSpace("Server")
     method void HuntCommand(integer key)
         -- Keys: 1-8 digits, 9 Z, 10 J, 11 I, 12 K, 13 Q, 14 W, 15 N, 16 B, 17 G, 18 S, 19 P, 20 T, 21 M, 22 L,
-        -- 23-30 quickslot 1-8 clicked on screen (casts whatever panel is open).
+        -- 23-30 quickslot 1-8 clicked on screen (casts whatever panel is open), 31-38 skill window + (SP) on row 1-8,
+        -- 39-42 skill tier tab 1-4, 43-46 item tab 1-4, 47-70 item slot 1-24 clicked.
         if not self.Admitted or not self.Ready or senderUserId ~= self.Entity.PlayerComponent.UserId then return end
         local t = self._T
         local now = _UtilLogic.ElapsedSeconds
-        if key < 1 or key > 30 or now < (t.command or 0) then return end
+        if key < 1 or key > 70 or now < (t.command or 0) then return end
         t.command = now+0.1
         local skill = self.Entity.PlayerSkill
         local quest = self.Entity.PlayerQuest
         local panel = t.panel
-        if key >= 23 then
+        if key >= 47 then
+            if panel == 1 then self:UseSlot(key-46) end
+        elseif key >= 43 then
+            if panel == 1 then
+                t.tab = key-42
+                t.page = 0
+            end
+        elseif key >= 39 then
+            if panel == 2 or panel == 9 then
+                t.skillTab = key-38
+                t.page = 0
+            end
+        elseif key >= 31 then
+            if (panel == 2 or panel == 9) and isvalid(skill) then skill:Invest(key-30) end
+        elseif key >= 23 then
             if isvalid(skill) then skill:CastSlot(key-22) end
         elseif key == 17 or (panel >= 4 and panel <= 7) then
             self:TestKey(key)

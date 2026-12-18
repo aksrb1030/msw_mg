@@ -34,7 +34,7 @@ assert c['CanvasGroupComponent']['GroupAlpha']==1
 assert counts['sign']==98
 print('Runtime scene contracts:',dict(counts),'and the key-hint line anchor OK')
 
-# ported Maple UI (tools/port_ui.py): entity format, layout cache, start state, click targets
+# classic Maple UI (tools/port_ui.py): entity format, layout cache, start state, click targets
 by={e['path']:e for e in ents}
 assert len({e['id'] for e in ents})==len(ents),'duplicate entity id'
 assert not [p for p in by if p.startswith(G+'Hunt') and p!=G+'HuntStatus'],'retired Hunt* entity left'
@@ -55,21 +55,30 @@ for e in ents:
             want=(tr['AnchorsMin'][a]-pt['Pivot'][a])*pt['RectSize'][a]+tr['anchoredPosition'][a]
             assert abs(tr['Position'][a]-want)<.01,('stale Position',e['path'],a)
         assert tr['AlignmentOption']==align[(tr['AnchorsMin']['x'],tr['AnchorsMin']['y'])],('AlignmentOption',e['path'])
-for name in ('UIMyInfo','SkillBar','RPGButtons'):assert by[G+name]['jsonString']['enable'],name
-for name in ('Inventory','InfoWindow','ShopUI','TalkPanel','World_map'):assert not by[G+name]['jsonString']['enable'],name
-clicks=[G+'RPGButtons/Btn'+n for n in ('Bag','Stat','Skill','Quest','Map')]
-clicks+=[G+'SkillBar/Slot%d'%i for i in range(1,9)]+[G+'Inventory/InventoryPanel/Inventory_ScrollView/Item%d'%i for i in range(1,9)]
-clicks+=[G+'TalkPanel/chose%d'%i for i in range(4)]+[G+n+'/CloseButton' for n in ('Inventory','InfoWindow','ShopUI')]+[G+'World_map/btn_close']
+for name in ('StatusBar',):assert by[G+name]['jsonString']['enable'],name
+wins=('ItemWin','SkillWin','StatWin','QuestWin','InfoWin','ShopWin','TalkWin')
+for name in wins+('World_map',):assert not by[G+name]['jsonString']['enable'],name
+clicks=[G+'StatusBar/Btn'+n for n in ('Bag','Stat','Skill','Quest','Map')]+[G+'StatusBar/Slot%d'%i for i in range(1,9)]
+clicks+=[G+'ItemWin/Slot%d'%i for i in range(1,25)]+[G+'%s/Tab%d'%(w,i) for w in ('ItemWin','SkillWin') for i in range(1,5)]
+clicks+=[G+'SkillWin/Row%d'%i for i in range(1,9)]+[G+'SkillWin/Row%d/Up'%i for i in range(1,9)]+[G+'ShopWin/Row%d'%i for i in range(1,9)]
+clicks+=[G+'StatWin/Up%d'%i for i in range(1,5)]+[G+'StatWin/Batch']+[G+w+'/Next' for w in ('ItemWin','SkillWin','ShopWin')]
+clicks+=[G+'TalkWin/Choice%d'%i for i in range(4)]+[G+'TalkWin/Stop']+[G+w+'/Close' for w in wins if w!='TalkWin']+[G+'World_map/btn_close']
 clicks+=[G+'World_map/img_world_map/'+n for n in ('헤네시스','리스항구','엘리니아','페리온','커닝시티','슬리피우드')]
 buttons={p for p in ui if 'ButtonComponent' in ui[p]}
 assert not [p for p in clicks if p not in buttons],[p for p in clicks if p not in buttons]
 for p,c in ui.items():
     if p not in buttons and any(p.startswith(b+'/') for b in clicks) and 'SpriteGUIRendererComponent' in c:
         assert not c['SpriteGUIRendererComponent']['RaycastTarget'],('child blocks its button',p)
-for bar in ('Hp','Mp','Exp'):
-    tr=ui[G+'UIMyInfo/info_bottom/%s/img_bar'%bar]['UITransformComponent']
-    assert tr['Pivot']['x']==0 and tr['RectSize']['x']==500,bar  # PlayerAttack:Bar scales width from 500 at the left edge
+    # an icon with no RUID yet would draw a white box: icons start hidden and RenderDetails shows them
+    if p.endswith('/Icon') and p.startswith((G+'StatusBar/',G+'ItemWin/',G+'SkillWin/',G+'ShopWin/')) or p==G+'TalkWin/Portrait':
+        assert not by[p]['jsonString']['enable'],('icon visible before it has a sprite',p)
+for bar,width in (('Hp',326),('Mp',326),('Exp',712)):
+    tr=ui[G+'StatusBar/%s/Fill'%bar]['UITransformComponent']
+    assert tr['Pivot']['x']==0 and tr['RectSize']['x']==width,bar  # PlayerAttack:Bar scales the fill width from its left edge
 for i in range(1,9):
-    cool=ui[G+'SkillBar/Slot%d/Cool'%i]['SpriteGUIRendererComponent']
+    cool=ui[G+'StatusBar/Slot%d/Cool'%i]['SpriteGUIRendererComponent']
     assert cool['Type']==3 and cool['FillAmount']==0 and not cool['RaycastTarget']
-print(f'Maple UI: {len(ents)} entities, {len(clicks)} click targets, bars, cooldown overlays and start state OK')
+import csv
+skills=list(csv.DictReader(open(world/'RootDesk/MyDesk/ClassSkills.csv',encoding='utf-8')))
+assert all(len(r['Icon'])==32 for r in skills),'skill without an icon RUID'
+print(f'Classic UI: {len(ents)} entities, {len(clicks)} click targets, bars, cooldown overlays, hidden icons, {len(skills)} skill icons and start state OK')

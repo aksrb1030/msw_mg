@@ -1,12 +1,10 @@
-"""Port the Maple-style UI from the old 빅토리아_RPG workspace into world/ui/DefaultGroup.ui.
+"""Build the classic (pre-Big-Bang) MapleStory UI into world/ui/DefaultGroup.ui.
 
-Re-runnable: removes everything it added before (and the old Hunt* gauge/slot/panel entities),
-then copies the source subtrees again. The source workspace is only read.
-Old driver scripts (UserStateUI, UIOpenBtn, UIInventory, ShopUI ...) are stripped: every window is
-driven by PlayerAttack:RenderHunt/RenderDetails from the server's panel state instead.
-Left out on purpose: GoneHired/PlayerInfoUI (hire contract), ChangePlatform, YoutubePlayerGUI,
-PlaySetting/CheckDia (delete-all-data), Equipment (only a weapon slot exists; shown in the S window),
-ItemTextBox tooltip, inventory drop/sell dialogs.
+Re-runnable: removes every root it owns (and the retired roots of earlier versions), then builds them again.
+Classic window art (ui/uiwindow.img, statusbar.img) is not in the MSW resource library, so frames, tabs,
+gauges and slots are plain color boxes in the classic palette; icons, the close button and NPC portraits are
+official library RUIDs. The world map is copied from the old 빅토리아_RPG workspace (read only).
+Every window is driven by PlayerAttack:RenderHunt/RenderDetails from the server's panel state.
 """
 import copy, json, os, uuid
 from pathlib import Path
@@ -15,13 +13,18 @@ SRC = Path(os.path.expanduser('~/msw/workspaces/빅토리아_RPG/ui'))
 DST = Path(__file__).resolve().parents[1] / 'world/ui/DefaultGroup.ui'
 G = '/ui/DefaultGroup'
 NS = uuid.UUID('6c1e3f0a-9d1b-4f43-9a3e-1b0d7c2a5e11')
-# roots this tool owns in the destination (removed and rebuilt on every run)
-OWNED = ['UIMyInfo', 'RPGButtons', 'SkillBar', 'Inventory', 'InfoWindow', 'ShopUI', 'TalkPanel', 'World_map']
-RETIRED = ['HuntPanel'] + [f'Hunt{k}{i}' for k in ('Track', 'Fill') for i in (1, 2, 3)] + \
-          [f'Hunt{k}{i}' for k in ('Slot', 'Icon') for i in range(1, 9)]
+OWNED = ['StatusBar', 'ItemWin', 'SkillWin', 'StatWin', 'QuestWin', 'InfoWin', 'ShopWin', 'TalkWin', 'World_map']
+RETIRED = ['UIMyInfo', 'RPGButtons', 'SkillBar', 'Inventory', 'InfoWindow', 'ShopUI', 'TalkPanel', 'HuntPanel'] + \
+          [f'Hunt{k}{i}' for k in ('Track', 'Fill') for i in (1, 2, 3)] + [f'Hunt{k}{i}' for k in ('Slot', 'Icon') for i in range(1, 9)]
 TOWNS = ['헤네시스', '리스항구', '엘리니아', '페리온', '커닝시티', '슬리피우드']
-# AlignmentOption preset per anchor point (matches the editor's values in the source workspace)
 ALIGN = {(0.5, 0.5): 0, (0, 0.5): 1, (1, 0.5): 2, (0.5, 1): 3, (0, 1): 4, (1, 1): 5, (0.5, 0): 6, (0, 0): 7, (1, 0): 8}
+CLOSE = '6fe28054744647e89038b10e0eb5c325'   # ui/basic.img BtClose3/normal/0
+COOL = '3e9d52ed52d64794bbd6f72bab8ee3d9'    # round fill sprite used by the radial cooldown overlay
+# classic palette
+BORDER, BODY, TITLEBAR = (0.20, 0.22, 0.27, 1), (0.84, 0.85, 0.88, 1), (0.30, 0.38, 0.56, 1)
+PANEL, SLOT, TAB_OFF = (0.97, 0.97, 0.95, 1), (0.88, 0.89, 0.92, 1), (0.55, 0.62, 0.76, 1)
+BTN, CREAM, DARK, WHITE = (0.98, 0.73, 0.25, 1), (1, 0.97, 0.85, 1), (0.15, 0.15, 0.18, 1), (1, 1, 1, 1)
+BTN_TEXT, BLUE_TEXT, GREY_TEXT = (0.30, 0.17, 0.04, 1), (0.16, 0.28, 0.55, 1), (0.42, 0.43, 0.47, 1)
 
 
 def load(name):
@@ -35,12 +38,7 @@ def comp(e, kind):
     return None
 
 
-def names(e):
-    e['componentNames'] = ','.join(c['@type'] for c in e['jsonString']['@components'])
-
-
-def subtree(src, root):
-    return [copy.deepcopy(e) for p, e in src.items() if p == root or p.startswith(root + '/')]
+def names(e): e['componentNames'] = ','.join(c['@type'] for c in e['jsonString']['@components'])
 
 
 def rehome(ents, old, new):
@@ -78,21 +76,6 @@ def place(ents):
             t['Position'][a] = (t['AnchorsMin'][a] - pt['Pivot'][a]) * pt['RectSize'][a] + t['anchoredPosition'][a]
 
 
-def text(e, value=None, size=None, color=None, align=None, bold=None, fit=None):
-    c = comp(e, 'TextComponent')
-    if fit: c['SizeFit'] = True; c['MinSize'] = 10
-    if value is not None: c['Text'] = value
-    if size is not None: c['FontSize'] = size; c['MaxSize'] = max(c.get('MaxSize', size), size)
-    if color is not None: c['FontColor'] = dict(zip('rgba', color))
-    if align is not None: c['Alignment'] = align
-    if bold is not None: c['Bold'] = bold
-
-
-def clone(template, path):
-    e = copy.deepcopy(template)
-    return rehome([e], e['path'], path)[0]
-
-
 def enable(e, on): e['jsonString']['enable'] = on; e['jsonString']['visible'] = True
 
 
@@ -103,112 +86,190 @@ def img(e, ruid, color=None):
 
 
 def main():
-    dflt, shop, ui = load('DefaultGroup.ui'), load('ShopGroup.ui'), load('UIGroup.ui')
-    S = G  # the source DefaultGroup uses the same prefix
-    button = comp(dflt[S + '/RPGButtons/btn_inventory'], 'ButtonComponent')
-    LABEL = dflt[S + '/UIMyInfo/info_top/text_level']          # white bold outlined text
-    BODY = dflt[S + '/QuestInfo/QuestDescription']              # dark body text
-    new = []
+    dflt = load('DefaultGroup.ui')
+    S = G
+    BUTTON = comp(dflt[S + '/RPGButtons/btn_inventory'], 'ButtonComponent')
+    LABEL = dflt[S + '/UIMyInfo/info_top/text_level']                 # uitext entity
+    SPRITE = dflt[S + '/ItemQuickSlot/slot_01/icon_plus']             # uisprite entity
+    new, order = [], {}
 
-    def label(path, anchor, pos, size, value, fs, color=None, align=4, outline=True):
-        n = clone(LABEL, path); rect(n, anchor, pos, size); text(n, value, fs, color, align, True, fit=True)
-        comp(n, 'TextComponent')['UseOutLine'] = outline; img(n, None); new.append(n)
-        return n
-
-    # --- bottom status bar: level / class / name / HP MP EXP
-    new += rehome(subtree(dflt, S + '/UIMyInfo'), S + '/UIMyInfo', G + '/UIMyInfo')
-
-    # --- skill quickslots 1-8 (ItemQuickSlot look) with a radial cooldown overlay
-    bar = rehome(subtree(dflt, S + '/ItemQuickSlot'), S + '/ItemQuickSlot', G + '/SkillBar')
-    root = bar[0]
-    slot = next(e for e in bar if e['path'].endswith('slot_01'))
-    plus = next(e for e in bar if e['path'].endswith('slot_01/icon_plus'))
-    enable(root, True); rect(root, (1, 0), (-330, 262), (8 * 76 + 8, 88)); new.append(root)
-    for i in range(1, 9):
-        p = f'{G}/SkillBar/Slot{i}'
-        s = clone(slot, p); rect(s, (0, 0.5), (42 + 76 * (i - 1), 0), (72, 72)); img(s, comp(slot, 'SpriteGUIRendererComponent')['ImageRUID']['DataId'], (0.12, 0.12, 0.18, 0.8)); new.append(s)
-        q = clone(plus, p + '/Empty'); rect(q, (0.5, 0.5), (0, 0), (28, 28)); new.append(q)
-        label(p + '/Name', (0.5, 0.5), (0, -4), (70, 56), '', 15)
-        c = clone(plus, p + '/Cool'); rect(c, (0.5, 0.5), (0, 0), (72, 72))
-        img(c, '3e9d52ed52d64794bbd6f72bab8ee3d9', (0, 0, 0, 0.6))
-        comp(c, 'SpriteGUIRendererComponent').update(Type=3, FillMethod=4, FillOrigin=2, FillAmount=0.0, RaycastTarget=False)
-        new.append(c)
-        label(p + '/Key', (0, 1), (14, -12), (24, 24), str(i), 16, (1, 0.9, 0.4, 1))
-
-    # --- menu buttons, bottom right
-    btns = rehome(subtree(dflt, S + '/RPGButtons'), S + '/RPGButtons', G + '/RPGButtons')
-    by = {'/'.join(e['path'].split('/')[-2:]): e for e in btns}
-    root = btns[0]; rect(root, (1, 0), (-262, 64), (5 * 92 + 12, 100)); new.append(root)
-    base = by['RPGButtons/btn_inventory']
-    menu = [('Bag', 'btn_inventory/icon_inventory', '가방 I'), ('Stat', 'btn_myinfo/icon_myinfo', '능력치 S'),
-            ('Skill', 'btn_setting/icon_myinfo', '스킬 K'), ('Quest', None, '퀘스트 L'), ('Map', 'btn_worldMap/icon_myinfo', '월드맵')]
-    for i, (name, icon, caption) in enumerate(menu):
-        p = f'{G}/RPGButtons/Btn{name}'
-        b = clone(base, p); rect(b, (0, 0.5), (52 + 92 * i, 4), (84, 86)); new.append(b)
-        if icon:
-            ic = clone(by[icon], p + '/Icon'); rect(ic, (0.5, 0.5), (0, 8), (50, 54))
-            comp(ic, 'SpriteGUIRendererComponent')['RaycastTarget'] = False; new.append(ic)
+    def add(template, path, xywh, color=None, ruid='', root=None):
+        """xywh = top-left x, y (down), width, height inside the parent; root = (anchor, pos, size) for window roots"""
+        e = copy.deepcopy(template)
+        rehome([e], e['path'], path)
+        if root: rect(e, root[0], root[1], root[2])
         else:
-            label(p + '/Icon', (0.5, 0.5), (0, 8), (50, 54), '!', 40, (1, 0.85, 0.2, 1))
-        label(p + '/Label', (0.5, 0), (0, 14), (90, 26), caption, 16)
-
-    # Windows keep the source layout (their children use stretch anchors); only content changes.
-    # --- inventory window: frame, title, meso, 8 item cards
-    inv = rehome(subtree(dflt, S + '/Inventory'), S + '/Inventory', G + '/Inventory')
-    drop = ('/CheckDrop', '/CheckSell', '/ModeBtn', '/SortButton', '/item_slot')
-    tmpl = {e['path'].rsplit('/', 1)[1]: e for e in inv if '/item_slot' in e['path']}
-    for e in inv:
-        if any(d in e['path'] for d in drop) or e['path'].endswith('/InventoryPanel/Scroll'): continue
-        if e['path'] == G + '/Inventory':  # source backdrop sat mid-screen and the panel hung 60px off the left edge
-            enable(e, False); img(e, None); rect(e, (0.5, 0.5), (103, -10), (717, 1031))
-        if e['path'].endswith('/Title'): text(e, '인벤토리', None, None, None, None, fit=True)
-        if e['path'].endswith('/coin_count'): text(e, '0')
-        if e['path'].endswith('/Inventory_ScrollView'):  # 4 wider cells so each card has room for its name
-            comp(e, 'ScrollLayoutGroupComponent').update(CellSize={'x': 150.0, 'y': 175.0}, ConstraintCount=4, GridSpacing={'x': 12.0, 'y': 12.0})
+            x, y, w, h = xywh
+            rect(e, (0, 1), (x, -y), (w, h), (0, 1))
+        img(e, ruid, color or (1, 1, 1, 0))
+        enable(e, True)
+        parent = path.rsplit('/', 1)[0]
+        e['jsonString']['displayOrder'] = order[parent] = order.get(parent, -1) + 1
         new.append(e)
-    view = G + '/Inventory/InventoryPanel/Inventory_ScrollView'
+        return e
+
+    def box(path, xywh, color, ruid='', button=False, root=None):
+        e = add(SPRITE, path, xywh, color, ruid, root)
+        sp = comp(e, 'SpriteGUIRendererComponent'); sp['RaycastTarget'] = button; sp['Type'] = 0
+        if button: e['jsonString']['@components'].append(copy.deepcopy(BUTTON)); names(e)
+        return e
+
+    def label(path, xywh, value, fs, color=DARK, align=3, bold=False, outline=False):
+        e = add(LABEL, path, xywh)
+        c = comp(e, 'TextComponent')
+        c.update(Text=value, FontSize=fs, MaxSize=fs, MinSize=10, SizeFit=False,  # SizeFit shrinks the rect to the text at its pivot
+                 Alignment=align, Bold=bold, UseOutLine=outline,
+                 FontColor=dict(zip('rgba', color)), Padding={'left': 2, 'right': 2, 'top': 0, 'bottom': 0})
+        if outline: c.update(OutlineColor={'r': 0, 'g': 0, 'b': 0, 'a': 1}, OutlineWidth=1.0, OutlineDistance={'x': 1.0, 'y': -1.0})
+        comp(e, 'SpriteGUIRendererComponent')['RaycastTarget'] = False
+        return e
+
+    def button(path, xywh, caption, fs=18, color=BTN, text=BTN_TEXT):
+        e = box(path, xywh, color, button=True)
+        label(path + '/Label', (0, 0, xywh[2], xywh[3]), caption, fs, text, 4, True)
+        return e
+
+    def window(name, anchor, pos, size, title):
+        w, h = size
+        root = box(f'{G}/{name}', None, BORDER, root=(anchor, pos, size)); enable(root, False)
+        comp(root, 'SpriteGUIRendererComponent')['RaycastTarget'] = True   # clicks on a window never fall through
+        box(f'{G}/{name}/Back', (3, 3, w - 6, h - 6), BODY)
+        box(f'{G}/{name}/TitleBar', (3, 3, w - 6, 38), TITLEBAR)
+        label(f'{G}/{name}/Title', (16, 5, w - 80, 34), title, 20, WHITE, 3, True)
+        box(f'{G}/{name}/Close', (w - 38, 8, 28, 28), WHITE, CLOSE, button=True)
+        return f'{G}/{name}'
+
+    def tabs(win, captions, y, width, gap=4):
+        for i, cap in enumerate(captions):
+            t = box(f'{win}/Tab{i + 1}', (12 + i * (width + gap), y, width, 30), PANEL if i == 0 else TAB_OFF, button=True)
+            label(f'{win}/Tab{i + 1}/Label', (0, 0, width, 30), cap, 16, DARK, 4, True)
+
+    # ---------------- status bar: level, job/name, HP MP EXP, menu buttons, 8 quickslots
+    bar = box(f'{G}/StatusBar', None, (0.13, 0.14, 0.17, 0.96), root=((0.5, 0), (0, 48), (1920, 96)))
+    comp(bar, 'SpriteGUIRendererComponent')['RaycastTarget'] = True
+    B = f'{G}/StatusBar'
+    box(B + '/Edge', (0, 0, 1920, 3), (0.62, 0.64, 0.70, 1))
+    box(B + '/LevelBox', (12, 10, 150, 76), (0.07, 0.08, 0.10, 1))
+    label(B + '/LevelTag', (20, 12, 60, 24), 'LV.', 16, (1, 0.84, 0.22, 1), 3, True)
+    label(B + '/Level', (20, 32, 136, 50), '1', 38, (1, 0.84, 0.22, 1), 5, True, True)
+    label(B + '/Job', (172, 14, 220, 32), '', 20, WHITE, 3, True)
+    label(B + '/Name', (172, 50, 220, 30), '', 18, (0.80, 0.86, 1, 1), 3)
+    for name, x, y, w, color, tag in (('Hp', 446, 14, 330, (0.93, 0.18, 0.18, 1), 'HP'), ('Mp', 842, 14, 330, (0.22, 0.47, 0.96, 1), 'MP'),
+                                      ('Exp', 456, 54, 716, (0.98, 0.82, 0.20, 1), 'EXP')):
+        label(f'{B}/{name}Tag', (x - 54, y, 50, 30), tag, 17, (1, 0.9, 0.5, 1), 5, True)
+        box(f'{B}/{name}', (x, y + 2, w, 26), (0.04, 0.04, 0.06, 1))
+        f = box(f'{B}/{name}/Fill', (2, 2, w - 4, 22), color)
+        label(f'{B}/{name}/Text', (0, 0, w, 26), '', 16, WHITE, 4, True, True)
+    for i, (name, caption) in enumerate((('Bag', '아이템 (I)'), ('Stat', '능력치 (S)'), ('Skill', '스킬 (K)'), ('Quest', '퀘스트 (L)'), ('Map', '월드맵'))):
+        button(f'{B}/Btn{name}', (1196 + i * 100, 18, 94, 60), caption, 17)
+    box(B + '/QuickBox', (1704, 2, 212, 92), (0.07, 0.08, 0.10, 1))
     for i in range(8):
-        p = f'{view}/Item{i + 1}'
-        s = clone(tmpl['item_slot'], p); enable(s, False); img(s, None, (0, 0, 0, 0)); new.append(s)
-        ic = clone(tmpl['img_slot'], p + '/Icon'); rect(ic, (0.5, 1), (0, -50), (96, 96))
-        comp(ic, 'SpriteGUIRendererComponent')['RaycastTarget'] = False; new.append(ic)
-        label(p + '/Name', (0.5, 0), (0, 36), (150, 70), '', 17)
-        label(p + '/Count', (1, 1), (-30, -86), (60, 26), '', 18, None, 5)
-    hint = clone(LABEL, G + '/Inventory/InventoryPanel/Hint'); rect(hint, (0.5, 0), (0, 70), (660, 90))
-    text(hint, '', 20, None, 4, False, fit=True); img(hint, None); new.append(hint)
+        r, cidx = divmod(i, 4)
+        p = f'{B}/Slot{i + 1}'
+        box(p, (1712 + cidx * 50, 4 + r * 46, 44, 44), (0.30, 0.32, 0.38, 1), button=True)
+        icon = box(p + '/Icon', (4, 4, 36, 36), WHITE); enable(icon, False)
+        c = box(p + '/Cool', (0, 0, 44, 44), (0, 0, 0, 0.6), COOL)
+        comp(c, 'SpriteGUIRendererComponent').update(Type=3, FillMethod=4, FillOrigin=2, FillAmount=0.0)
+        label(p + '/Key', (1, 0, 16, 16), str(i + 1), 13, (1, 0.9, 0.4, 1), 0, True, True)
 
-    # --- generic text window (skills, SP, stats, quest log, GM, guide) from the QuestInfo frame:
-    #     title where the source title was, the body across the description + text areas
-    for e in rehome(subtree(dflt, S + '/QuestInfo'), S + '/QuestInfo', G + '/InfoWindow'):
-        n = e['path'][len(G + '/InfoWindow'):]
-        if n.startswith('/Quest') and n != '/QuestDescription' or n == '/UIText': continue
-        if n == '': enable(e, False)
-        if n == '/Title': rect(e, (0.5, 0.5), (-60, 371), (1000, 65)); text(e, '', None, None, 3, fit=True)
-        if n == '/QuestDescription': rect(e, (0.5, 0.5), (0, -20), (1150, 680)); text(e, '', 26, None, 0, fit=True)
-        new.append(e)
+    # ---------------- item window: 4 tabs, 4x6 slot grid, page, meso, hovered-item info
+    W = window('ItemWin', (1, 0.5), (-200, 60), (330, 644), '아이템')
+    tabs(W, ['전체', '장비', '소비', '기타'], 50, 74)
+    box(W + '/Grid', (10, 84, 310, 440), PANEL)
+    for i in range(24):
+        r, cidx = divmod(i, 4)
+        p = f'{W}/Slot{i + 1}'
+        box(p, (28 + cidx * 70, 96 + r * 70, 64, 64), SLOT, button=True)
+        icon = box(p + '/Icon', (6, 6, 52, 52), WHITE); enable(icon, False)
+        comp(icon, 'SpriteGUIRendererComponent')['PreserveSprite'] = 1
+        label(p + '/Count', (20, 42, 44, 22), '', 15, DARK, 8, True)
+        e = label(p + '/Equip', (2, 0, 22, 20), 'E', 14, (0.85, 0.1, 0.1, 1), 0, True); enable(e, False)
+    label(W + '/Page', (14, 532, 200, 28), '1 / 1', 16, DARK, 3, True)
+    button(W + '/Next', (240, 530, 80, 30), '다음 ▶', 15)
+    box(W + '/MesoBox', (10, 566, 310, 30), CREAM)
+    label(W + '/MesoTag', (16, 566, 80, 30), '메소', 16, (0.55, 0.40, 0.05, 1), 3, True)
+    label(W + '/Meso', (90, 566, 222, 30), '0', 17, DARK, 5, True)
+    label(W + '/Info', (10, 600, 310, 36), '', 15, BLUE_TEXT, 4, True)
 
-    # --- shop window (ShopGroup/ShopUI moved into DefaultGroup), rows as text over the list area
-    for e in rehome(subtree(shop, '/ui/ShopGroup/ShopUI'), '/ui/ShopGroup/ShopUI', G + '/ShopUI'):
-        if '/item_slot' in e['path'] or '/CheckBuy' in e['path']: continue
-        if e['path'] == G + '/ShopUI': enable(e, False)
-        if e['path'].endswith('/Title_1'): text(e, '상점', None, None, None, None, fit=True)
-        new.append(e)
-    rows = clone(LABEL, G + '/ShopUI/Rows'); rect(rows, (0.5, 0.5), (0, -40), (570, 830))
-    text(rows, '', 22, None, 0, False, fit=True); img(rows, None); new.append(rows)
+    # ---------------- skill window: tier tabs, SP, 8 skill rows (icon, name, level, note, + button)
+    W = window('SkillWin', (0.5, 0.5), (-300, 60), (480, 700), '스킬')
+    tabs(W, ['1차', '2차', '3차', '4차'], 50, 84)
+    box(W + '/SpBox', (12, 88, 456, 36), CREAM)
+    label(W + '/Sp', (22, 88, 150, 36), 'SP   0', 19, (0.55, 0.40, 0.05, 1), 3, True)
+    label(W + '/Page', (230, 88, 150, 36), '1 / 1', 16, DARK, 5, True)
+    button(W + '/Next', (390, 91, 74, 30), '다음 ▶', 15)
+    for i in range(8):
+        p = f'{W}/Row{i + 1}'
+        box(p, (12, 130 + i * 62, 456, 58), PANEL, button=True)
+        icon = box(p + '/Icon', (6, 5, 48, 48), WHITE); enable(icon, False)
+        label(p + '/Name', (62, 3, 330, 28), '', 18, DARK, 3, True)
+        label(p + '/Level', (62, 30, 120, 24), '', 15, BLUE_TEXT, 3, True)
+        label(p + '/Note', (184, 30, 216, 24), '', 14, GREY_TEXT, 3)
+        button(p + '/Up', (408, 12, 40, 34), '+', 22)
+    label(W + '/Hint', (12, 630, 456, 58), '', 15, DARK, 4)
 
-    # --- NPC talk panel (UIGroup/TalkPanel): source layout, up to 4 clickable choices
-    for e in rehome(subtree(ui, '/ui/UIGroup/TalkPanel'), '/ui/UIGroup/TalkPanel', G + '/TalkPanel'):
-        n = e['path'][len(G + '/TalkPanel'):]
-        if n == '/ChosePointer': continue
-        if n == '': enable(e, False); rect(e, (0.5, 0), (-35, 430), (1437, 200))  # source y200 sat on the status bar
-        elif n == '/Portrait': enable(e, False)  # no NPC portraits in the data yet
-        elif n in ('/Name', '/Text') or n.endswith('/UIText'): text(e, '', None, None, None, None, fit=True)
-        elif n.startswith('/chose'):
-            enable(e, False); e['jsonString']['@components'].append(copy.deepcopy(button)); names(e)
-        new.append(e)
+    # ---------------- stat window: character info, AP, STR/DEX/INT/LUK with + buttons
+    W = window('StatWin', (0, 0.5), (240, 60), (400, 560), '능력치')
+    box(W + '/InfoBox', (12, 50, 376, 172), PANEL)
+    for i, (key, cap) in enumerate((('Name', '이름'), ('Job', '직업'), ('Level', '레벨'), ('Hp', 'HP'), ('Mp', 'MP'))):
+        label(f'{W}/{key}Tag', (24, 56 + i * 32, 90, 30), cap, 17, BLUE_TEXT, 3, True)
+        label(f'{W}/{key}Value', (120, 56 + i * 32, 256, 30), '', 17, DARK, 3)
+    box(W + '/ApBox', (12, 230, 376, 38), CREAM)
+    label(W + '/Ap', (24, 230, 200, 38), 'AP   0', 19, (0.55, 0.40, 0.05, 1), 3, True)
+    button(W + '/Batch', (300, 234, 80, 30), '+1', 16)
+    box(W + '/StatBox', (12, 276, 376, 170), PANEL)
+    for i, (cap, desc) in enumerate((('STR', '최대 HP'), ('DEX', '피해 감소'), ('INT', '최대 MP'), ('LUK', '치명타'))):
+        y = 284 + i * 40
+        label(f'{W}/Stat{i + 1}Tag', (24, y, 70, 32), cap, 18, BLUE_TEXT, 3, True)
+        label(f'{W}/Stat{i + 1}', (100, y, 90, 32), '', 18, DARK, 3, True)
+        label(f'{W}/Stat{i + 1}Desc', (190, y, 140, 32), desc, 14, GREY_TEXT, 3)
+        button(f'{W}/Up{i + 1}', (336, y + 1, 40, 30), '+', 20)
+    box(W + '/ExtraBox', (12, 454, 376, 94), PANEL)
+    label(W + '/Extra', (22, 458, 356, 86), '', 16, DARK, 3)
 
-    # --- world map: towns clickable (VisitTown), other pins display only, icon_pin = current map
-    for e in rehome(subtree(dflt, S + '/World_map'), S + '/World_map', G + '/World_map'):
+    # ---------------- quest window: progress tab + quest list
+    W = window('QuestWin', (0, 0.5), (300, 60), (560, 600), '퀘스트')
+    tabs(W, ['진행 중'], 50, 160)
+    box(W + '/List', (12, 84, 536, 504), PANEL)
+    label(W + '/Body', (24, 92, 512, 488), '', 18, DARK, 0)
+
+    # ---------------- generic text window (GM tools)
+    W = window('InfoWin', (0.5, 0.5), (0, 60), (900, 640), '')
+    box(W + '/Panel', (12, 50, 876, 578), PANEL)
+    label(W + '/Body', (24, 58, 852, 562), '', 20, DARK, 0)
+
+    # ---------------- shop window: 7 goods + sell-all row, page, meso
+    W = window('ShopWin', (0.5, 0.5), (0, 40), (600, 700), '상점')
+    label(W + '/Page', (14, 50, 200, 34), '1 / 1', 16, DARK, 3, True)
+    button(W + '/Next', (506, 52, 82, 30), '다음 ▶', 15)
+    for i in range(8):
+        p = f'{W}/Row{i + 1}'
+        box(p, (12, 90 + i * 66, 576, 62), PANEL if i < 7 else CREAM, button=True)
+        icon = box(p + '/Icon', (6, 6, 50, 50), WHITE); enable(icon, False)
+        comp(icon, 'SpriteGUIRendererComponent')['PreserveSprite'] = 1
+        label(p + '/Name', (66, 4, 500, 30), '', 18, DARK, 3, True)
+        label(p + '/Price', (66, 32, 500, 26), '', 16, (0.55, 0.40, 0.05, 1), 3, True)
+    box(W + '/MesoBox', (12, 622, 576, 32), CREAM)
+    label(W + '/Meso', (22, 622, 556, 32), '', 17, DARK, 5, True)
+    label(W + '/Hint', (12, 658, 576, 34), '클릭: 구매   ·   N 다음   ·   K 닫기', 15, GREY_TEXT, 4)
+
+    # ---------------- NPC talk: portrait + name plate, text, up to 4 choices, end-chat button
+    W = window('TalkWin', (0.5, 0.5), (0, 40), (1000, 330), '')
+    for e in new:
+        if e['path'] in (W + '/TitleBar', W + '/Title', W + '/Close'): enable(e, False)
+    box(W + '/Panel', (6, 6, 988, 318), PANEL)
+    box(W + '/PortraitBox', (16, 16, 220, 250), SLOT)
+    pic = box(W + '/Portrait', (26, 22, 200, 200), WHITE); enable(pic, False)
+    comp(pic, 'SpriteGUIRendererComponent')['PreserveSprite'] = 1
+    box(W + '/NamePlate', (26, 228, 200, 32), TITLEBAR)
+    label(W + '/NpcName', (26, 228, 200, 32), '', 17, WHITE, 4, True)
+    label(W + '/Text', (252, 18, 730, 240), '', 20, DARK, 0)
+    for i in range(4):
+        e = button(f'{W}/Choice{i}', (252 + i * 186, 274, 176, 42), '', 17); enable(e, False)
+    button(W + '/Stop', (16, 274, 220, 42), '대화 그만하기', 16, TAB_OFF, WHITE)
+
+    # ---------------- world map: towns clickable (VisitTown), other pins display only, icon_pin = current map
+    for e in rehome([copy.deepcopy(e) for p, e in dflt.items() if p == S + '/World_map' or p.startswith(S + '/World_map/')], S + '/World_map', G + '/World_map'):
         name = e['path'].rsplit('/', 1)[1]
         if e['path'] == G + '/World_map': enable(e, False)
         elif '/img_world_map/' in e['path'] and name not in TOWNS and comp(e, 'ButtonComponent'):
@@ -222,7 +283,7 @@ def main():
     ents[:] = [e for e in ents if not any(e['path'] == g or e['path'].startswith(g + '/') for g in gone)]
     for e in ents:
         if e['path'] == G + '/HuntStatus':
-            rect(e, (0.5, 0), (0, 22), (900, 40)); text(e, None, 17)
+            rect(e, (0.5, 0), (0, 116), (1100, 34)); comp(e, 'TextComponent')['FontSize'] = 16
     ents += new
     place(ents)
     # a click on a slot's icon or label must reach the slot's button
@@ -236,7 +297,7 @@ def main():
     paths = [e['path'] for e in ents]
     assert len(paths) == len(set(paths)), 'duplicate path'
     DST.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
-    print(f'ported {len(new)} entities into {DST.name}; total {len(ents)}')
+    print(f'built {len(new)} entities into {DST.name}; total {len(ents)}')
 
 
 if __name__ == '__main__':

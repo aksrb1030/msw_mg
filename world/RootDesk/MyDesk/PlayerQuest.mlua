@@ -527,6 +527,24 @@ script PlayerQuest extends Component
         return text
     end
 
+    @ExecSpace("ServerOnly")
+    method string Portrait()
+        -- sprite of the NPC being talked to: the map entity standing on its NpcData spot
+        local npc = self._T.npc
+        local map = self.Entity.CurrentMap
+        if not npc or self._T.mode == "guide" or not isvalid(map) or npc.map ~= self.Entity.CurrentMapName then return "" end
+        if npc.ruid == nil then
+            npc.ruid = ""
+            for _,e in ipairs(map.Children) do
+                if isvalid(e.SpriteRendererComponent) and isvalid(e.TransformComponent) then
+                    local p = e.TransformComponent.WorldPosition
+                    if math.abs(p.x-npc.x) < 0.1 and math.abs(p.y-npc.y) < 0.1 then npc.ruid = e.SpriteRendererComponent.SpriteRUID end
+                end
+            end
+        end
+        return npc.ruid
+    end
+
     -- ===== shop (panel 12) =====
 
     @ExecSpace("ServerOnly")
@@ -625,8 +643,11 @@ script PlayerQuest extends Component
         local name = shop.npc
         if s.npc then name = s.npc.name end
         local text = name .. "   ·   상점   " .. (s.page+1) .. "/" .. pages .. "     N 다음    K 닫기\n"
+        -- shop window rows: "page~pages" then "icon~label~price" x7 and the sell-all row
+        s.rows = {(s.page+1) .. "~" .. pages}
         for i = 1,7 do
             local entry = shop.items[s.page*7+i]
+            s.rows[i+1] = ""
             if entry then
                 local n = self:BuyAmount(entry.id)
                 local label = pa:ItemCell(entry.id,"Name")
@@ -635,6 +656,7 @@ script PlayerQuest extends Component
                 end
                 if n > 1 then label = label .. " ×" .. n end
                 text = text .. "\n[" .. i .. "]  " .. label .. "   " .. self:Comma(entry.price*n) .. " 메소"
+                s.rows[i+1] = pa:ItemCell(entry.id,"Icon") .. "~" .. label .. "~" .. self:Comma(entry.price*n) .. " 메소"
             end
         end
         local count = 0
@@ -644,6 +666,7 @@ script PlayerQuest extends Component
             value = value+self:SellPrice(id)*t.bag[id]
         end
         text = text .. "\n\n[8]  기타 아이템 모두 팔기   " .. count .. "개 · " .. self:Comma(value) .. " 메소"
+        s.rows[9] = "~기타 아이템 모두 팔기~" .. count .. "개 · " .. self:Comma(value) .. " 메소"
         return text .. "\n\n보유 메소   " .. self:Comma(t.meso or 0)
     end
 

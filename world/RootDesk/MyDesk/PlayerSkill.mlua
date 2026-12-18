@@ -19,7 +19,7 @@ script PlayerSkill extends Component
         local ds = _DataService:GetTable("ClassSkills")
         if ds == nil then return end
         local nums = {"Class","Path","Tier","MaxLevel","Range","Mobs","Hits","Dmg0","DmgPer","Mp0","MpPer","Cooldown","Dur0","DurPer","Val0","ValPer","Val2_0","Val2Per"}
-        local strs = {"Name","Prereq","Kind","Shape","Stat","Stat2","Element","Effect","Impact","Projectile"}
+        local strs = {"Name","Prereq","Kind","Shape","Stat","Stat2","Element","Effect","Impact","Projectile","Icon"}
         for r = 1,ds:GetRowCount() do
             local id = tonumber(ds:GetCell(r,"Id"))
             if id then
@@ -961,6 +961,53 @@ script PlayerSkill extends Component
     end
 
     @ExecSpace("ServerOnly")
+    method void Invest(integer row)
+        -- SP into the skill on that row of the open page (the window's + button, or a digit in the P panel)
+        local t = self:St()
+        local id = self:PageRows().rows[row]
+        local s = self:Sk(id or 0)
+        if not s or t.job == 0 then return end
+        local pa = self.Entity.PlayerAttack
+        local done = 0
+        for i = 1,math.max(1,t.batch or 1) do
+            if self:Learn(id) then done = done+1 end
+        end
+        if done > 0 then pa:NotifyHunt(s.Name .. " Lv." .. t.sp[id]) else pa:NotifyHunt(s.Name .. " · " .. self:LearnBlock(id)) end
+    end
+
+    @ExecSpace("ServerOnly")
+    method string PanelRows()
+        -- skill window: "tab~tiers~sp~page~pages~target~batch" then 8 rows "icon~name~lv~max~note~canUp" ("" = empty row)
+        local t = self:St()
+        if t.job == 0 or (t.tier or 0) < 1 then return "" end
+        local page = self:PageRows()
+        local now = _UtilLogic.ElapsedSeconds
+        local kinds = {attack="공격",buff="버프",passive="패시브",party="파티",debuff="디버프",summon="소환",move="이동",heal="회복"}
+        local out = {table.concat({page.tab, t.tier, self:SpAvailable(page.tab), (t.page or 0)+1, page.pages, math.max(1,math.min(8,t.target or 1)), t.batch or 1}, "~")}
+        for i = 1,8 do
+            local id = page.rows[i]
+            local s = id and self:Sk(id) or nil
+            local row = ""
+            if s then
+                local lv = t.sp[id] or 0
+                local note = kinds[s.Kind] or s.Kind
+                if s.Kind ~= "passive" then
+                    note = note .. "  MP " .. math.max(0,math.floor(self:At(s,"Mp",math.max(1,lv))))
+                    if (t.buff[id] or 0) > now then note = note .. "  ON " .. math.ceil(t.buff[id]-now) .. "초"
+                    elseif (t.cool[id] or 0) > now then note = note .. "  쿨 " .. math.ceil(t.cool[id]-now) .. "초" end
+                end
+                local why = self:LearnBlock(id)
+                if why ~= "" and why ~= "SP 부족" and why ~= "최대 레벨" then note = why end
+                local up = 0
+                if why == "" then up = 1 end
+                row = table.concat({s.Icon, s.Name, lv, s.MaxLevel, note, up}, "~")
+            end
+            out[#out+1] = row
+        end
+        return table.concat(out, "|")
+    end
+
+    @ExecSpace("ServerOnly")
     method void PanelKey(integer key)
         -- panel 2 (K): T tier tab, N page, M target slot, digit = put that row's skill in the target slot
         -- panel 9 (P): T tier tab, N page, M SP step 1/5, digit = invest SP in that row
@@ -986,11 +1033,7 @@ script PlayerSkill extends Component
             local s = self:Sk(id or 0)
             if not s then return end
             if t.panel == 9 then
-                local done = 0
-                for i = 1,math.max(1,t.batch or 1) do
-                    if self:Learn(id) then done = done+1 end
-                end
-                if done > 0 then pa:NotifyHunt(s.Name .. " Lv." .. t.sp[id]) else pa:NotifyHunt(s.Name .. " · " .. self:LearnBlock(id)) end
+                self:Invest(key)
                 return
             end
             if s.Kind == "passive" then pa:NotifyHunt(s.Name .. " · 패시브는 슬롯에 등록할 수 없습니다") return end
